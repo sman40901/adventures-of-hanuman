@@ -1,0 +1,20 @@
+{
+  "id": "vulture",
+  "sheet": "vulture",
+  "behaviour": "swooper",
+  "hp": 1,
+  "treasure": 1,
+  "steals": true,
+  "walkSpeed": 0,
+  "attackSpeed": 118,
+  "sight": 190,
+  "attackTime": 1.7,
+  "restTime": 1.5,
+  "centerY": 0,
+  "hitW": 20,
+  "hitH": 20,
+  "touchW": 18,
+  "touchH": 30,
+  "walkClip": "fly",
+  "attackClip": "fly"
+}

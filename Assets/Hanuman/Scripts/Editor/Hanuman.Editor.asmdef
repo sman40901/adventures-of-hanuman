@@ -1,0 +1,7 @@
+{
+    "name": "Hanuman.Editor",
+    "rootNamespace": "Hanuman.EditorTools",
+    "references": ["Hanuman.Core", "Hanuman.Game"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

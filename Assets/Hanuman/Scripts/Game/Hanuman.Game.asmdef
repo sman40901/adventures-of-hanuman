@@ -1,0 +1,6 @@
+{
+    "name": "Hanuman.Game",
+    "rootNamespace": "Hanuman.Game",
+    "references": ["Hanuman.Core"],
+    "autoReferenced": true
+}

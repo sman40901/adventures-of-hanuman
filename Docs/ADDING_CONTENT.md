@@ -1,0 +1,108 @@
+# Adding things
+
+Everything the game uses is a file in `Assets/Hanuman/Resources`. The game finds files by folder, so there is no list to update. Put a file in, press F5 in the running game or press Play, and it is there.
+
+| To add | Put this | In |
+|---|---|---|
+| A level | a `.json`, or use **Hanuman > New level** | `Levels` |
+| An enemy | a `.json`, or use **Hanuman > New enemy** | `Foes` |
+| A sprite sheet | a `.png` | `Sheets` |
+| A sky or background layer | a `.png` | `Backdrops` |
+| A sound effect | a `.wav` or `.ogg` | `Audio/Sfx` |
+| A music track | a `.wav` or `.ogg` | `Audio/Music` |
+| A chapter | a `.json`, or use **Hanuman > New chapter** | `Chapters` |
+
+**Hanuman > Check all content** reads every file and reports mistakes in plain words, such as a door that nothing opens.
+
+## A level
+
+1. **Hanuman > New level**, and give it a name. The level editor opens with a floor, an enemy and an exit already there.
+2. Paint tiles, back walls and things. Right click erases.
+3. **Play this level** starts the game in it.
+4. **Add to chapter** puts it in the last chapter's running order.
+
+A level file is also easy to read and edit as text:
+
+```
+"tiles": [
+  "#            #",
+  "#   ===  H   #",
+  "#        H ^^#",
+  "##############"
+]
+```
+
+`#` stone, `H` ladder, `=` plank you can jump up through, `^` spikes, space for air. In `back`, `1` is shrine wall and `2` is rock. Edges, grass, ledges and shadows draw themselves from the neighbouring cells.
+
+Things you can place, each at a cell `x, y` counted from the top left:
+
+| Type | What it does | Fields it uses |
+|---|---|---|
+| `gem`, `ruby`, `mango` | treasure and food | `text` |
+| `key` | a carried item | `id`, `sprite`, `text` |
+| `lever` | opens barriers | `id`, `text` |
+| `barrier` | a stone door | `needs`: the id of a lever or key; `text`: shown while shut |
+| `firemouth` | spits fire | `a`: 1 to face right |
+| `torch` | lights the area | |
+| `decor` | a picture from the tileset | `sprite`, such as `window` or `column_4` |
+| `sign` | shows a message nearby | `text` |
+| `checkpoint` | where he wakes after resting | |
+| `person` | speaks in the intro, then walks off | `sprite`: a sheet with a `walk` clip |
+| `exit` | ends the level | |
+| any enemy name | the enemy | `a`, `b`: the columns it walks between |
+
+## An enemy
+
+**Hanuman > New enemy** makes a file that already works, with borrowed pictures. Then change the numbers:
+
+```
+{ "id": "wolf", "sheet": "wolf", "behaviour": "charger", "hp": 2, "walkSpeed": 40, "attackSpeed": 170, "sight": 220 }
+```
+
+| Behaviour | What it does |
+|---|---|
+| `patroller` | walks to and fro |
+| `charger` | sees Hanuman, warns, then charges |
+| `swooper` | hovers, dives and flies home; `"steals": true` makes it take treasure |
+| `thrower` | walks and throws; `projectile` names a clip in the `fx` sheet |
+
+## Art
+
+**The easy way.** Name the picture `wolf@64x48.png`. It is cut into 64 x 48 cells: the first row is the clip `walk`, the second `attack`, the third `hurt`. Creatures face right and stand on the bottom edge of the cell.
+
+**The full way.** Put `wolf.json` next to `wolf.png`, with a name, a rectangle and an anchor for each picture, and clips with their speed. Every sheet in the folder is an example.
+
+**Light.** To make torches shape a sprite, right click it and choose **Hanuman > Make normal map**. This writes `wolf_n.png`. You can also paint one yourself: red is right, green is down, blue is shine. A sprite without one still works, but looks flatter.
+
+**Size.** The game picture is 640 x 360 pixels and one cell is 32 x 32. Hanuman is about 70 pixels tall. Import settings for pixel art are applied automatically.
+
+**A new look for levels.** Copy `shrine_tiles.png`, `shrine_tiles_n.png` and `shrine_tiles.json` under a new name, set `name` in the `.json`, repaint, and set `"tileset"` in the level.
+
+**The generated art.** The current art and sounds are made by the scripts in `Tools/ArtGenerator`. You can replace any file with hand-made art of the same name. Running the generator again would overwrite it.
+
+## A chapter
+
+A chapter is a list of stages, played in order. Chapters play in file name order: `01_...`, `02_...`.
+
+```
+{ "id": "thunderbolt", "title": "The thunderbolt", "stages": [
+  { "type": "story", "music": "wonder", "lines": ["Indra raises his hand.", "The sky splits."] },
+  { "type": "platform", "level": "cave_of_the_wind", "music": "shrine" }
+] }
+```
+
+Stage types: `title`, `story`, `platform`, `leap`, `flight`, `sun`, `end`.
+
+## New rules, in code
+
+Only a new kind of rule needs code, and it is one class with a name on it:
+
+```
+[Named("sleeper")]
+public sealed class Sleeper : FoeBehaviour
+{
+    public override void Step(Foe e, PlatformStage w, float dt) { if (MathX.Abs(w.Hero.X - e.X) < 80) e.X += e.Dir * 200 * dt; }
+}
+```
+
+`"behaviour": "sleeper"` now works in any enemy file. The same is true for `Entity` (things in levels, where the name also appears in the level editor) and `Stage` (new kinds of play, such as a boss arena).

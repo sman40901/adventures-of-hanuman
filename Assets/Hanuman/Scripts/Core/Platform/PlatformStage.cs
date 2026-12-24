@@ -1,0 +1,76 @@
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Hanuman.Core
+{
+    /// <summary>A walk-and-climb level. It owns the map, Hanuman and everything placed in the level file.</summary>
+    [Named("platform")]
+    public class PlatformStage : Stage
+    {
+        public new GameContext G => base.G;
+        public TileMap Map { get; private set; } public Hero Hero { get; private set; } public LevelData Level { get; private set; } public SheetData Skin { get; private set; }
+        public readonly List<Entity> Entities = new List<Entity>(); public readonly List<Shot> Shots = new List<Shot>(), Bolts = new List<Shot>();
+        /// <summary>Levers pulled so far, by id, and items carried, by id with their picture.</summary>
+        public readonly HashSet<string> Signals = new HashSet<string>(); public readonly Dictionary<string, string> Items = new Dictionary<string, string>();
+        public EntityData Checkpoint; public string LeverHint; public float CamX, CamY;
+        TileSkin skin; float inside, introTime; int line;
+
+        protected override void Enter()
+        {
+            Level = G.Content.Level(Data.level); Map = new TileMap(Level); Skin = G.Content.Sheet(Level.tileset); skin = new TileSkin(Map, Skin, Level.entities.Where(e => e.type == "decor"));
+            Signals.Clear(); Items.Clear(); G.Bag.Clear(); Entities.Clear(); Checkpoint = null; LeverHint = null; foreach (var d in Level.entities) Add(d); line = 0; introTime = 0; Place(Level.spawnX, Level.spawnY); if (Level.intro.Count > 0) G.Say(Level.intro[0]);
+        }
+        /// <summary>Puts a new thing in the level while it runs.</summary>
+        public Entity Add(EntityData d)
+        {
+            Entity e = G.Content.Foes.TryGetValue(d.type ?? "", out var foe) ? new Foe(foe, G.Content) : Registry.Entities.Make(d.type); e.Data = d; e.Spawn(this); if (!e.Gone) Entities.Add(e); return e;
+        }
+        void Place(float x, float y) { Hero = new Hero(G.Content.Hero, G.Content.Sheet(G.Content.Hero.sheet), x * Tile.Size + 16, (y + 1) * Tile.Size); Shots.Clear(); Bolts.Clear(); Follow(1000); inside = Map.Back(TileMap.Cell(Hero.X), TileMap.Cell(Hero.Y - 30)) != Tile.Empty ? 1 : 0; }
+        // Doors opened and things collected stay so; creatures come back, except right beside him.
+        public override void Retry()
+        {
+            Place(Checkpoint?.x ?? Level.spawnX, Checkpoint?.y ?? Level.spawnY); Entities.RemoveAll(e => e is Foe);
+            foreach (var d in Level.entities) if (G.Content.Foes.ContainsKey(d.type ?? "")) { var e = Add(d); if (MathX.Abs(e.X - Hero.X) < 130 && MathX.Abs(e.Y - Hero.Y) < 100) Entities.Remove(e); }
+        }
+        public void Finish() => Done = true;
+        public bool Blocked(float x, float y) { foreach (var e in Entities) if (e.Blocks(x, y)) return true; return false; }
+        bool Talking => line < Level.intro.Count;
+
+        public override void Step(Intent input, float dt)
+        {
+            if (Talking) { introTime += dt; foreach (var e in Entities) e.Age += dt; if (input.Any && introTime > .3f) { introTime = 0; line++; if (Talking) G.Say(Level.intro[line]); else G.Say(G.Touch ? "Stick to run and climb. JUMP. HIT throws stones." : "Arrows run and climb. SPACE jumps. X throws stones."); } return; }
+            G.PlayTime += dt; Hero.Step(this, input, dt);
+            for (int i = 0; i < Entities.Count; i++) { var e = Entities[i]; e.Age += dt; e.Step(this, dt); }
+            foreach (var s in Shots) { Fly(s, dt, GameContext.Stone, "chip"); if (!s.Gone) foreach (var b in Bolts) if (!b.Gone && MathX.Len(b.X - s.X, b.Y - s.Y) < 14) { b.Gone = s.Gone = true; G.Burst(b.X, b.Y, 10, GameContext.Fire, 110, 0); } if (!s.Gone) foreach (var e in Entities) if (e.Struck(this, s)) { s.Gone = true; break; } }
+            foreach (var b in Bolts) { Fly(b, dt, GameContext.Fire, null); if (!b.Gone && MathX.Abs(b.X - Hero.X) < 13 && b.Y > Hero.Y - 54 && b.Y < Hero.Y) { if (Hero.Safe <= 0) b.Gone = true; Hero.Hurt(this, MathX.Sign(b.Vx)); } }
+            Entities.RemoveAll(e => e.Gone); Shots.RemoveAll(s => s.Gone); Bolts.RemoveAll(s => s.Gone); Follow(dt);
+        }
+        void Fly(Shot s, float dt, int[] sparks, string sound)
+        {
+            s.X += s.Vx * dt; s.Y += s.Vy * dt; s.Vy += s.Gravity * dt; s.Spin += dt; if (MathX.Abs(s.X - Hero.X) > 600) s.Gone = true;
+            else if (Map.SolidPixel(s.X, s.Y) || Blocked(s.X, s.Y)) { s.Gone = true; G.Burst(s.X, s.Y, 6, sparks, 80); if (sound != null) G.Play(sound); }
+        }
+        void Follow(float dt)
+        {
+            float x = MathX.Clamp(Hero.X - 320 + Hero.Dir * 40, 0, Map.W * Tile.Size - Frame.Width), y = MathX.Clamp(Hero.Y - 190, 0, Map.H * Tile.Size - Frame.PlayHeight);
+            CamX = MathX.Follow(CamX, x, 4, dt); CamY = MathX.Follow(CamY, y, 4.5f, dt);
+        }
+
+        public override void Draw(Frame f)
+        {
+            int cx = MathX.Round(CamX), cy = MathX.Round(CamY); float along = cx / System.Math.Max(1f, Map.W * Tile.Size - Frame.Width); var b = Level.backdrop;
+            inside += ((Map.Back(TileMap.Cell(Hero.X), TileMap.Cell(Hero.Y - 30)) != Tile.Empty ? 1 : 0) - inside) * .06f;
+            f.Ambient = Vec3.Lerp(new Vec3(.62f, .52f, .62f), new Vec3(.36f, .35f, .5f), inside); f.Key = Vec3.Lerp(new Vec3(.72f, .46f, .3f), new Vec3(.1f, .07f, .1f), inside); f.KeyDir = new Vec3(.75f, -.3f, .55f);
+            f.Sky(b.sky); if (b.sun) f.Sun(MathX.Lerp(b.sunX0, b.sunX1, along), MathX.Lerp(b.sunY0, b.sunY1, MathX.Ease(along)), MathX.Lerp(b.sunR0, b.sunR1, along));
+            foreach (var p in b.layers) f.Layer(p.image, cx * p.depth + G.Time * p.drift, p.y - cy * p.depth);
+            skin.DrawBack(f, cx, cy); foreach (var e in Entities) if (e.Behind && Visible(e, cx, cy)) e.Draw(f, this, e.X - cx, e.Y - cy);
+            skin.DrawFront(f, cx, cy); foreach (var e in Entities) if (!e.Behind && Visible(e, cx, cy)) e.Draw(f, this, e.X - cx, e.Y - cy);
+            DrawHero(f, cx, cy); var stone = G.Content.Sheet("items");
+            foreach (var s in Shots) f.Sprite(stone, stone.At(s.Clip, s.Spin), s.X - cx, s.Y - cy);
+            foreach (var s in Bolts) { f.Clip("fx", s.Clip, s.Spin, s.X - cx, s.Y - cy, s.Vx > 0); f.Light(s.X - cx, s.Y - cy, 90, 1.5f, .7f, .25f); }
+            G.DrawSparks(f, cx, cy); if (Talking && introTime > 1 && G.Time % 1 < .7f) f.Text(G.Touch ? "TAP" : "SPACE", 628, 298, 0xffffff, 1);
+        }
+        protected virtual void DrawHero(Frame f, int cx, int cy) => Hero.Draw(f, Hero.X - cx, Hero.Y - cy, G.Time);
+        static bool Visible(Entity e, int cx, int cy) => e.X > cx - 130 && e.X < cx + Frame.Width + 130 && e.Y > cy - 160 && e.Y < cy + Frame.Height + 130;
+    }
+}

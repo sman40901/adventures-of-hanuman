@@ -1,0 +1,28 @@
+{
+ "name": "hanuman_closeup",
+ "lit": true,
+ "width": 1024,
+ "height": 621,
+ "frames": [
+  { "name": "face_0", "x": 0, "y": 0, "w": 230, "h": 310, "ox": 124, "oy": 104 },
+  { "name": "face_1", "x": 231, "y": 0, "w": 230, "h": 310, "ox": 124, "oy": 104 },
+  { "name": "face_2", "x": 462, "y": 0, "w": 230, "h": 310, "ox": 124, "oy": 104 },
+  { "name": "face_3", "x": 693, "y": 0, "w": 230, "h": 310, "ox": 124, "oy": 104 },
+  { "name": "face_4", "x": 0, "y": 311, "w": 230, "h": 310, "ox": 124, "oy": 104 },
+  { "name": "hand", "x": 231, "y": 311, "w": 270, "h": 170, "ox": 210, "oy": 55 }
+ ],
+ "clips": [
+  {
+   "name": "face",
+   "fps": 6,
+   "loop": false,
+   "frames": [
+    "face_0",
+    "face_1",
+    "face_2",
+    "face_3",
+    "face_4"
+   ]
+  }
+ ]
+}

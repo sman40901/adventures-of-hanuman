@@ -1,0 +1,7 @@
+{
+    "name": "Hanuman.Core",
+    "rootNamespace": "Hanuman.Core",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}

@@ -1,0 +1,22 @@
+{
+  "id": "boar",
+  "sheet": "boar",
+  "behaviour": "charger",
+  "hp": 2,
+  "treasure": 1,
+  "steals": false,
+  "walkSpeed": 26,
+  "attackSpeed": 158,
+  "sight": 190,
+  "warnTime": 0.5,
+  "attackTime": 1.6,
+  "restTime": 0,
+  "centerY": -18,
+  "hitW": 32,
+  "hitH": 27,
+  "touchW": 32,
+  "touchH": 36,
+  "walkClip": "walk",
+  "attackClip": "charge",
+  "warnSound": "snort"
+}

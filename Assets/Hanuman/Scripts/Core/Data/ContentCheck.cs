@@ -1,0 +1,53 @@
+using System.Collections.Generic;
+
+namespace Hanuman.Core
+{
+    /// <summary>Finds mistakes in content before the game runs. The editor menu, the tests and the game itself all use it.</summary>
+    public static class ContentCheck
+    {
+        public static List<string> Run(ContentDb db)
+        {
+            var bad = new List<string>();
+            foreach (var s in db.Sheets.Values)
+            {
+                foreach (var f in s.frames) if (f.x < 0 || f.y < 0 || f.w <= 0 || f.h <= 0 || f.x + f.w > s.width || f.y + f.h > s.height) bad.Add($"Sheet {s.name}: frame {f.name} lies outside the picture");
+                foreach (var c in s.clips) { if (c.frames.Count == 0) bad.Add($"Sheet {s.name}: clip {c.name} is empty"); foreach (var f in c.frames) if (s.Frame(f) == null) bad.Add($"Sheet {s.name}: clip {c.name} uses missing frame {f}"); }
+            }
+            foreach (var f in db.Foes.Values)
+            {
+                if (!Registry.Behaviours.Has(f.behaviour)) bad.Add($"Foe {f.id}: unknown behaviour '{f.behaviour}'. Known: {Registry.Behaviours.Names}");
+                if (!db.Sheets.TryGetValue(f.sheet ?? "", out var s)) { bad.Add($"Foe {f.id}: missing sheet '{f.sheet}'"); continue; }
+                foreach (var c in new[] { f.walkClip, f.attackClip }) if (s.At(c, 0) == null) bad.Add($"Foe {f.id}: sheet {f.sheet} has no clip or frame '{c}'");
+            }
+            foreach (var l in db.Levels.Values) Level(db, l, bad);
+            foreach (var c in db.Chapters) foreach (var s in c.stages)
+            {
+                if (!Registry.Stages.Has(s.type)) bad.Add($"Chapter {c.id}: unknown stage type '{s.type}'. Known: {Registry.Stages.Names}");
+                if (!string.IsNullOrEmpty(s.level) && !db.Levels.ContainsKey(s.level)) bad.Add($"Chapter {c.id}: missing level '{s.level}'");
+            }
+            if (db.Chapters.Count == 0) bad.Add("There is no chapter to play");
+            return bad;
+        }
+
+        static void Level(ContentDb db, LevelData l, List<string> bad)
+        {
+            string at = "Level " + l.id + ": "; if (l.tiles.Count == 0) { bad.Add(at + "no tiles"); return; }
+            int w = l.tiles[0].Length; for (int i = 0; i < l.tiles.Count; i++) { if (l.tiles[i].Length != w) bad.Add($"{at}tile row {i} has {l.tiles[i].Length} letters, the first has {w}"); foreach (char c in l.tiles[i]) if (Tile.All.IndexOf(c) < 0) { bad.Add($"{at}row {i} uses unknown tile '{c}'"); break; } }
+            if (!db.Sheets.TryGetValue(l.tileset ?? "", out var skin)) bad.Add(at + $"missing tileset '{l.tileset}'");
+            var map = new TileMap(l); int sx = MathX.Floor(l.spawnX), sy = MathX.Floor(l.spawnY);
+            if (map.Solid(sx, sy) || !map.Solid(sx, sy + 1)) bad.Add(at + "the start is not standing on ground");
+            var ids = new HashSet<string>(); bool exit = false; foreach (var e in l.entities) if (!string.IsNullOrEmpty(e.id)) ids.Add(e.id);
+            foreach (var e in l.entities)
+            {
+                exit |= e.type == "exit"; bool foe = db.Foes.ContainsKey(e.type ?? "");
+                if (!foe && !Registry.Entities.Has(e.type)) bad.Add($"{at}unknown thing '{e.type}'. Known: {Registry.Entities.Names}, {string.Join(", ", db.Foes.Keys)}");
+                if (e.x < 0 || e.x >= w || e.y < -1 || e.y >= l.tiles.Count) bad.Add($"{at}{e.type} at {e.x},{e.y} is off the map");
+                if (e.type == "decor" && skin != null && skin.Frame(e.sprite) == null) bad.Add($"{at}decor uses missing picture '{e.sprite}'");
+                if (e.type == "barrier" && !ids.Contains(e.needs ?? "")) bad.Add($"{at}barrier at {e.x},{e.y} needs '{e.needs}', which nothing in the level gives");
+            }
+            if (!exit) bad.Add(at + "there is no exit");
+            foreach (var p in l.backdrop.layers) if (!db.Sheets.ContainsKey("@" + p.image)) bad.Add($"{at}missing backdrop '{p.image}'");
+            if (!db.Sheets.ContainsKey("@" + l.backdrop.sky)) bad.Add($"{at}missing sky '{l.backdrop.sky}'");
+        }
+    }
+}

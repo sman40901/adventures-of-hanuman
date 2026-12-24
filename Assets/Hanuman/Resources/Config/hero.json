@@ -1,0 +1,19 @@
+{
+  "sheet": "hero",
+  "strength": 6,
+  "maxStones": 3,
+  "runSpeed": 112,
+  "groundAccel": 900,
+  "airAccel": 420,
+  "jumpSpeed": 345,
+  "gravity": 800,
+  "shortHop": 900,
+  "maxFall": 420,
+  "climbSpeed": 78,
+  "throwSpeed": 290,
+  "throwTime": 0.34,
+  "stoneGravity": 260,
+  "coyoteTime": 0.09,
+  "jumpBuffer": 0.12,
+  "safeTime": 1.2
+}

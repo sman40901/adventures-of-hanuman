@@ -1,0 +1,4 @@
+<linker>
+  <!-- Things, behaviours and stages are found by name, so the build must not strip them. -->
+  <assembly fullname="Hanuman.Core" preserve="all"/>
+</linker>

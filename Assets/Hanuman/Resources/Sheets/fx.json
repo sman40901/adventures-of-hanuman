@@ -1,0 +1,60 @@
+{
+ "name": "fx",
+ "lit": false,
+ "width": 1024,
+ "height": 33,
+ "frames": [
+  { "name": "fire_0", "x": 338, "y": 0, "w": 45, "h": 27, "ox": 13, "oy": 13 },
+  { "name": "fire_1", "x": 384, "y": 0, "w": 45, "h": 27, "ox": 13, "oy": 13 },
+  { "name": "fire_2", "x": 430, "y": 0, "w": 45, "h": 27, "ox": 13, "oy": 13 },
+  { "name": "fire_3", "x": 476, "y": 0, "w": 45, "h": 27, "ox": 13, "oy": 13 },
+  { "name": "orb_0", "x": 0, "y": 0, "w": 55, "h": 33, "ox": 16, "oy": 16 },
+  { "name": "orb_1", "x": 56, "y": 0, "w": 55, "h": 33, "ox": 16, "oy": 16 },
+  { "name": "orb_2", "x": 112, "y": 0, "w": 55, "h": 33, "ox": 16, "oy": 16 },
+  { "name": "orb_3", "x": 168, "y": 0, "w": 55, "h": 33, "ox": 16, "oy": 16 },
+  { "name": "flame_0", "x": 224, "y": 0, "w": 18, "h": 30, "ox": 9, "oy": 16 },
+  { "name": "flame_1", "x": 243, "y": 0, "w": 18, "h": 30, "ox": 9, "oy": 16 },
+  { "name": "flame_2", "x": 262, "y": 0, "w": 18, "h": 30, "ox": 9, "oy": 16 },
+  { "name": "flame_3", "x": 281, "y": 0, "w": 18, "h": 30, "ox": 9, "oy": 16 },
+  { "name": "flame_4", "x": 300, "y": 0, "w": 18, "h": 30, "ox": 9, "oy": 16 },
+  { "name": "flame_5", "x": 319, "y": 0, "w": 18, "h": 30, "ox": 9, "oy": 16 },
+  { "name": "pixel", "x": 522, "y": 0, "w": 4, "h": 4, "ox": 0, "oy": 0 }
+ ],
+ "clips": [
+  {
+   "name": "fire",
+   "fps": 12,
+   "loop": true,
+   "frames": [
+    "fire_0",
+    "fire_1",
+    "fire_2",
+    "fire_3"
+   ]
+  },
+  {
+   "name": "orb",
+   "fps": 14,
+   "loop": true,
+   "frames": [
+    "orb_0",
+    "orb_1",
+    "orb_2",
+    "orb_3"
+   ]
+  },
+  {
+   "name": "flame",
+   "fps": 11,
+   "loop": true,
+   "frames": [
+    "flame_0",
+    "flame_1",
+    "flame_2",
+    "flame_3",
+    "flame_4",
+    "flame_5"
+   ]
+  }
+ ]
+}
