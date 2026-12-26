@@ -28,7 +28,7 @@ namespace Hanuman.Core
         {
             if (Paused) return; G.Step(Dt);
             if (rest > 0) { rest -= Dt; if (rest <= 0) { G.Strength = G.Content.Hero.strength; G.ClearSparks(); Stage.Retry(); } return; }
-            Stage.Time += Dt; Stage.Step(input, Dt);
+            Stage.Time += Dt; Stage.Step(input, Dt); Stage.StepEffects(Dt);
             if (G.Strength <= 0) rest = 2.2f; else if (Stage.Done) GoTo(Chapter, Index + 1);
         }
 
@@ -36,7 +36,7 @@ namespace Hanuman.Core
         {
             f.Clear(); f.Time = G.Time % 600; f.Flash = G.Flash * (G.ReduceMotion ? .3f : 1);
             if (G.Shake > 0 && !G.ReduceMotion) { f.ShakeX = MathX.Round(G.Random(-7, 7) * G.Shake); f.ShakeY = MathX.Round(G.Random(-7, 7) * G.Shake); }
-            Stage.Draw(f); if (Stage.ShowPanel) StatusPanel.Draw(f, G, Stage);
+            Stage.Draw(f); Stage.EffectsInFront(f); if (Stage.ShowPanel) G.Panel.Draw(f, G, Stage);
             if (Resting) { f.Tint = new Vec3(.35f, .3f, .45f); f.Text("CATCH YOUR BREATH, LITTLE ONE", 320, 130, 0xffffff, .5f, 32); }
             if (Paused) { f.Tint = new Vec3(.35f, .3f, .45f); f.Text("PAUSED", 320, 140, 0xffffff, .5f, 32); }
         }
@@ -49,26 +49,22 @@ namespace Hanuman.Core
         public virtual bool ShowPanel => true;
         /// <summary>A second bar under strength: how full it is, its dark and light colours. Full below zero hides it.</summary>
         public virtual float Meter(out int dark, out int light) { dark = light = 0; return -1; }
-        public void Begin(GameContext g, StageData data) { G = g; Data = data; Enter(); }
+        public void Begin(GameContext g, StageData data) { G = g; Data = data; Enter(); if (G.Content.Look.effects) foreach (var n in EffectNames) { var e = Registry.Effects.Make(n); e.Begin(G, this); effects.Add(e); } }
+        readonly System.Collections.Generic.List<Effect> effects = new System.Collections.Generic.List<Effect>();
+        protected virtual System.Collections.Generic.List<string> EffectNames => Data.effects;
+        /// <summary>Where the camera looks, for things that move with the scenery.</summary>
+        public virtual float ViewX => 0; public virtual float ViewY => 0;
+        public void StepEffects(float dt) { foreach (var e in effects) e.Step(dt); }
+        protected void EffectsBehind(Frame f) { foreach (var e in effects) e.Behind(f); }
+        public void EffectsInFront(Frame f) { foreach (var e in effects) e.InFront(f); }
+        /// <summary>The sky named in the chapter file, or the stage's own.</summary>
+        protected string Sky(string own) => string.IsNullOrEmpty(Data.sky) ? own : Data.sky;
+        /// <summary>Draws the backdrop layers from the chapter file. False if it has none and the stage should draw its own.</summary>
+        protected bool Layers(Frame f) { foreach (var p in Data.layers) f.Layer(p.image, G.Time * p.drift + ViewX * p.depth, p.y); return Data.layers.Count > 0; }
         protected virtual void Enter() { }
         public abstract void Step(Intent input, float dt);
         public abstract void Draw(Frame f);
         /// <summary>Called after the player ran out of strength and rested.</summary>
         public virtual void Retry() { Time = 0; Enter(); }
-    }
-
-    public static class StatusPanel
-    {
-        public static void Draw(Frame f, GameContext g, Stage stage)
-        {
-            f.Sprite("hud", "panel", 0, 316); f.Light(320, 300, 420, .7f, .62f, .55f, 130); f.Light(60, 290, 160, .6f, .5f, .4f, 50);
-            int max = g.Content.Hero.strength, w = 132 / max; for (int i = 0; i < max; i++) { int x = 16 + i * w; bool on = i < g.Strength; f.Rect(x, 327, w - 1, 7, on ? 0xa83c10 : 0x1c1020); if (on) { f.Rect(x, 327, w - 1, 3, g.Strength < 3 ? 0xff5a50 : 0xffc038); f.Rect(x, 327, w - 1, 1, 0xfff4a0); } }
-            float m = stage.Meter(out int dark, out int light); if (m >= 0) { f.Rect(16, 344, 132 * m, 6, dark); f.Rect(16, 344, 132 * m, 2, light); }
-            int shown = (int)((g.Time - g.MessageTime) * 48), line = 0; string row = ""; var words = g.Message.Split(' '); bool two = Frame.TextWidth(g.Message) > 288;
-            void Flush() { if (line < 2) { string t = row.Substring(0, Math.Max(0, Math.Min(row.Length, shown))); f.Text(t, 170, two ? 321 + line * 15 : 329, 0xffe9b0); shown -= row.Length; } line++; }
-            foreach (var word in words) { string n = row.Length == 0 ? word : row + " " + word; if (Frame.TextWidth(n) > 288) { Flush(); row = word; } else row = n; } Flush();
-            if (g.Bag.Count > 0) f.Sprite("items", g.Bag[g.Bag.Count - 1], 497, 338);
-            f.Sprite("items", "gem", 534, 338); f.Text(g.Gems.ToString(), 546, 329); f.Sprite("items", "mango", 586, 341); f.Text(g.Food.ToString(), 600, 329);
-        }
     }
 }

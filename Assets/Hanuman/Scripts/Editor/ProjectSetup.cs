@@ -16,9 +16,14 @@ namespace Hanuman.EditorTools
         static void FirstRun()
         {
             if (EditorApplication.isCompiling || EditorApplication.isUpdating) { EditorApplication.delayCall += FirstRun; return; } if (File.Exists(ScenePath) || EditorApplication.isPlayingOrWillChangePlaymode) return;
+            Prepare(); if (!Application.isBatchMode) EditorSceneManager.OpenScene(ScenePath); Debug.Log("Hanuman is ready. Press Play, or open the Hanuman menu.");
+        }
+        /// <summary>The settings and the scene the game needs. Safe to run again.</summary>
+        public static void Prepare()
+        {
             // The palette is mixed in gamma space, like the games it takes after.
             PlayerSettings.colorSpace = ColorSpace.Gamma; PlayerSettings.productName = "Hanuman"; PlayerSettings.defaultScreenWidth = 1280; PlayerSettings.defaultScreenHeight = 720; PlayerSettings.runInBackground = false;
-            UseKeyboardInput(); EnsureScene(); if (!Application.isBatchMode) EditorSceneManager.OpenScene(ScenePath); Debug.Log("Hanuman is ready. Press Play, or open the Hanuman menu.");
+            UseKeyboardInput(); EnsureScene(); AssetDatabase.SaveAssets();
         }
         // Some Unity templates switch the classic Input class off. PlayerInput needs it, so turn both systems on.
         static void UseKeyboardInput()

@@ -4,7 +4,11 @@
   "stages": [
     {
       "type": "title",
-      "music": "shrine"
+      "music": "shrine",
+      "effects": [
+        "mist",
+        "dust"
+      ]
     },
     {
       "type": "platform",
@@ -25,7 +29,11 @@
       "music": "flight",
       "text": "Vayu, god of the wind, flies beside his son and cools him.",
       "length": 50,
-      "difficulty": 1
+      "difficulty": 1,
+      "effects": [
+        "embers"
+      ],
+      "boss": "rahu"
     },
     {
       "type": "sun",
@@ -33,6 +41,9 @@
       "text": "Nothing stands between the hungry child and the great fruit.",
       "lines": [
         "But Rahu has run to Indra, king of the gods. And Indra lifts his thunderbolt."
+      ],
+      "effects": [
+        "embers"
       ]
     },
     {
@@ -40,6 +51,9 @@
       "music": "shrine",
       "lines": [
         "NEXT: THE THUNDERBOLT, AND THE DAY THE WIND STOPPED"
+      ],
+      "effects": [
+        "mist"
       ]
     }
   ]

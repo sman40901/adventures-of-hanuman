@@ -1,12 +1,13 @@
 {
  "name": "clouds",
  "lit": true,
- "width": 1024,
- "height": 70,
+ "scale": 2,
+ "width": 512,
+ "height": 424,
  "frames": [
-  { "name": "storm_0", "x": 0, "y": 0, "w": 150, "h": 70, "ox": 75, "oy": 38 },
-  { "name": "storm_1", "x": 151, "y": 0, "w": 150, "h": 70, "ox": 75, "oy": 38 },
-  { "name": "storm_2", "x": 302, "y": 0, "w": 150, "h": 70, "ox": 75, "oy": 38 }
+  { "name": "storm_0", "x": 0, "y": 0, "w": 300, "h": 140, "ox": 150, "oy": 76 },
+  { "name": "storm_1", "x": 0, "y": 142, "w": 300, "h": 140, "ox": 150, "oy": 76 },
+  { "name": "storm_2", "x": 0, "y": 284, "w": 300, "h": 140, "ox": 150, "oy": 76 }
  ],
  "clips": []
 }

@@ -7,17 +7,17 @@ namespace Hanuman.Core
     {
         /// <summary>
         /// Reads "wolf@64x48" as sheet "wolf" cut into 64 x 48 cells. The first row becomes the clip "walk", the second "attack", the third "hurt", and later rows "row4", "row5" and so on.
-        /// The anchor is the bottom centre of a cell. filled says whether a cell has anything in it, so short rows work.
+        /// "wolf@128x96@2" is the same animal drawn with 2 picture pixels per game pixel. The anchor is the bottom centre of a cell. ink says whether anything is painted in x, y, w, h, so short rows work.
         /// </summary>
-        public static SheetData Grid(string file, int width, int height, Func<int, int, bool> filled = null)
+        public static SheetData Grid(string file, int width, int height, Func<int, int, int, int, bool> ink = null)
         {
-            int at = file.LastIndexOf('@'); if (at <= 0) return null; var size = file.Substring(at + 1).Split('x');
-            if (size.Length != 2 || !int.TryParse(size[0], out int w) || !int.TryParse(size[1], out int h) || w <= 0 || h <= 0) throw new ContentException($"{file}: write the cell size as name@64x48");
-            var s = new SheetData { name = file.Substring(0, at), width = width, height = height }; string[] names = { "walk", "attack", "hurt" };
+            int at = file.IndexOf('@'); if (at <= 0) return null; var parts = file.Substring(at + 1).Split('@'); var size = parts[0].Split('x'); int scale = 1;
+            if (size.Length != 2 || !int.TryParse(size[0], out int w) || !int.TryParse(size[1], out int h) || w <= 0 || h <= 0 || parts.Length > 2 || parts.Length == 2 && (!int.TryParse(parts[1], out scale) || scale < 1)) throw new ContentException($"{file}: write the cell size as name@64x48, or name@128x96@2 for art that is twice as fine");
+            var s = new SheetData { name = file.Substring(0, at), width = width, height = height, scale = scale }; string[] names = { "walk", "attack", "hurt" };
             for (int r = 0; r < height / h; r++)
             {
                 var clip = new ClipData { name = r < names.Length ? names[r] : "row" + (r + 1) };
-                for (int c = 0; c < width / w; c++) if (filled == null || filled(c, r)) { string n = clip.name + "_" + c; s.frames.Add(new FrameData { name = n, x = c * w, y = r * h, w = w, h = h, ox = w / 2, oy = h }); clip.frames.Add(n); }
+                for (int c = 0; c < width / w; c++) if (ink == null || ink(c * w, r * h, w, h)) { string n = clip.name + "_" + c; s.frames.Add(new FrameData { name = n, x = c * w, y = r * h, w = w, h = h, ox = w / 2, oy = h }); clip.frames.Add(n); }
                 if (clip.frames.Count > 0) s.clips.Add(clip);
             }
             return s;

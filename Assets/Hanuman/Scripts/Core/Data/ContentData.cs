@@ -10,33 +10,34 @@ namespace Hanuman.Core
     [Serializable] public class SheetData
     {
         public string name; public bool lit = true; public int width, height;
+        /// <summary>How many pixels of the picture make one pixel of the game's 640 x 360 view. 1 is chunky, 2 is fine. All numbers in this file count picture pixels.</summary>
+        public int scale = 1;
         public List<FrameData> frames = new List<FrameData>(); public List<ClipData> clips = new List<ClipData>();
         [NonSerialized] Dictionary<string, FrameData> frameMap; [NonSerialized] Dictionary<string, ClipData> clipMap;
 
-        public FrameData Frame(string id)
+        // The maps are filled on first use. Pictures and clips remember the sheet they came from, so a swapped one still finds its file.
+        void Index()
         {
-            if (id == null) return null;
-            if (frameMap == null) { frameMap = new Dictionary<string, FrameData>(); foreach (var f in frames) frameMap[f.name] = f; }
-            return frameMap.TryGetValue(id, out var r) ? r : null;
+            if (frameMap != null) return; frameMap = new Dictionary<string, FrameData>(); clipMap = new Dictionary<string, ClipData>();
+            foreach (var f in frames) { f.SetHome(this); frameMap[f.name] = f; } foreach (var c in clips) { c.SetHome(this); clipMap[c.name] = c; }
         }
-        public ClipData Clip(string id)
-        {
-            if (id == null) return null;
-            if (clipMap == null) { clipMap = new Dictionary<string, ClipData>(); foreach (var c in clips) clipMap[c.name] = c; }
-            return clipMap.TryGetValue(id, out var r) ? r : null;
-        }
+        public FrameData Frame(string id) { Index(); return id != null && frameMap.TryGetValue(id, out var r) ? r : null; }
+        public ClipData Clip(string id) { Index(); return id != null && clipMap.TryGetValue(id, out var r) ? r : null; }
+        /// <summary>Makes a name in this sheet show a picture or clip of any sheet.</summary>
+        public void Swap(string id, FrameData f) { Index(); frameMap[id] = f; }
+        public void Swap(string id, ClipData c) { Index(); clipMap[id] = c; }
         /// <summary>The picture of a clip at a time, or the frame with that name if there is no such clip.</summary>
         public FrameData At(string id, float time)
         {
             var c = Clip(id); if (c == null || c.frames.Count == 0) return Frame(id);
-            int i = MathX.Floor(Math.Max(0, time) * c.fps); return Frame(c.frames[c.loop ? i % c.frames.Count : Math.Min(i, c.frames.Count - 1)]);
+            int i = MathX.Floor(Math.Max(0, time) * c.fps); return c.Picture(this, c.frames[c.loop ? i % c.frames.Count : Math.Min(i, c.frames.Count - 1)]);
         }
         /// <summary>The picture of a clip at a step number, for animation driven by distance rather than time.</summary>
-        public FrameData Step(string id, int i) { var c = Clip(id); return c == null || c.frames.Count == 0 ? Frame(id) : Frame(c.frames[c.loop ? MathX.Mod(i, c.frames.Count) : MathX.Clamp(i, 0, c.frames.Count - 1)]); }
+        public FrameData Step(string id, int i) { var c = Clip(id); return c == null || c.frames.Count == 0 ? Frame(id) : c.Picture(this, c.frames[c.loop ? MathX.Mod(i, c.frames.Count) : MathX.Clamp(i, 0, c.frames.Count - 1)]); }
     }
     /// <summary>One picture. ox, oy is the anchor inside it: the point that lands on the object's position.</summary>
-    [Serializable] public class FrameData { public string name; public int x, y, w, h, ox, oy; }
-    [Serializable] public class ClipData { public string name; public float fps = 8; public bool loop = true; public List<string> frames = new List<string>(); }
+    [Serializable] public class FrameData { public string name; public int x, y, w, h, ox, oy; [NonSerialized] SheetData home; internal void SetHome(SheetData s) => home = s; public SheetData Home(SheetData asked) => home ?? asked; }
+    [Serializable] public class ClipData { public string name; public float fps = 8; public bool loop = true; public List<string> frames = new List<string>(); [NonSerialized] SheetData home; internal void SetHome(SheetData s) => home = s; public FrameData Picture(SheetData asked, string frame) => (home ?? asked).Frame(frame); }
 
     /// <summary>Levels/*.json: a map drawn in text plus a list of things placed on it.</summary>
     [Serializable] public class LevelData
@@ -48,6 +49,8 @@ namespace Hanuman.Core
         public List<string> tiles = new List<string>();
         public List<string> back = new List<string>();
         public List<EntityData> entities = new List<EntityData>();
+        /// <summary>Air and light: names of Effect classes such as dust, mist, shafts, foreground.</summary>
+        public List<string> effects = new List<string>();
     }
     [Serializable] public class BackdropData
     {
@@ -56,6 +59,8 @@ namespace Hanuman.Core
         // Sun position and size at the left and right ends of the level.
         public float sunX0 = 520, sunY0 = 262, sunR0 = 26, sunX1 = 470, sunY1 = 118, sunR1 = 50;
     }
+    /// <summary>Backdrops/*.json, only needed for fine art: how many picture pixels make one game pixel. The name sky@2.png says the same.</summary>
+    [Serializable] public class BackdropFile { public int scale = 1; }
     [Serializable] public class ParallaxData { public string image; public float depth, y, drift; }
     /// <summary>A thing in a level. x, y is the map cell it stands in; the other fields mean what its type says they mean.</summary>
     [Serializable] public class EntityData
@@ -89,23 +94,49 @@ namespace Hanuman.Core
     [Serializable] public class StageData
     {
         public string type, id, music, level, text;
-        public List<string> lines = new List<string>();
+        public List<string> lines = new List<string>(), effects = new List<string>();
+        /// <summary>For stages without a level: another sky and other backdrop layers than the stage's own. For flights: who waits at the end.</summary>
+        public string sky, boss = "rahu"; public List<ParallaxData> layers = new List<ParallaxData>();
         public float length = 50, difficulty = 1;
     }
 
-    /// <summary>Everything the game knows, filled by whoever can read files.</summary>
+    /// <summary>Config/game.json: which looks exist, which one is on, and what is swapped for what.</summary>
+    [Serializable] public class GameData
+    {
+        public string look = "new", panel = "stone";
+        public List<LookData> looks = new List<LookData>(); public List<SwapData> swaps = new List<SwapData>();
+        public LookData Look(string name) => looks.Find(l => l.name == name) ?? looks.Find(l => l.name == look) ?? (looks.Count > 0 ? looks[0] : new LookData());
+    }
+    /// <summary>One complete look of the game: art packs laid over the base files, and how finely the picture is drawn.</summary>
+    [Serializable] public class LookData
+    {
+        public string name = "base", panel; public List<string> packs = new List<string>(); public List<SwapData> swaps = new List<SwapData>();
+        /// <summary>pixels: drawn pixels per game pixel. colours: steps per colour channel. rim: strength of the light around outlines.</summary>
+        public int pixels = 2, colours = 48; public float rim = 1;
+        /// <summary>Whether dust, mist and the other effects are shown.</summary>
+        public bool effects = true;
+    }
+    /// <summary>Wherever the game asks for "from", it gets "to". kind is sheet, picture, backdrop, sound, music, level or enemy. A picture is written sheet/name and may also be a clip.</summary>
+    [Serializable] public class SwapData { public string kind = "sheet", from, to; }
+
+    /// <summary>Everything the game knows, filled by ContentBuilder.</summary>
     public sealed class ContentDb
     {
         public readonly Dictionary<string, SheetData> Sheets = new Dictionary<string, SheetData>();
         public readonly Dictionary<string, LevelData> Levels = new Dictionary<string, LevelData>();
         public readonly Dictionary<string, FoeData> Foes = new Dictionary<string, FoeData>();
         public readonly List<ChapterData> Chapters = new List<ChapterData>();
-        public HeroData Hero = new HeroData();
+        public HeroData Hero = new HeroData(); public GameData Game = new GameData(); public LookData Look = new LookData();
+        /// <summary>Which file each name leads to after packs and swaps. Whoever draws and plays sound looks files up here.</summary>
+        public readonly Dictionary<string, string> Pictures = new Dictionary<string, string>(), Normals = new Dictionary<string, string>(), Sfx = new Dictionary<string, string>(), Music = new Dictionary<string, string>();
+        /// <summary>Mistakes found while putting packs and swaps together.</summary>
+        public readonly List<string> Problems = new List<string>();
+        public string PanelName => !string.IsNullOrEmpty(Look.panel) ? Look.panel : Game.panel;
 
         public SheetData Sheet(string id) => Sheets.TryGetValue(id ?? "", out var s) ? s : throw new ContentException($"No sheet called '{id}'. Put {id}.png and {id}.json in Resources/Sheets.");
         public LevelData Level(string id) => Levels.TryGetValue(id ?? "", out var s) ? s : throw new ContentException($"No level called '{id}'. Put {id}.json in Resources/Levels.");
         /// <summary>A backdrop is a sheet with a single picture, registered as "@name".</summary>
-        public void AddBackdrop(string name, int w, int h, bool lit) => Sheets["@" + name] = new SheetData { name = "@" + name, lit = lit, width = w, height = h, frames = { new FrameData { name = "all", w = w, h = h } } };
+        public void AddBackdrop(string name, int w, int h, bool lit, int scale = 1) => Sheets["@" + name] = new SheetData { name = "@" + name, lit = lit, width = w, height = h, scale = scale, frames = { new FrameData { name = "all", w = w, h = h } } };
     }
     public sealed class ContentException : Exception { public ContentException(string m) : base(m) { } }
 }

@@ -100,7 +100,7 @@ namespace Hanuman.EditorTools
         void Cell(Rect r, string name, int x, int y, Color fallback, float bright)
         {
             var f = skin?.Frame(name.EndsWith("_") ? name + x % 4 + y % 4 : name); if (f == null || tiles == null) { EditorGUI.DrawRect(r, fallback); return; }
-            var old = GUI.color; GUI.color = new Color(bright, bright, bright, 1); r.height *= f.h / 32f; GUI.DrawTextureWithTexCoords(r, tiles, new Rect(f.x / (float)skin.width, 1 - (f.y + f.h) / (float)skin.height, f.w / (float)skin.width, f.h / (float)skin.height)); GUI.color = old;
+            var old = GUI.color; GUI.color = new Color(bright, bright, bright, 1); r.height *= f.h / 32f / skin.scale; GUI.DrawTextureWithTexCoords(r, tiles, new Rect(f.x / (float)skin.width, 1 - (f.y + f.h) / (float)skin.height, f.w / (float)skin.width, f.h / (float)skin.height)); GUI.color = old;
         }
         static Color Hue(string s) { int n = 0; foreach (char c in s ?? "") n = n * 31 + c & 0xffff; return Color.HSVToRGB(n % 97 / 97f, .6f, 1); }
         void Marker(float x, float y, string text, Color c) { var r = new Rect(x * zoom + 2, y * zoom + 2, zoom - 4, zoom - 4); EditorGUI.DrawRect(r, new Color(c.r, c.g, c.b, .55f)); var old = GUI.color; GUI.color = c; GUI.Label(new Rect(r.x, r.y - 2, 120, 18), text, EditorStyles.miniLabel); GUI.color = old; }

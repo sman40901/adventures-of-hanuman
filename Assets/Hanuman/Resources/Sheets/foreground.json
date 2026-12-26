@@ -1,0 +1,41 @@
+{
+ "name": "foreground",
+ "lit": false,
+ "scale": 2,
+ "width": 512,
+ "height": 622,
+ "frames": [
+  { "name": "hang_0", "x": 0, "y": 0, "w": 168, "h": 208, "ox": 84, "oy": 0 },
+  { "name": "hang_1", "x": 170, "y": 0, "w": 168, "h": 208, "ox": 84, "oy": 0 },
+  { "name": "hang_2", "x": 340, "y": 0, "w": 168, "h": 208, "ox": 84, "oy": 0 },
+  { "name": "hang_3", "x": 0, "y": 210, "w": 168, "h": 208, "ox": 84, "oy": 0 },
+  { "name": "grow_0", "x": 170, "y": 210, "w": 192, "h": 100, "ox": 96, "oy": 96 },
+  { "name": "grow_1", "x": 0, "y": 420, "w": 192, "h": 100, "ox": 96, "oy": 96 },
+  { "name": "grow_2", "x": 194, "y": 420, "w": 192, "h": 100, "ox": 96, "oy": 96 },
+  { "name": "grow_3", "x": 0, "y": 522, "w": 192, "h": 100, "ox": 96, "oy": 96 }
+ ],
+ "clips": [
+  {
+   "name": "hang",
+   "fps": 1,
+   "loop": true,
+   "frames": [
+    "hang_0",
+    "hang_1",
+    "hang_2",
+    "hang_3"
+   ]
+  },
+  {
+   "name": "grow",
+   "fps": 1,
+   "loop": true,
+   "frames": [
+    "grow_0",
+    "grow_1",
+    "grow_2",
+    "grow_3"
+   ]
+  }
+ ]
+}

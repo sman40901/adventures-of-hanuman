@@ -1,12 +1,13 @@
 {
  "name": "title",
  "lit": true,
- "width": 1024,
- "height": 185,
+ "scale": 2,
+ "width": 2048,
+ "height": 370,
  "frames": [
-  { "name": "logo", "x": 0, "y": 0, "w": 513, "h": 116, "ox": 0, "oy": 0 },
-  { "name": "subtitle", "x": 517, "y": 117, "w": 233, "h": 42, "ox": 0, "oy": 0 },
-  { "name": "tbc", "x": 0, "y": 117, "w": 516, "h": 68, "ox": 0, "oy": 0 }
+  { "name": "logo", "x": 0, "y": 0, "w": 1026, "h": 232, "ox": 0, "oy": 0 },
+  { "name": "subtitle", "x": 1034, "y": 234, "w": 466, "h": 84, "ox": 0, "oy": 0 },
+  { "name": "tbc", "x": 0, "y": 234, "w": 1032, "h": 136, "ox": 0, "oy": 0 }
  ],
  "clips": []
 }

@@ -78,7 +78,7 @@ namespace Hanuman.Core
             if (Safe > 0 && MathX.Mod(MathX.Floor(Safe * 16), 2) == 1) return;
             FrameData p = stun > 0 ? sheet.At("hurt", 0) : Climbing ? sheet.Step("climb", MathX.Floor(stride)) : throwing > 0 ? sheet.Step("throw", MathX.Floor((1 - throwing / d.throwTime) * 4))
                 : !Grounded ? sheet.At(Vy < 40 ? "jump" : "fall", 0) : MathX.Abs(Vx) > 14 ? sheet.Step("run", MathX.Floor(stride)) : sheet.At("idle", time);
-            f.Sprite(sheet, p, x, y, Dir < 0);
+            if (Grounded) f.Shadow(x, y, 34); f.Sprite(sheet, p, x, y, Dir < 0);
         }
     }
 }

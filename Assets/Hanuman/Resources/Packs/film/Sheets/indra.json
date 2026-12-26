@@ -1,0 +1,13 @@
+{
+ "name": "indra",
+ "lit": true,
+ "scale": 4,
+ "width": 2048,
+ "height": 668,
+ "frames": [
+  {"name": "indra", "x": 0, "y": 0, "w": 568, "h": 668, "ox": 301, "oy": 418}
+ ],
+ "clips": [
+
+ ]
+}

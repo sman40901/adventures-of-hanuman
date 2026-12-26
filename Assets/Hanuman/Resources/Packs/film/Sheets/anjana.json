@@ -1,0 +1,20 @@
+{
+ "name": "anjana",
+ "lit": true,
+ "scale": 4,
+ "width": 2048,
+ "height": 408,
+ "frames": [
+  {"name": "walk_0", "x": 0, "y": 0, "w": 132, "h": 408, "ox": 56, "oy": 394},
+  {"name": "walk_1", "x": 136, "y": 0, "w": 132, "h": 400, "ox": 72, "oy": 390},
+  {"name": "walk_2", "x": 272, "y": 0, "w": 152, "h": 396, "ox": 80, "oy": 386},
+  {"name": "walk_3", "x": 428, "y": 0, "w": 144, "h": 404, "ox": 80, "oy": 390},
+  {"name": "walk_4", "x": 576, "y": 0, "w": 140, "h": 408, "ox": 64, "oy": 394},
+  {"name": "walk_5", "x": 720, "y": 0, "w": 160, "h": 400, "ox": 56, "oy": 390},
+  {"name": "walk_6", "x": 884, "y": 0, "w": 176, "h": 392, "ox": 64, "oy": 386},
+  {"name": "walk_7", "x": 1064, "y": 0, "w": 164, "h": 404, "ox": 60, "oy": 390}
+ ],
+ "clips": [
+  {"name": "walk", "fps": 9, "loop": true, "frames": ["walk_0", "walk_1", "walk_2", "walk_3", "walk_4", "walk_5", "walk_6", "walk_7"]}
+ ]
+}

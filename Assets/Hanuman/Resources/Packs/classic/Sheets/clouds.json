@@ -1,0 +1,12 @@
+{
+ "name": "clouds",
+ "lit": true,
+ "width": 1024,
+ "height": 70,
+ "frames": [
+  { "name": "storm_0", "x": 0, "y": 0, "w": 150, "h": 70, "ox": 75, "oy": 38 },
+  { "name": "storm_1", "x": 151, "y": 0, "w": 150, "h": 70, "ox": 75, "oy": 38 },
+  { "name": "storm_2", "x": 302, "y": 0, "w": 150, "h": 70, "ox": 75, "oy": 38 }
+ ],
+ "clips": []
+}

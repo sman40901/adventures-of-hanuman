@@ -10,20 +10,20 @@ namespace Hanuman.Game
         /// <summary>The level editor writes a level id here so that Play starts in that level.</summary>
         public const string TestLevelKey = "hanuman.testLevel";
         [Tooltip("Where to start, for testing. 0, 0 is the title screen.")] public int startChapter, startStage;
-        ContentLoader content; GameFlow game; Frame frame; FrameRenderer view; SoundPlayer sound; readonly PlayerInput input = new PlayerInput(); float owed; string error, testLevel = "";
+        [Tooltip("A look from Config/game.json. Empty takes the one chosen there. F2 changes it while playing.")] public string look = "";
+        ContentLoader content; GameFlow game; Frame frame; IFrameView view; ISoundOutput sound; IInputSource input; float owed; string error, testLevel = "";
 
         void Awake()
         {
-            Application.targetFrameRate = -1; QualitySettings.vSyncCount = 1; view = Part<FrameRenderer>(); sound = Part<SoundPlayer>(); Load(startChapter, startStage);
+            Application.targetFrameRate = -1; QualitySettings.vSyncCount = 1; view = TryGetComponent<IFrameView>(out var v) ? v : gameObject.AddComponent<FrameRenderer>(); sound = TryGetComponent<ISoundOutput>(out var o) ? o : gameObject.AddComponent<SoundPlayer>(); input = TryGetComponent<IInputSource>(out var i) ? i : new PlayerInput(); Load(startChapter, startStage);
         }
-        T Part<T>() where T : Component => TryGetComponent<T>(out var c) ? c : gameObject.AddComponent<T>();
 
         void Load(int chapter, int stage)
         {
             error = null; game = null;
             try
             {
-                content = ContentLoader.Load(); if (PlayerPrefs.HasKey(TestLevelKey)) testLevel = PlayerPrefs.GetString(TestLevelKey);
+                content = ContentLoader.Load(look); if (PlayerPrefs.HasKey(TestLevelKey)) testLevel = PlayerPrefs.GetString(TestLevelKey);
                 if (content.Db.Levels.ContainsKey(testLevel)) { content.Db.Chapters.Insert(0, new ChapterData { id = "test", stages = { new StageData { type = "platform", level = testLevel, music = "shrine" } } }); chapter = stage = 0; } PlayerPrefs.DeleteKey(TestLevelKey);
                 foreach (var problem in ContentCheck.Run(content.Db)) Debug.LogWarning("Content: " + problem);
                 view.Setup(content); sound.Setup(content); frame = new Frame(content.Db); game = new GameFlow(content.Db, Environment.TickCount); if (chapter > 0 || stage > 0) game.GoTo(chapter, stage);
@@ -34,8 +34,8 @@ namespace Hanuman.Game
 
         void Update()
         {
-            if (Application.isEditor || Debug.isDebugBuild) DevKeys(); if (game == null) return;
-            if (input.PausePressed) { game.Paused = !game.Paused; input.Forget(); } if (input.MutePressed) sound.muted = !sound.muted;
+            if (TestKeys) DevKeys(); if (game == null) return;
+            if (input.PausePressed) { game.Paused = !game.Paused; input.Forget(); } if (input.MutePressed) sound.Muted = !sound.Muted;
             if (!game.Paused) input.Gather(); owed = Mathf.Min(owed + Time.unscaledDeltaTime, .1f);
             try
             {
@@ -45,10 +45,16 @@ namespace Hanuman.Game
             catch (Exception e) { Fail(e); }
         }
 
-        // F5 loads all files again and restarts this stage. Page Down and Page Up move between stages.
+#if HANUMAN_TEST_KEYS
+        static bool TestKeys => true;
+#else
+        static bool TestKeys => Application.isEditor || Debug.isDebugBuild;
+#endif
+        void NextLook() { var all = content.Db.Game.looks; if (all.Count < 2) return; look = all[(all.FindIndex(l => l.name == content.Db.Look.name) + 1) % all.Count].name; Debug.Log("Look: " + look); }
+        // F5 loads all files again and restarts this stage, F2 does the same with the next look. Page Down and Page Up move between stages.
         void DevKeys()
         {
-            int c = game?.Chapter ?? 0, s = game?.Index ?? 0; if (Input.GetKeyDown(KeyCode.F5)) Load(c, s); if (game == null) return;
+            int c = game?.Chapter ?? 0, s = game?.Index ?? 0; if (Input.GetKeyDown(KeyCode.F2) && content?.Db != null) { NextLook(); Load(c, s); } if (Input.GetKeyDown(KeyCode.F5)) Load(c, s); if (game == null) return;
             if (Input.GetKeyDown(KeyCode.PageDown)) game.GoTo(c, s + 1); if (Input.GetKeyDown(KeyCode.PageUp)) game.GoTo(c, Mathf.Max(0, s - 1));
         }
         void OnApplicationFocus(bool focused) { if (!focused && game != null && !Application.isEditor) game.Paused = true; }

@@ -28,7 +28,7 @@ namespace Hanuman.Core
         public override void Draw(Frame f, PlatformStage w, float x, float y)
         {
             if (flash > 0) f.Light(x, y + Stats.centerY, 60, 3, 3, 3);
-            f.Sprite(sheet, sheet.At(Clip, Age * AnimRate), x, y, Dir < 0); if (Loot > 0 && !falling) f.Sprite("items", "ruby", x + Dir * 4, y + 15);
+            if (w.Map.SolidPixel(X, Y + 2)) f.Shadow(x, y, Stats.hitW * 1.7f); f.Sprite(sheet, sheet.At(Clip, Age * AnimRate), x, y, Dir < 0); if (Loot > 0 && !falling) f.Sprite("items", "ruby", x + Dir * 4, y + 15);
             if (Alert) f.Text("!", x, y + Stats.centerY * 2 - 30, 0xffd040, .5f, 32);
         }
     }

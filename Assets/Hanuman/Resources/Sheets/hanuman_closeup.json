@@ -1,28 +1,18 @@
 {
  "name": "hanuman_closeup",
  "lit": true,
- "width": 1024,
- "height": 621,
+ "scale": 2,
+ "width": 2048,
+ "height": 1242,
  "frames": [
-  { "name": "face_0", "x": 0, "y": 0, "w": 230, "h": 310, "ox": 124, "oy": 104 },
-  { "name": "face_1", "x": 231, "y": 0, "w": 230, "h": 310, "ox": 124, "oy": 104 },
-  { "name": "face_2", "x": 462, "y": 0, "w": 230, "h": 310, "ox": 124, "oy": 104 },
-  { "name": "face_3", "x": 693, "y": 0, "w": 230, "h": 310, "ox": 124, "oy": 104 },
-  { "name": "face_4", "x": 0, "y": 311, "w": 230, "h": 310, "ox": 124, "oy": 104 },
-  { "name": "hand", "x": 231, "y": 311, "w": 270, "h": 170, "ox": 210, "oy": 55 }
+  {"name": "face_0", "x": 0, "y": 0, "w": 650, "h": 620, "ox": 248, "oy": 208},
+  {"name": "face_1", "x": 652, "y": 0, "w": 650, "h": 620, "ox": 248, "oy": 208},
+  {"name": "face_2", "x": 1304, "y": 0, "w": 648, "h": 620, "ox": 246, "oy": 208},
+  {"name": "face_3", "x": 0, "y": 622, "w": 646, "h": 620, "ox": 244, "oy": 208},
+  {"name": "face_4", "x": 648, "y": 622, "w": 644, "h": 620, "ox": 242, "oy": 208},
+  {"name": "hand", "x": 1294, "y": 622, "w": 2, "h": 2, "ox": 0, "oy": 0}
  ],
  "clips": [
-  {
-   "name": "face",
-   "fps": 6,
-   "loop": false,
-   "frames": [
-    "face_0",
-    "face_1",
-    "face_2",
-    "face_3",
-    "face_4"
-   ]
-  }
+  {"name": "face", "fps": 6, "loop": false, "frames": ["face_0", "face_1", "face_2", "face_3", "face_4"]}
  ]
 }

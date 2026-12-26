@@ -1,0 +1,12 @@
+{
+  "look": "film",
+  "panel": "stone",
+  "looks": [
+    { "name": "film", "packs": ["film"], "pixels": 4, "colours": 128, "rim": 1, "panel": "", "swaps": [] },
+    { "name": "new", "packs": [], "pixels": 2, "colours": 48, "rim": 1, "panel": "", "swaps": [] },
+    { "name": "soft", "packs": ["soft"], "pixels": 2, "colours": 48, "rim": 1, "panel": "", "swaps": [] },
+    { "name": "strong", "packs": ["strong"], "pixels": 2, "colours": 48, "rim": 1, "panel": "", "swaps": [] },
+    { "name": "classic", "packs": ["classic"], "pixels": 1, "colours": 22, "rim": 0, "effects": false, "panel": "", "swaps": [] }
+  ],
+  "swaps": []
+}

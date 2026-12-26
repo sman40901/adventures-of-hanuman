@@ -74,8 +74,9 @@ namespace Hanuman.Core
         public override void Spawn(PlatformStage w) { X = Data.x * Tile.Size; Y = Data.y * Tile.Size; }
         public override void Draw(Frame f, PlatformStage w, float x, float y)
         {
-            var s = w.Skin; f.Sprite(s, s.Frame("torch"), x, y); f.Clip("fx", "flame", Age + X, x + 16, y + 2);
-            float k = .9f + MathX.Sin(Age * 13 + X) * .08f + MathX.Sin(Age * 29 + X) * .06f; f.Light(x + 16, y - 2, 150, 1.5f * k, .84f * k, .4f * k);
+            var s = w.Skin; f.Sprite(s, s.Frame("torch"), x, y); float k = .9f + MathX.Sin(Age * 13 + X) * .08f + MathX.Sin(Age * 29 + X) * .06f;
+            f.Glow(x + 16, y - 4, 62, 0xff7a28, .3f * k); f.Clip("fx", "flame", Age + X, x + 16, y + 2); for (int i = 0; i < 4; i++) { float a = (Age * .7f + i * .25f + X * .13f) % 1; f.Glow(x + 16 + MathX.Sin(a * 7 + i * 2 + X) * 5 * (.4f + a), y - 8 - a * 34, 2.2f, 0xffa040, 1 - a); }
+            f.Light(x + 16, y - 2, 150, 1.5f * k, .84f * k, .4f * k);
         }
     }
 

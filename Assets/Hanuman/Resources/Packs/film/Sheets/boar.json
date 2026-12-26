@@ -1,0 +1,29 @@
+{
+ "name": "boar",
+ "lit": true,
+ "scale": 4,
+ "width": 2048,
+ "height": 744,
+ "frames": [
+  {"name": "walk_0", "x": 0, "y": 0, "w": 300, "h": 240, "ox": 156, "oy": 236},
+  {"name": "walk_1", "x": 304, "y": 0, "w": 308, "h": 240, "ox": 164, "oy": 236},
+  {"name": "walk_2", "x": 616, "y": 0, "w": 308, "h": 240, "ox": 164, "oy": 232},
+  {"name": "walk_3", "x": 928, "y": 0, "w": 308, "h": 240, "ox": 164, "oy": 236},
+  {"name": "walk_4", "x": 1240, "y": 0, "w": 300, "h": 240, "ox": 156, "oy": 236},
+  {"name": "walk_5", "x": 1544, "y": 0, "w": 288, "h": 240, "ox": 148, "oy": 236},
+  {"name": "walk_6", "x": 0, "y": 244, "w": 292, "h": 240, "ox": 148, "oy": 232},
+  {"name": "walk_7", "x": 296, "y": 244, "w": 292, "h": 244, "ox": 148, "oy": 236},
+  {"name": "charge_0", "x": 592, "y": 244, "w": 308, "h": 240, "ox": 172, "oy": 240},
+  {"name": "charge_1", "x": 904, "y": 244, "w": 324, "h": 236, "ox": 188, "oy": 232},
+  {"name": "charge_2", "x": 1232, "y": 244, "w": 308, "h": 228, "ox": 172, "oy": 232},
+  {"name": "charge_3", "x": 1544, "y": 244, "w": 296, "h": 244, "ox": 160, "oy": 236},
+  {"name": "charge_4", "x": 0, "y": 492, "w": 304, "h": 252, "ox": 168, "oy": 236},
+  {"name": "charge_5", "x": 308, "y": 492, "w": 312, "h": 240, "ox": 176, "oy": 236},
+  {"name": "charge_6", "x": 624, "y": 492, "w": 304, "h": 244, "ox": 168, "oy": 244},
+  {"name": "charge_7", "x": 932, "y": 492, "w": 296, "h": 240, "ox": 160, "oy": 244}
+ ],
+ "clips": [
+  {"name": "walk", "fps": 8, "loop": true, "frames": ["walk_0", "walk_1", "walk_2", "walk_3", "walk_4", "walk_5", "walk_6", "walk_7"]},
+  {"name": "charge", "fps": 20, "loop": true, "frames": ["charge_0", "charge_1", "charge_2", "charge_3", "charge_4", "charge_5", "charge_6", "charge_7"]}
+ ]
+}

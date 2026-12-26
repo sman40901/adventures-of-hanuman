@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Hanuman.Game
 {
     /// <summary>Keyboard and gamepad. Presses are kept until a game step uses them, so none are lost between steps.</summary>
-    public sealed class PlayerInput
+    public sealed class PlayerInput : IInputSource
     {
         bool jump, action;
         static bool Held(params KeyCode[] keys) { foreach (var k in keys) if (Input.GetKey(k)) return true; return false; }

@@ -15,7 +15,9 @@ namespace Hanuman.Core
         readonly List<Spark> sparks = new List<Spark>();
         public static readonly int[] Dust = { 0xb98a58, 0x80543f, 0xefd09a }, Fire = { 0xffd040, 0xff8a1c, 0xfffbd0 }, Stone = { 0x8b909e, 0x565b70, 0xcdd0cc }, Blood = { 0xb5341f, 0xff5a50 };
 
-        public GameContext(ContentDb content, int seed = 1) { Content = content; Rng = new Random(seed); NewGame(); }
+        public GameContext(ContentDb content, int seed = 1) { Content = content; Rng = new Random(seed); Panel = Registry.Panels.Make(content.PanelName); NewGame(); }
+        /// <summary>The status panel in use. Levels keep clear of the part of the screen it covers.</summary>
+        public readonly Panel Panel; public int PlayHeight => Frame.Height - Panel.Height;
         public void NewGame() { Strength = Content.Hero.strength; Gems = Food = 0; PlayTime = 0; Bag.Clear(); sparks.Clear(); Message = ""; }
         public float Random(float a = 0, float b = 1) => a + (float)Rng.NextDouble() * (b - a);
         public void Say(string t) { if (Message == t || string.IsNullOrEmpty(t)) return; Message = t; MessageTime = Time; }

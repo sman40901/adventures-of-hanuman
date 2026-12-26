@@ -16,7 +16,7 @@ Shader "Hanuman/Glow"
             float4 frag (v2f_img i) : SV_Target
             {
                 float3 s = 0; float k = 0;
-                for (int n = -6; n <= 6; n++) { float w = exp(-n * n / 14.0); s += max(0.0, tex2D(_MainTex, i.uv + _HBlur.xy * n).rgb - _HBlur.z) * w; k += w; }
+                for (int n = -6; n <= 6; n++) { float w = exp(-n * n / 14.0); float2 p = i.uv + _HBlur.xy * n; float3 c = (tex2D(_MainTex, p + _HBlur.xy * 0.25).rgb + tex2D(_MainTex, p - _HBlur.xy * 0.25).rgb) * 0.5; s += max(0.0, c - _HBlur.z) * w; k += w; }
                 return float4(s / k * _HBlur.w, 1.0);
             }
             ENDCG

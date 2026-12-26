@@ -18,7 +18,7 @@ namespace Hanuman.Core
         {
             float t = G.Time, o = MathX.Ease(open), d = MathX.Clamp(bite / 1.6f), sx = MathX.Lerp(486, 452, o) - MathX.Ease(bite / 1.5f) * 30, bob = MathX.Round(MathX.Sin(t * 1.4f) * 3), x = MathX.Lerp(168, 190, o);
             f.Ambient = Vec3.Lerp(new Vec3(.42f, .32f, .46f), new Vec3(.2f, .18f, .42f), d); f.Key = Vec3.Lerp(new Vec3(1.05f, .58f, .28f), new Vec3(.4f, .24f, .22f), d); f.KeyDir = new Vec3(.85f, .05f, .5f);
-            f.Sky("sky_high"); f.Sun(sx, 168, MathX.Lerp(98, 86, o)); f.Layer("clouds_far", t * 12, 205); f.Sprite("hanuman_closeup", "hand", x + 172, 108 + bob); f.Sprite("hanuman_closeup", "face_" + MathX.Round(open * 4), x, 128 + bob); f.Sprite("hanuman_closeup", "hand", x + 156, 250 - bob);
+            f.Sky(Sky("sky_high")); f.Sun(sx, 168, MathX.Lerp(98, 86, o)); if (!Layers(f)) f.Layer("clouds_far", t * 12, 205); EffectsBehind(f); f.Sprite("hanuman_closeup", "hand", x + 172, 108 + bob); f.Sprite("hanuman_closeup", "face_" + MathX.Round(open * 4), x, 128 + bob); f.Sprite("hanuman_closeup", "hand", x + 156, 250 - bob);
             if (struck)
             {
                 float y = MathX.Lerp(-140, 118, MathX.Ease((bite - 1.5f) / .8f)); f.Sprite("clouds", "storm_0", 500, y + 74); f.Sprite("clouds", "storm_1", 590, y + 78); f.Sprite("indra", "indra", 530, y); f.Sprite("clouds", "storm_2", 540, y + 88); f.Light(500, y - 104, 260, 1.1f, 1.5f, 2.4f, 60);

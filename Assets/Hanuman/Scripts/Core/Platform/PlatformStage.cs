@@ -13,6 +13,7 @@ namespace Hanuman.Core
         /// <summary>Levers pulled so far, by id, and items carried, by id with their picture.</summary>
         public readonly HashSet<string> Signals = new HashSet<string>(); public readonly Dictionary<string, string> Items = new Dictionary<string, string>();
         public EntityData Checkpoint; public string LeverHint; public float CamX, CamY;
+        protected override List<string> EffectNames => Data.effects.Count > 0 ? Data.effects : Level.effects; public override float ViewX => CamX; public override float ViewY => CamY;
         TileSkin skin; float inside, introTime; int line;
 
         protected override void Enter()
@@ -52,7 +53,7 @@ namespace Hanuman.Core
         }
         void Follow(float dt)
         {
-            float x = MathX.Clamp(Hero.X - 320 + Hero.Dir * 40, 0, Map.W * Tile.Size - Frame.Width), y = MathX.Clamp(Hero.Y - 190, 0, Map.H * Tile.Size - Frame.PlayHeight);
+            float x = MathX.Clamp(Hero.X - 320 + Hero.Dir * 40, 0, Map.W * Tile.Size - Frame.Width), y = MathX.Clamp(Hero.Y - 190, 0, Map.H * Tile.Size - G.PlayHeight);
             CamX = MathX.Follow(CamX, x, 4, dt); CamY = MathX.Follow(CamY, y, 4.5f, dt);
         }
 
@@ -64,10 +65,10 @@ namespace Hanuman.Core
             f.Sky(b.sky); if (b.sun) f.Sun(MathX.Lerp(b.sunX0, b.sunX1, along), MathX.Lerp(b.sunY0, b.sunY1, MathX.Ease(along)), MathX.Lerp(b.sunR0, b.sunR1, along));
             foreach (var p in b.layers) f.Layer(p.image, cx * p.depth + G.Time * p.drift, p.y - cy * p.depth);
             skin.DrawBack(f, cx, cy); foreach (var e in Entities) if (e.Behind && Visible(e, cx, cy)) e.Draw(f, this, e.X - cx, e.Y - cy);
-            skin.DrawFront(f, cx, cy); foreach (var e in Entities) if (!e.Behind && Visible(e, cx, cy)) e.Draw(f, this, e.X - cx, e.Y - cy);
+            EffectsBehind(f); skin.DrawFront(f, cx, cy); foreach (var e in Entities) if (!e.Behind && Visible(e, cx, cy)) e.Draw(f, this, e.X - cx, e.Y - cy);
             DrawHero(f, cx, cy); var stone = G.Content.Sheet("items");
             foreach (var s in Shots) f.Sprite(stone, stone.At(s.Clip, s.Spin), s.X - cx, s.Y - cy);
-            foreach (var s in Bolts) { f.Clip("fx", s.Clip, s.Spin, s.X - cx, s.Y - cy, s.Vx > 0); f.Light(s.X - cx, s.Y - cy, 90, 1.5f, .7f, .25f); }
+            foreach (var s in Bolts) { f.Glow(s.X - cx, s.Y - cy, 30, 0xff6a18, .55f); f.Clip("fx", s.Clip, s.Spin, s.X - cx, s.Y - cy, s.Vx > 0); f.Light(s.X - cx, s.Y - cy, 90, 1.5f, .7f, .25f); }
             G.DrawSparks(f, cx, cy); if (Talking && introTime > 1 && G.Time % 1 < .7f) f.Text(G.Touch ? "TAP" : "SPACE", 628, 298, 0xffffff, 1);
         }
         protected virtual void DrawHero(Frame f, int cx, int cy) => Hero.Draw(f, Hero.X - cx, Hero.Y - cy, G.Time);

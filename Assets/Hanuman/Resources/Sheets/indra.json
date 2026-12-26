@@ -1,10 +1,11 @@
 {
  "name": "indra",
  "lit": true,
- "width": 1024,
- "height": 196,
+ "scale": 2,
+ "width": 512,
+ "height": 392,
  "frames": [
-  { "name": "indra", "x": 0, "y": 0, "w": 196, "h": 196, "ox": 112, "oy": 122 }
+  { "name": "indra", "x": 0, "y": 0, "w": 392, "h": 392, "ox": 224, "oy": 244 }
  ],
  "clips": []
 }

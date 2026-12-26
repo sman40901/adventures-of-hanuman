@@ -7,9 +7,10 @@ namespace Hanuman.Core
     {
         public static List<string> Run(ContentDb db)
         {
-            var bad = new List<string>();
+            var bad = new List<string>(db.Problems); if (!Registry.Panels.Has(db.PanelName)) bad.Add($"Unknown status panel '{db.PanelName}'. Known: {Registry.Panels.Names}");
             foreach (var s in db.Sheets.Values)
             {
+                if (s.scale < 1) bad.Add($"Sheet {s.name}: scale must be 1 or more"); if (db.Pictures.Count > 0 && !db.Pictures.ContainsKey(s.name)) bad.Add($"Sheet {s.name} has no picture file");
                 foreach (var f in s.frames) if (f.x < 0 || f.y < 0 || f.w <= 0 || f.h <= 0 || f.x + f.w > s.width || f.y + f.h > s.height) bad.Add($"Sheet {s.name}: frame {f.name} lies outside the picture");
                 foreach (var c in s.clips) { if (c.frames.Count == 0) bad.Add($"Sheet {s.name}: clip {c.name} is empty"); foreach (var f in c.frames) if (s.Frame(f) == null) bad.Add($"Sheet {s.name}: clip {c.name} uses missing frame {f}"); }
             }
@@ -24,11 +25,14 @@ namespace Hanuman.Core
             {
                 if (!Registry.Stages.Has(s.type)) bad.Add($"Chapter {c.id}: unknown stage type '{s.type}'. Known: {Registry.Stages.Names}");
                 if (!string.IsNullOrEmpty(s.level) && !db.Levels.ContainsKey(s.level)) bad.Add($"Chapter {c.id}: missing level '{s.level}'");
+                if (!string.IsNullOrEmpty(s.music) && db.Music.Count > 0 && !db.Music.ContainsKey(s.music)) bad.Add($"Chapter {c.id}: missing music '{s.music}'"); if (s.type == "flight" && !Registry.Bosses.Has(s.boss)) bad.Add($"Chapter {c.id}: unknown boss '{s.boss}'. Known: {Registry.Bosses.Names}");
+                if (!string.IsNullOrEmpty(s.sky) && !db.Sheets.ContainsKey("@" + s.sky)) bad.Add($"Chapter {c.id}: missing sky '{s.sky}'"); foreach (var p in s.layers) if (!db.Sheets.ContainsKey("@" + p.image)) bad.Add($"Chapter {c.id}: missing backdrop '{p.image}'"); Effects($"Chapter {c.id}: ", s.effects, bad);
             }
             if (db.Chapters.Count == 0) bad.Add("There is no chapter to play");
             return bad;
         }
 
+        static void Effects(string at, List<string> names, List<string> bad) { foreach (var n in names) if (!Registry.Effects.Has(n)) bad.Add($"{at}unknown effect '{n}'. Known: {Registry.Effects.Names}"); }
         static void Level(ContentDb db, LevelData l, List<string> bad)
         {
             string at = "Level " + l.id + ": "; if (l.tiles.Count == 0) { bad.Add(at + "no tiles"); return; }
@@ -45,7 +49,7 @@ namespace Hanuman.Core
                 if (e.type == "decor" && skin != null && skin.Frame(e.sprite) == null) bad.Add($"{at}decor uses missing picture '{e.sprite}'");
                 if (e.type == "barrier" && !ids.Contains(e.needs ?? "")) bad.Add($"{at}barrier at {e.x},{e.y} needs '{e.needs}', which nothing in the level gives");
             }
-            if (!exit) bad.Add(at + "there is no exit");
+            Effects(at, l.effects, bad); if (!exit) bad.Add(at + "there is no exit");
             foreach (var p in l.backdrop.layers) if (!db.Sheets.ContainsKey("@" + p.image)) bad.Add($"{at}missing backdrop '{p.image}'");
             if (!db.Sheets.ContainsKey("@" + l.backdrop.sky)) bad.Add($"{at}missing sky '{l.backdrop.sky}'");
         }

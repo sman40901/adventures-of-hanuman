@@ -18,9 +18,14 @@ A 2D action platformer about the whole life of Hanuman, in the spirit of the Bit
 | Pause | P or Esc | Start |
 | Sound on or off | M | |
 
-While testing: **F5** loads all files again and restarts the stage. **Page Down** and **Page Up** move between stages.
+While testing: **F5** loads all files again and restarts the stage. **F2** changes the look of the whole game. **Page Down** and **Page Up** move between stages.
+
+## Make the Windows game
+
+**Hanuman > Build Windows game** makes `Builds/Windows/Hanuman.exe`. Players need the whole `Windows` folder, not only the `.exe`. **Build Windows test version** makes the same game with the testing keys above still working. Close either with Alt+F4.
 
 ## Read next
 
 - [Docs/ADDING_CONTENT.md](Docs/ADDING_CONTENT.md): how to add levels, enemies, art, sounds and chapters
+- [Docs/SWAPPING.md](Docs/SWAPPING.md): how to exchange any picture, sound, look or module
 - [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md): how the software is designed, and why

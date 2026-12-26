@@ -31,5 +31,8 @@ namespace Hanuman.Core
         public static readonly Catalog<Entity> Entities = new Catalog<Entity>();
         public static readonly Catalog<FoeBehaviour> Behaviours = new Catalog<FoeBehaviour>();
         public static readonly Catalog<Stage> Stages = new Catalog<Stage>();
+        public static readonly Catalog<FlightBoss> Bosses = new Catalog<FlightBoss>();
+        public static readonly Catalog<Panel> Panels = new Catalog<Panel>();
+        public static readonly Catalog<Effect> Effects = new Catalog<Effect>();
     }
 }

@@ -51,6 +51,8 @@ Things you can place, each at a cell `x, y` counted from the top left:
 | `exit` | ends the level | |
 | any enemy name | the enemy | `a`, `b`: the columns it walks between |
 
+**Air and light.** `"effects": ["mist", "shafts", "dust", "foreground"]` adds drifting mist, sunbeams through every window, dust and dark leaves close to the eye. `embers` adds rising sparks.
+
 ## An enemy
 
 **Hanuman > New enemy** makes a file that already works, with borrowed pictures. Then change the numbers:
@@ -70,15 +72,17 @@ Things you can place, each at a cell `x, y` counted from the top left:
 
 **The easy way.** Name the picture `wolf@64x48.png`. It is cut into 64 x 48 cells: the first row is the clip `walk`, the second `attack`, the third `hurt`. Creatures face right and stand on the bottom edge of the cell.
 
-**The full way.** Put `wolf.json` next to `wolf.png`, with a name, a rectangle and an anchor for each picture, and clips with their speed. Every sheet in the folder is an example.
+For finer art add how many picture pixels make one game pixel: `wolf@128x96@2.png` is the same size on screen as `wolf@64x48.png`, with twice the detail.
+
+**The full way.** Put `wolf.json` next to `wolf.png`, with a name, a rectangle and an anchor for each picture, and clips with their speed. Numbers count pixels of the picture, and `scale` says how many of them make one game pixel. Every sheet in the folder is an example.
 
 **Light.** To make torches shape a sprite, right click it and choose **Hanuman > Make normal map**. This writes `wolf_n.png`. You can also paint one yourself: red is right, green is down, blue is shine. A sprite without one still works, but looks flatter.
 
-**Size.** The game picture is 640 x 360 pixels and one cell is 32 x 32. Hanuman is about 70 pixels tall. Import settings for pixel art are applied automatically.
+**Size.** The game view is 640 x 360 game pixels and one cell is 32 x 32. Hanuman is about 70 tall. The current art has 2 picture pixels per game pixel. For a backdrop, add `@2` to the name, or a `.json` next to it with `{ "scale": 2 }`. Import settings for pixel art are applied automatically.
 
 **A new look for levels.** Copy `shrine_tiles.png`, `shrine_tiles_n.png` and `shrine_tiles.json` under a new name, set `name` in the `.json`, repaint, and set `"tileset"` in the level.
 
-**The generated art.** The current art and sounds are made by the scripts in `Tools/ArtGenerator`. You can replace any file with hand-made art of the same name. Running the generator again would overwrite it.
+**The generated art.** The current art and sounds are made by the scripts in `Tools/ArtGenerator`, except the child Hanuman. He is a 3D model in `Tools/HeroModel`: `child.py` holds his looks, `poses.py` his poses, and `export.py` draws them into the `hero` and `hanuman_closeup` sheets. To give him a new move, add a clip to `poses.py` and run `export.py`. To replace it with hand-made art, use an art pack ([SWAPPING.md](SWAPPING.md)). Running the generator overwrites the base files and the packs `soft`, `strong` and `classic`, but never your own packs. The film-style child, which is the one switched on, comes from `ArtSource/child-hanuman` and `Tools/ChildModel`, and the enemies and Anjana of that look from `Tools/CreatureModels`; see the README in each.
 
 ## A chapter
 
@@ -91,7 +95,7 @@ A chapter is a list of stages, played in order. Chapters play in file name order
 ] }
 ```
 
-Stage types: `title`, `story`, `platform`, `leap`, `flight`, `sun`, `end`.
+Stage types: `title`, `story`, `platform`, `leap`, `flight`, `sun`, `end`. Stages without a level can also set `sky`, `layers` and `effects`, and a `flight` can set `boss`.
 
 ## New rules, in code
 
@@ -105,4 +109,4 @@ public sealed class Sleeper : FoeBehaviour
 }
 ```
 
-`"behaviour": "sleeper"` now works in any enemy file. The same is true for `Entity` (things in levels, where the name also appears in the level editor) and `Stage` (new kinds of play, such as a boss arena).
+`"behaviour": "sleeper"` now works in any enemy file. The same is true for `Entity` (things in levels, where the name also appears in the level editor) and `Stage` (new kinds of play, such as a boss arena). Status panels, effects and flight bosses work the same way: see [SWAPPING.md](SWAPPING.md).
