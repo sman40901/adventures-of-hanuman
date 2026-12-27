@@ -1,0 +1,25 @@
+{
+ "name": "rakshasa_guard",
+ "lit": true,
+ "scale": 4,
+ "width": 2048,
+ "height": 672,
+ "frames": [
+  {"name": "walk_0", "x": 0, "y": 0, "w": 116, "h": 344, "ox": 64, "oy": 340},
+  {"name": "walk_1", "x": 120, "y": 0, "w": 156, "h": 344, "ox": 88, "oy": 340},
+  {"name": "walk_2", "x": 280, "y": 0, "w": 204, "h": 344, "ox": 108, "oy": 340},
+  {"name": "walk_3", "x": 488, "y": 0, "w": 184, "h": 348, "ox": 104, "oy": 344},
+  {"name": "walk_4", "x": 676, "y": 0, "w": 128, "h": 344, "ox": 76, "oy": 340},
+  {"name": "walk_5", "x": 808, "y": 0, "w": 140, "h": 344, "ox": 64, "oy": 340},
+  {"name": "walk_6", "x": 952, "y": 0, "w": 156, "h": 344, "ox": 72, "oy": 340},
+  {"name": "walk_7", "x": 1112, "y": 0, "w": 144, "h": 344, "ox": 68, "oy": 340},
+  {"name": "attack_0", "x": 1260, "y": 0, "w": 360, "h": 324, "ox": 220, "oy": 320},
+  {"name": "attack_1", "x": 1624, "y": 0, "w": 308, "h": 320, "ox": 176, "oy": 316},
+  {"name": "attack_2", "x": 0, "y": 352, "w": 344, "h": 308, "ox": 120, "oy": 304},
+  {"name": "attack_3", "x": 348, "y": 352, "w": 276, "h": 320, "ox": 108, "oy": 316}
+ ],
+ "clips": [
+  {"name": "walk", "fps": 9, "loop": true, "frames": ["walk_0", "walk_1", "walk_2", "walk_3", "walk_4", "walk_5", "walk_6", "walk_7"]},
+  {"name": "attack", "fps": 10, "loop": false, "frames": ["attack_0", "attack_1", "attack_2", "attack_3"]}
+ ]
+}

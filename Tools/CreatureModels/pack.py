@@ -1,6 +1,7 @@
 """python pack.py drawings outfolder [creature...]: trims the drawings and lays them out in the sheets of the look."""
 import json,sys; from pathlib import Path; import numpy as np; from PIL import Image
-CLIPS=dict(boar=dict(walk=(8,True,8),charge=(20,True,8)),vulture=dict(fly=(12,True,8)),rahu=dict(jaw=(6,False,4)),indra={},anjana=dict(walk=(9,True,8)),leopard=dict(walk=(10,True,8),run=(18,True,8)),cobra=dict(walk=(7,True,8),strike=(16,False,4)))
+FIGHTER=dict(walk=(9,True,8),attack=(10,False,4))
+CLIPS=dict(rakshasa_guard=FIGHTER,kinkara=dict(walk=(8,True,8),attack=(8,False,4)),rakshasa_archer=dict(walk=(9,True,8),attack=(7,False,4)),boar=dict(walk=(8,True,8),charge=(20,True,8)),vulture=dict(fly=(12,True,8)),rahu=dict(jaw=(6,False,4)),indra={},anjana=dict(walk=(9,True,8)),leopard=dict(walk=(10,True,8),run=(18,True,8)),cobra=dict(walk=(7,True,8),strike=(16,False,4)))
 SINGLE=dict(rahu=['hurt'],indra=['indra'])
 def box(c): ys,xs=np.where(c[...,3]>0); return int(xs.min()),int(ys.min()),int(xs.max())+1,int(ys.max())+1
 def anchors(who,F):
@@ -20,9 +21,9 @@ def pack(who,G,OUT,width=2048,gap=4):
     for k,suffix in ((0,''),(1,'_n')):
         im=np.zeros((H,width,4),np.uint8)
         for q in place: f=q[2]; im[f['y']:f['y']+f['h'],f['x']:f['x']+f['w']]=q[k]
-        Image.fromarray(im).save(OUT/f'{who}{suffix}.png')
+        Image.fromarray(im).save(OUT/f'{who}{suffix}.png',optimize=True)
     rows=lambda a:',\n'.join('  '+json.dumps(q) for q in a); clips=[dict(name=c,fps=f,loop=l,frames=[f'{c}_{i}' for i in range(k)]) for c,(f,l,k) in CLIPS[who].items()]
-    (OUT/f'{who}.json').write_text(f'{{\n "name": "{who}",\n "lit": true,\n "scale": 4,\n "width": {width},\n "height": {H},\n "frames": [\n{rows(q[2] for q in place)}\n ],\n "clips": [\n{rows(clips)}\n ]\n}}\n'); print(who,width,H,len(place))
+    (OUT/f'{who}.json').write_text(f'{{\n "name": "{who}",\n "lit": true,\n "scale": 4,\n "width": {width},\n "height": {H},\n "frames": [\n{rows(q[2] for q in place)}\n ],\n "clips": [\n{rows(clips)}\n ]\n}}\n',newline='\n'); print(who,width,H,len(place))
 if __name__=='__main__':
     OUT=Path(sys.argv[2]); OUT.mkdir(parents=True,exist_ok=True)
     for who in sys.argv[3:] or CLIPS: pack(who,Path(sys.argv[1]),OUT)

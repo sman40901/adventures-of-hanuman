@@ -1,0 +1,25 @@
+{
+ "name": "kinkara",
+ "lit": true,
+ "scale": 4,
+ "width": 2048,
+ "height": 940,
+ "frames": [
+  {"name": "walk_0", "x": 0, "y": 0, "w": 240, "h": 380, "ox": 132, "oy": 376},
+  {"name": "walk_1", "x": 244, "y": 0, "w": 236, "h": 380, "ox": 124, "oy": 376},
+  {"name": "walk_2", "x": 484, "y": 0, "w": 236, "h": 384, "ox": 120, "oy": 380},
+  {"name": "walk_3", "x": 724, "y": 0, "w": 240, "h": 384, "ox": 124, "oy": 380},
+  {"name": "walk_4", "x": 968, "y": 0, "w": 240, "h": 380, "ox": 132, "oy": 376},
+  {"name": "walk_5", "x": 1212, "y": 0, "w": 252, "h": 380, "ox": 136, "oy": 376},
+  {"name": "walk_6", "x": 1468, "y": 0, "w": 264, "h": 384, "ox": 140, "oy": 380},
+  {"name": "walk_7", "x": 1736, "y": 0, "w": 256, "h": 384, "ox": 140, "oy": 380},
+  {"name": "attack_0", "x": 0, "y": 388, "w": 424, "h": 500, "ox": 244, "oy": 496},
+  {"name": "attack_1", "x": 428, "y": 388, "w": 272, "h": 552, "ox": 108, "oy": 548},
+  {"name": "attack_2", "x": 704, "y": 388, "w": 348, "h": 364, "ox": 120, "oy": 360},
+  {"name": "attack_3", "x": 1056, "y": 388, "w": 300, "h": 372, "ox": 108, "oy": 368}
+ ],
+ "clips": [
+  {"name": "walk", "fps": 8, "loop": true, "frames": ["walk_0", "walk_1", "walk_2", "walk_3", "walk_4", "walk_5", "walk_6", "walk_7"]},
+  {"name": "attack", "fps": 8, "loop": false, "frames": ["attack_0", "attack_1", "attack_2", "attack_3"]}
+ ]
+}

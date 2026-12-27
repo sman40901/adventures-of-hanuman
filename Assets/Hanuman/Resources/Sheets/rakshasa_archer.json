@@ -1,0 +1,25 @@
+{
+ "name": "rakshasa_archer",
+ "lit": true,
+ "scale": 4,
+ "width": 2048,
+ "height": 772,
+ "frames": [
+  {"name": "walk_0", "x": 0, "y": 0, "w": 144, "h": 352, "ox": 82, "oy": 348},
+  {"name": "walk_1", "x": 148, "y": 0, "w": 172, "h": 352, "ox": 82, "oy": 348},
+  {"name": "walk_2", "x": 324, "y": 0, "w": 224, "h": 348, "ox": 102, "oy": 344},
+  {"name": "walk_3", "x": 552, "y": 0, "w": 204, "h": 340, "ox": 98, "oy": 336},
+  {"name": "walk_4", "x": 760, "y": 0, "w": 144, "h": 352, "ox": 82, "oy": 348},
+  {"name": "walk_5", "x": 908, "y": 0, "w": 160, "h": 352, "ox": 78, "oy": 348},
+  {"name": "walk_6", "x": 1072, "y": 0, "w": 168, "h": 348, "ox": 78, "oy": 344},
+  {"name": "walk_7", "x": 1244, "y": 0, "w": 160, "h": 340, "ox": 78, "oy": 336},
+  {"name": "attack_0", "x": 1408, "y": 0, "w": 172, "h": 388, "ox": 82, "oy": 384},
+  {"name": "attack_1", "x": 1584, "y": 0, "w": 172, "h": 388, "ox": 82, "oy": 384},
+  {"name": "attack_2", "x": 1760, "y": 0, "w": 172, "h": 384, "ox": 82, "oy": 380},
+  {"name": "attack_3", "x": 0, "y": 392, "w": 172, "h": 380, "ox": 82, "oy": 376}
+ ],
+ "clips": [
+  {"name": "walk", "fps": 9, "loop": true, "frames": ["walk_0", "walk_1", "walk_2", "walk_3", "walk_4", "walk_5", "walk_6", "walk_7"]},
+  {"name": "attack", "fps": 7, "loop": false, "frames": ["attack_0", "attack_1", "attack_2", "attack_3"]}
+ ]
+}

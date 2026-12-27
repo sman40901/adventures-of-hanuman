@@ -12,7 +12,55 @@ def ramp(a,b,t): q=np.clip((t-a)/(b-a),0,1); return q*q*(3-2*q)
 class Creature:
     file=''; bones=[]; tint=[]; turn=-62; size=72; canvas=(480,400,240,300); ground=None; spin=0      # size: game pixels per unit of the model; spin: turns a model that does not look towards -y
     def pose(self,clip,i): return {}
+    stands=True; lift=0
     def after(self,clip,i,colour): return colour
+    def prepare(self,V,E): pass
+class Biped(Creature):
+    """A figure on two legs. Give the joints of its arms (shoulder, elbow, middle of the hand; as x,y,z or as x,z) and the heights of its hips, knees and hem; the rest is found.
+    Whatever touches the body only through a hand, such as a spear, moves with that hand. `sole` keeps the lower foot on the ground."""
+    R=L=None; hip,knee,hem,neck,ankle=-.02,-.28,-.2,.27,-.43; feet=(.08,.08); grip=.05; fat=.09; held={}; string=None; hold=dict(R=(0,0,1),L=(0,0,1)); hy=.02; skirt=.05; headx=.2; fists=(); waist=None
+    def prepare(self,V,E):
+        from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components,dijkstra; from scipy.spatial import cKDTree
+        first,inv=(q.ravel() for q in np.unique(np.round(V/3e-6).astype(np.int64),axis=0,return_index=True,return_inverse=True)[1:])
+        U=V[first]; e=inv[E]; e=e[e[:,0]!=e[:,1]]; m=len(U); g=lambda e:coo_matrix((np.r_[l_:=np.linalg.norm(U[e[:,0]]-U[e[:,1]],axis=1)+1e-7,l_],(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),shape=(m,m)).tocsr()
+        k,lab=connected_components(g(e)); add=[]      # loose pieces hang on whatever is nearest to them, the smallest first
+        while k>1:
+            n_=np.bincount(lab,minlength=k).astype(float); n_[n_==0]=np.inf; c=int(n_.argmin()); q=np.where(lab==c)[0]; o_=np.where(lab!=c)[0]
+            if not len(o_): break
+            d,i=cKDTree(U[o_]).query(U[q]); j=int(d.argmin()); add.append((q[j],o_[i[j]])); lab[q]=lab[o_[i[j]]]
+        if add: e=np.r_[e,np.array(add)]
+        G=g(e); x,y,z=U.T; core=int(np.linalg.norm(U-np.array([0,-.05,(self.hip+self.neck)/2]),axis=1).argmin()); self.dirs={}; w0=self.waist if self.waist is not None else self.hip+.04; bones=[('chest','body',(0,self.hy,w0),lambda x,y,z:ramp(w0,w0+.12,z))]; taken=np.zeros(m)
+        for n,k in (('R',-1),('L',1)):
+            J=getattr(self,n)
+            if J is None: continue
+            sh,el,ha=(np.array(q) if len(q)==3 else np.array([q[0],(lambda c:(c.min()+c.max())/2)(y[np.hypot(x-q[0],z-q[1])<.02]),q[1]]) for q in J); r=self.grip if np.isscalar(self.grip) else self.grip[n]      # joints given as (x,z) find their own depth
+            ball=np.linalg.norm(U-ha,axis=1)<r; keep=~ball[e].any(1); _,lb=connected_components(g(e[keep])); up=np.linalg.norm(U-(sh+el)/2,axis=1).argmin(); hang=(lb!=lb[core])&(lb!=lb[up])&~ball if n not in self.fists else np.zeros(m,bool)
+            if n in self.held: q=self.held[n](x,y,z); hang=np.where(q,True,hang&False)
+            src=int(np.where(ball)[0][np.linalg.norm(U[ball]-ha,axis=1).argmin()]); d=dijkstra(G,indices=src); a,b=np.linalg.norm(el-ha),np.linalg.norm(sh-el)
+            t1=((U-sh)@(el-sh))/b**2; u=(el-ha)/a; t2=((U-ha)@u)      # along the upper arm, 0 at the shoulder; along the forearm from the hand
+            A=ramp(a+b+.05,a+b-.055,d)*ramp(-.05,.35,t1+np.maximum(0,(a-t2)*0)); A=np.where(d<a+.3*b,1.,A); near=lambda p,q:np.linalg.norm(U-p-np.clip(((U-p)@(q-p))/((q-p)@(q-p)),0,1)[:,None]*(q-p),axis=1); A=A*ramp(self.fat+.05,self.fat,np.minimum(near(sh,el),near(el,ha))-9*((d<a*.8)|((d<.24)&(np.linalg.norm(U-ha,axis=1)<.13)))); A=np.where(hang|ball,1.,A); F=np.where(hang|ball,1.,ramp(a+.035,a-.035,d)); H=np.where(hang|ball,1.,ramp(.062,.030,d))
+            f=lambda q:(lambda x,y,z,q=q[inv]:q); print(WHO,n,'joints',sh.round(3),el.round(3),ha.round(3),'held',hang.sum(),*((U[hang].min(0).round(2),U[hang].max(0).round(2)) if hang.any() else ())); bones+=[('arm'+n,'chest',tuple(sh),f(A)),('fore'+n,'arm'+n,tuple(el),f(F)),('hand'+n,'fore'+n,tuple(ha),f(H))]
+            self.dirs.update({'arm'+n:el-sh,'fore'+n:ha-el,'hand'+n:np.array(self.hold[n],float)}); taken=np.maximum(taken,A)
+        nk=self.neck; bones.append(('head','chest',(0,self.hy,nk),lambda x,y,z:ramp(nk-.02,nk+.035,z)*ramp(self.headx,self.headx-.03,np.abs(x))))
+        h,kn,hm,an=self.hip,self.knee,self.hem,self.ankle
+        for n,k in (('R',-1),('L',1)):
+            fx=self.feet[0 if n=='R' else 1]; bones+=[('leg'+n,'body',(k*fx*.75,self.hy,h),lambda x,y,z,k=k:ramp(h,h-.2,z)*ramp(-1,1,k*x/(.004+self.skirt*ramp(hm-.03,hm+.03,z)))),('shin'+n,'leg'+n,(k*fx,self.hy-.01,kn),lambda x,y,z:ramp(kn+.03,kn-.03,z)*ramp(hm+.02,hm-.03,z)),('foot'+n,'shin'+n,(k*fx,self.hy+.01,an),lambda x,y,z:ramp(an+.02,an-.02,z))]
+        self.bones=bones+self.more(U); self.ground=float(z[taken<.5].min()); self.sole=np.where((V[:,2]<self.ground+.05)&(taken[inv]<.5))[0]
+    def more(self,U): return []
+    def cords(self,P,M): return []      # thin things drawn anew in every frame: (from, to, thickness, colour)
+    def bow(self,M,tips,hand,rest,drawn,colour=(.42,.38,.30)):
+        """string and arrow of a bow in the right hand; drawn: None, or how far the left hand has the string"""
+        at=lambda n,p:(M[n]@np.array([*p,1.]))[:3]; a,b=(at('handR',t) for t in tips); o=at('handR',hand); q=at('handR',rest)
+        if drawn is None: return [(a,b,.0022,colour)]
+        q=at('handL',self.nock); d=(o-q)/np.linalg.norm(o-q); return [(a,q,.0022,colour),(q,b,.0022,colour),(q-d*.02,q+d*.36,.0036,(.30,.16,.07)),(q+d*.36,q+d*.40,.009,(.30,.32,.35)),(q-d*.02,q+d*.035,.009,(.55,.50,.44))]
+    def step(self,t,swing=24,bend=34,bob=.008):
+        """legs of a walk at the angle t"""
+        P={'body':[('move',(0,0,bob*C(2*t)))]}
+        for n,ph in (('L',0),('R',PI)): a=t+ph; P['leg'+n]=[('X',-swing*S(a)-3)]; P['shin'+n]=[('X',4+bend*max(0,C(a+.35)))]; P['foot'+n]=[('X',-8*S(a))]
+        return P
+    def stance(self,front=26,back=22,which='L',bend=20):
+        """a wide stand, one leg ahead"""
+        o='R' if which=='L' else 'L'; return {'leg'+which:[('X',-front)],'shin'+which:[('X',bend)],'foot'+which:[('X',front-bend)],'leg'+o:[('X',back)],'shin'+o:[('X',8)],'foot'+o:[('X',-back*.3)]}
 class Boar(Creature):
     def after(self,c,i,col): return np.clip(col*1.18+.01,0,1)
     file='enemies/boar_v2.glb'; turn=-66; size=74; canvas=(480,360,240,300); ground=-.392
@@ -88,23 +136,68 @@ class Cobra(Creature):
         t=i/8*2*PI
         if c=='walk': return {'b1':[('X',5*S(t)),('Y',4*C(t))],'b2':[('X',-6*S(t+.5)),('Y',5*C(t-.6))],'b3':[('X',5*S(t)),('Y',-6*C(t-.6))],'head':[('X',-4*S(t+.3)),('Z',6*C(t))]}
         a=[(-14,-10,6,14),(16,8,0,-14),(34,30,2,-54),(27,22,2,-42)][i]; return {n:[('X',v)] for n,v in zip(('b1','b2','b3','head'),a)}
-CREATURE=dict(leopard=Leopard,cobra=Cobra,boar=Boar,vulture=Vulture,rahu=Rahu,indra=Indra,anjana=Anjana)
-K=CREATURE[WHO]()
+class Guard(Biped):
+    file='lanka/rakshasa_guard.glb'; turn=-58; size=85.5; canvas=(760,640,340,500); R=((-.15,.035,.20),(-.190,.05,.035),(-.215,-.12,.065)); L=((.15,.035,.20),(.185,.05,.04),(.205,-.0,-.075)); grip=.042
+    hip,knee,hem,neck,ankle=-.05,-.30,-.205,.27,-.44; feet=(.10,.10)
+    def after(self,c,i,col): return np.clip(col*1.25+.01,0,1)
+    def pose(self,c,i):
+        t=i/8*2*PI
+        if c=='walk': return {**self.step(t),'chest':[('X',3),('Z',4*S(t))],'armR':[('to',(.2,.35+.06*S(t),-1))],'foreR':[('to',(-.15,1,.1))],'handR':[('to',(0,.16+.04*S(t),1))],'armL':[('to',(.45,-.42*S(t),-1))],'foreL':[('to',(.15,.35-.42*S(t),-1))],'head':[('X',2*S(2*t))]}
+        up=[(.55,-.75,-.5),(.5,-.1,-.8),(.25,1,-.12),(.35,.6,-.6)][i]; fo=[(-.1,1,.15),(-.05,1,.1),(-.12,1,.02),(-.05,1,.1)][i]; sp=[(0,1,.06),(0,1,.03),(-.03,1,.0),(0,1,.35)][i]; b=[-9,2,16,7][i]; z=[-20,-6,24,10][i]
+        return {**self.stance(*[(20,14),(30,20),(38,30),(28,18)][i]),'chest':[('X',b),('Z',z)],'armR':[('to',up)],'foreR':[('to',fo)],'handR':[('to',sp)],'armL':[('to',[(.5,.8,-.6),(.6,.5,-.7),(.8,-.5,-.6),(.6,.1,-.9)][i])],'foreL':[('to',[(.0,1,.1),(.1,1,.0),(.4,-.2,-1),(.2,.6,-.8)][i])],'head':[('X',-b*.7),('Z',-z*.8)]}
+class Kinkara(Biped):
+    file='lanka/kinkara.glb'; turn=-56; size=92; canvas=(820,760,400,620); R=((-.15,.08,.235),(-.175,.11,.06),(-.265,-.10,.085)); L=((.15,.08,.235),(.31,.065),(.35,-.115)); grip=dict(R=.082,L=.05); fat=.058; hold=dict(R=(-.06,-.14,1),L=(0,0,1))
+    hip,knee,hem,neck,ankle=-.05,-.33,-.26,.28,-.42; feet=(.15,.15); skirt=.08
+    def after(self,c,i,col): return np.clip(col*np.array([1.06,1.12,1.15])+.01,0,1)
+    def pose(self,c,i):
+        t=i/8*2*PI
+        if c=='walk': return {**self.step(t,18,26,.006),'body':[('Y',2.5*S(t)),('move',(0,0,.006*C(2*t)))],'chest':[('X',4),('Z',5*S(t))],'armR':[('to',(.35,.35+.08*S(t),-1))],'foreR':[('to',(.0,.8,.75))],'handR':[('to',(.25,-1,.50+.05*S(2*t)))],'armL':[('to',(.6,-.35*S(t),-1))],'foreL':[('to',(.25,.4-.35*S(t),-1))],'head':[('X',2*S(2*t))]}
+        up=[(.55,-.1,1),(.45,.45,1),(.3,1,-.25),(.4,.7,-.8)][i]; fo=[(.0,-.35,1),(-.1,.5,1),(-.12,1,-.4),(-.1,1,-.3)][i]; ma=[(0,-1,.55),(0,-.2,1),(0,1,-.35),(0,1,.15)][i]; b=[-12,-2,20,12][i]; z=[-14,-4,14,8][i]
+        return {**self.stance(*[(16,14),(24,18),(32,24),(24,18)][i]),'chest':[('X',b),('Z',z)],'armR':[('to',up)],'foreR':[('to',fo)],'handR':[('to',ma)],'armL':[('to',[(.7,.7,-.2),(.7,.4,-.7),(.8,-.5,-.6),(.7,-.1,-.9)][i])],'foreL':[('to',[(.2,1,.3),(.3,1,-.1),(.5,.0,-1),(.3,.5,-.8)][i])],'head':[('X',-b*.7),('Z',-z*.8)]}
+class Archer(Biped):
+    file='lanka/rakshasa_archer.glb'; turn=-60; size=89; canvas=(720,680,330,540); R=((-.095,.17),(-.165,.125),(-.255,.11)); L=((.105,.17),(.20,.07),(.245,-.085)); grip=dict(R=.05,L=.045); fat=.05
+    hip,knee,hem,neck,ankle=-.02,-.27,-.21,.245,-.42; feet=(.10,.10); hy=.03; nock=(.245,-.03,-.10)
+    held=dict(R=lambda x,y,z:(z>-.35)&((x<-.225)|(x<-.122)&(np.abs(z-.115)>.078)))
+    string=staticmethod(lambda x,y,z:(x+.140)**2+(y+.010)**2<.0045**2 and -.32<z<.48 and not .10<z<.172)
+    def after(self,c,i,col): return np.clip(col*np.array([1.35,1.3,1.35])+.015,0,1)
+    def cords(self,p,M): return self.bow(M,((-.142,self.by,.47),(-.142,self.by,-.315)),(-.262,-.10,.13),(-.142,self.by,.11),None if p[0]=='walk' or p[1]==3 else 1)
+    by=-.012
+    def pose(self,c,i):
+        t=i/8*2*PI
+        if c=='walk': return {**self.step(t),'chest':[('X',3),('Z',4*S(t))],'armR':[('to',(.3,.2+.12*S(t),-1))],'foreR':[('to',(.0,1,-.35))],'handR':[('world',[('Z',58),('X',22+4*S(t))])],'armL':[('to',(.45,-.4*S(t),-1))],'foreL':[('to',(.15,.35-.4*S(t),-1))],'head':[('X',2*S(2*t))]}
+        up,fo=[((.15,1,-.25),(-.75,1,.25)),((.8,.55,-.05),(-1,.75,.12)),((1,-.25,.05),(-1,.42,.12)),((1,-.55,.0),(-.55,.35,.5))][i]
+        return {**self.stance(22,18),'chest':[('X',[2,0,-3,-1][i]),('Z',30)],'armR':[('to',(.12,1,.04))],'foreR':[('to',(-.02,1,.06))],'handR':[('world',[('Z',58),('X',[4,1,-2,-7][i])])],'armL':[('to',up)],'foreL':[('to',fo)],'head':[('Z',-26),('X',2)]}
+CREATURE=dict(rakshasa_archer=Archer,kinkara=Kinkara,rakshasa_guard=Guard,leopard=Leopard,cobra=Cobra,boar=Boar,vulture=Vulture,rahu=Rahu,indra=Indra,anjana=Anjana)
+K=CREATURE[WHO](); K.sole=getattr(K,'sole',None)
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=os.path.join(HERE,'..','..','ArtSource',K.file)); s=bpy.context.scene
 o=[o for o in bpy.data.objects if o.type=='MESH'][0]; w=o.matrix_world.copy(); o.parent=None; o.matrix_world=w; bpy.context.view_layer.objects.active=o; o.select_set(True); o.matrix_world=Matrix.Rotation(math.radians(K.spin),4,'Z')@o.matrix_world; bpy.ops.object.transform_apply(); me=o.data
-V=np.array([v.co[:] for v in me.vertices]); L=np.empty(len(me.loops),int); me.loops.foreach_get('vertex_index',L); N0=np.empty(len(L)*3,np.float32); me.corner_normals.foreach_get('vector',N0); N0=N0.reshape(-1,3); X,Y,Z=V.T
+if getattr(K,'string',None):      # the bowstring of the model is cut out, cords() draws a new one
+    import bmesh; bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.delete(bm,geom=[v for v in bm.verts if K.string(*v.co)],context='VERTS'); bm.to_mesh(me); bm.free()
+V=np.array([v.co[:] for v in me.vertices]); L=np.empty(len(me.loops),int); me.loops.foreach_get('vertex_index',L); N0=np.empty(len(L)*3,np.float32); me.corner_normals.foreach_get('vector',N0); N0=N0.reshape(-1,3); X,Y,Z=V.T; ED=np.empty(len(me.edges)*2,int); me.edges.foreach_get('vertices',ED); K.prepare(V,ED.reshape(-1,2))
 W={'body':np.ones(len(V))}; UP={'body':None}; PV={'body':(0,0,0)}
-for n,p,pv,f in K.bones: q=np.clip(f(X,Y,Z),0,1)*np.ones(len(V)); W[n]=W[p]*q; W[p]=W[p]*(1-q); UP[n]=p; PV[n]=pv
+for n,p,pv,f in K.bones:
+    q=np.clip(f(X,Y,Z),0,1)*np.ones(len(V)); UP[n]=p; PV[n]=pv
+    if p=='chest' and n[:3]=='arm': W[n]=(W['chest']+W['body'])*q; W['chest']*=1-q; W['body']*=1-q      # a hand may hang below the waist
+    else: W[n]=W[p]*q; W[p]=W[p]*(1-q)
 def matrices(P):
     M={}
     for n in UP:
         m=Matrix.Identity(4)
-        for a,v in P.get(n,[]): m=(Matrix.Translation(v) if a=='move' else Matrix.Rotation(math.radians(v),4,a))@m
+        for a,v in P.get(n,[]):
+            if a=='to':      # turns the part so that it points to v = (outwards, forwards, up), whatever the part it hangs on does
+                k=-1 if n[-1]=='R' else 1; q=Vector(K.dirs[n]).normalized().rotation_difference(Vector((k*v[0],-v[1],v[2])).normalized()).to_matrix().to_4x4(); m=M[UP[n]].to_3x3().to_4x4().inverted()@q@m
+            elif a=='world':      # turns the part by these turns, whatever the part it hangs on does
+                q=Matrix.Identity(4)
+                for x_,g_ in v: q=Matrix.Rotation(math.radians(g_),4,x_)@q
+                m=M[UP[n]].to_3x3().to_4x4().inverted()@q@m
+            elif a=='roll': r_=Matrix.Rotation(math.radians(v),4,Vector(K.dirs[n]).normalized()); m=m@r_      # around its own length
+            else: m=(Matrix.Translation(v) if a=='move' else Matrix.Rotation(math.radians(v),4,a))@m
         m=Matrix.Translation(PV[n])@m@Matrix.Translation(-Vector(PV[n])); M[n]=(M[UP[n]]@m) if UP[n] else m
     return {n:np.array(m) for n,m in M.items()}
 def shape(P):
-    M=matrices(P); A=np.zeros_like(V); R=np.zeros((len(V),3,3))
+    M=matrices(P); K.M=M; K.up=0.; A=np.zeros_like(V); R=np.zeros((len(V),3,3))
     for n,m in M.items(): A+=W[n][:,None]*(V@m[:3,:3].T+m[:3,3]); R+=W[n][:,None,None]*m[:3,:3]
+    if K.sole is not None and K.stands: K.up=K.ground-A[K.sole,2].min()+K.lift; A[:,2]+=K.up
     me.vertices.foreach_set('co',A.astype(np.float32).ravel()); n_=np.einsum('nij,nj->ni',R[L],N0); n_/=np.linalg.norm(n_,axis=1,keepdims=True)+1e-9; me.update(); me.normals_split_custom_set(n_.tolist()); return A
 m=me.materials[0]; nt=m.node_tree; b=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED'); ou=next(n for n in nt.nodes if n.type=='OUTPUT_MATERIAL'); src=lambda k:b.inputs[k].links[0].from_socket if b.inputs[k].links else None
 em=nt.nodes.new('ShaderNodeEmission'); nt.links.new(em.outputs[0],ou.inputs[0]); T=dict(paint=src('Base Color'),nor=src('Normal') or nt.nodes.new('ShaderNodeNewGeometry').outputs['Normal'],met=src('Metallic'))
@@ -115,17 +208,31 @@ if K.tint:      # small repairs of the paint, by place on the model
         f=at.outputs['Fac']
         if kind=='white': mu=nt.nodes.new('ShaderNodeMath'); mu.operation='MULTIPLY'; nt.links.new(f,mu.inputs[0]); nt.links.new(mr.outputs[0],mu.inputs[1]); f=mu.outputs[0]
         mx=nt.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MULTIPLY' if kind=='white' else 'MIX'; k_=[i for i in mx.inputs if i.enabled]; nt.links.new(f,k_[0]); nt.links.new(T['paint'],k_[1]); k_[2].default_value=(*col,1); T['paint']=[q for q in mx.outputs if q.enabled][0]
+cm=bpy.data.materials.new('cords'); cm.use_nodes=True; cn=cm.node_tree; cn.nodes.clear(); ce=cn.nodes.new('ShaderNodeEmission'); cu=cn.nodes.new('ShaderNodeOutputMaterial'); cn.links.new(ce.outputs[0],cu.inputs[0]); ca=cn.nodes.new('ShaderNodeAttribute'); ca.attribute_name='col'; cg=cn.nodes.new('ShaderNodeNewGeometry'); CO=[None]
+def draw_cords(segs):
+    if CO[0]: bpy.data.objects.remove(CO[0]); CO[0]=None
+    if not segs: return
+    vs,fs,cs=[],[],[]
+    for a,b_,th,col in segs:
+        a,b_=np.array(a)+[0,0,K.up],np.array(b_)+[0,0,K.up]; d=(b_-a)/np.linalg.norm(b_-a); u=np.cross(d,[.3,.2,1.]); u/=np.linalg.norm(u); v=np.cross(d,u); n_=len(vs)
+        for q in (a,b_):
+            for g in range(8): vs.append(q+th*(u*C(g*PI/4)+v*S(g*PI/4))); cs.append((*col,1))
+        fs+=[(n_+g,n_+(g+1)%8,n_+8+(g+1)%8,n_+8+g) for g in range(8)]+[tuple(range(n_,n_+8)),tuple(range(n_+8,n_+16))]
+    me_=bpy.data.meshes.new('cords'); me_.from_pydata([tuple(q) for q in vs],[],fs); at_=me_.attributes.new('col','FLOAT_COLOR','POINT'); at_.data.foreach_set('color',np.array(cs,np.float32).ravel()); me_.materials.append(cm); me_.update(); CO[0]=bpy.data.objects.new('cords',me_); s.collection.objects.link(CO[0])
 r=s.render; r.engine='CYCLES'; s.cycles.samples=16; s.cycles.use_denoising=False; s.cycles.max_bounces=0; r.film_transparent=True; s.view_settings.view_transform='Raw'; r.image_settings.file_format,r.image_settings.color_depth='OPEN_EXR','32'; r.use_persistent_data=True; r.threads_mode='FIXED'; r.threads=1
 cam=bpy.data.cameras.new('c'); cam.type='ORTHO'; co=bpy.data.objects.new('c',cam); s.collection.objects.link(co); s.camera=co
 t=math.radians(K.turn); d=Vector((S(t),-C(t),0)); co.rotation_euler=d.to_track_quat('Z','Y').to_euler(); R=np.array(co.rotation_euler.to_matrix()); RX=Vector(R[:,0]); w_,h_,fx,fy=K.canvas; px=K.size*SC
 r.resolution_x,r.resolution_y=w_,h_; cam.ortho_scale=max(w_,h_)/px; at=Vector((0,0,K.ground or 0)); co.location=at+RX*((w_/2-fx)/px)+Vector((0,0,1))*((fy-h_/2)/px)+d*5
 enc=lambda c: np.where(c<.0031,c*12.92,1.055*np.clip(c,1e-6,1)**(1/2.4)-.055); q8=lambda a:(np.clip(a,0,1)*255+.5).astype(np.uint8); un=lambda a:a[...,:3]/np.maximum(a[...,3:],1e-3)
 for n in FRAMES:
-    c,i=(n.rsplit('_',1)+['0'])[:2] if '_' in n else (n,'0'); A=shape(K.pose(c,int(i))); D={}
+    c,i=(n.rsplit('_',1)+['0'])[:2] if '_' in n else (n,'0'); P_=K.pose(c,int(i)); A=shape(P_); draw_cords(K.cords((c,int(i)),K.M) if hasattr(K,'cords') else []); D={}
     for k,so in T.items():
         for l in list(em.inputs[0].links): nt.links.remove(l)
         if so: nt.links.new(so,em.inputs[0])
         else: em.inputs[0].default_value=(0,0,0,1)
+        for l in list(ce.inputs[0].links): cn.links.remove(l)
+        if k=='met': ce.inputs[0].default_value=(.05,.05,.05,1)
+        else: cn.links.new(ca.outputs['Color'] if k=='paint' else cg.outputs['Normal'],ce.inputs[0])
         f=f'{OUT}/{WHO}_{n}_{k}.exr'; r.filepath=f; bpy.ops.render.render(write_still=True); im=bpy.data.images.load(f); a=np.empty(w_*h_*4,np.float32); im.pixels.foreach_get(a); D[k]=a.reshape(h_,w_,4)[::-1]; bpy.data.images.remove(im); os.remove(f)
     al=np.clip(D['paint'][...,3],0,1); al[al<.02]=0; nn=un(D['nor'])@R; nn/=np.linalg.norm(nn,axis=2,keepdims=True)+1e-6; col=K.after(c,int(i),enc(np.clip(un(D['paint']),0,1)))
     np.savez(f'{OUT}/{WHO}_{n}.npz',c=q8(np.dstack([col,al])),s=q8(np.dstack([nn[...,0]*.494+.502,-nn[...,1]*.494+.502,(.08+.8*np.clip(un(D['met'])[...,0],0,1))*.88,(al>0)*1.])),at=(fx,fy))
