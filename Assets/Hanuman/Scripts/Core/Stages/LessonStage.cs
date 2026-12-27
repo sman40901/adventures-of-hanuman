@@ -46,7 +46,7 @@ namespace Hanuman.Core
             f.Sky(Sky(d < .72f ? "sky_dawn" : "sky_high")); float sy = 170 - noon * 26; f.Sun(486, sy, 104); f.Light(486, sy, 520, 1.1f, .72f, .32f, 90);
             // The world runs away from him: from the mountain of sunrise to the mountain of sunset.
             if (!Layers(f)) { f.Layer("clouds_far", -t * 46, 176); f.Layer("mountains_far", -t * 26, 216); f.Layer("clouds_near", -t * 110, 262); } EffectsBehind(f);
-            f.Glow(486, sy, 190, 0xffc050, .55f + MathX.Sin(t * 2) * .06f); if (G.Content.Sheets.TryGetValue("surya", out var s)) f.Sprite(s, s.At("stand", t), 486, sy + 66 + MathX.Sin(t * 1.6f) * 4);
+            f.Glow(486, sy, 190, 0xffc050, .55f + MathX.Sin(t * 2) * .06f); if (G.Content.Sheets.TryGetValue("surya", out var s)) { f.Sprite(s, s.At("stand", t), 486, sy + 66 + MathX.Sin(t * 1.6f) * 4); f.Dye(new Vec3(.42f, .34f, .40f)); } // darker, or he is lost before his own sun
             float hx = 176 + (slip > 0 ? MathX.Sin(t * 60) * 5 : 0), hy = 200 + MathX.Sin(t * 2.1f) * 6; f.Clip(G.Hero.sheet, "fly", t, hx, hy + 16); f.Rect(hx + 26, hy - 44, 26, 3, 0xf2e2b8); f.Rect(hx + 26, hy - 41, 26, 11, 0xfff4d8); for (int i = 0; i < 4; i++) f.Rect(hx + 28, hy - 39 + i * 2, 20, 1, 0x9a6a40);
             for (int i = 0; i < 4; i++) { float x = 320 + (i == 1 ? 46 : i == 3 ? -46 : 0), y = 92 + (i == 0 ? -40 : i == 2 ? 40 : 0); Sign(f, i, x, y, lit == i, t); }
             int shownSigns = mode == Mode.Answer || mode == Mode.Leave ? Verse.Count : 0; for (int i = 0; i < shownSigns; i++) { float x = 320 + (i - (shownSigns - 1) / 2f) * 20; bool ok = i < Said || mode == Mode.Leave; f.Rect(x - 6, 170, 12, 5, 0x0c050e); f.Rect(x - 5, 171, 10, 3, ok ? Colours[Verse[i]] : 0x50465a); }
