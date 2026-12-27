@@ -223,6 +223,14 @@ class Surasa(Creature):      # she looks to the left, towards Hanuman who flies 
     def jaw(x,y,z): a=np.degrees(np.arctan2(-(z-.20),-(y+.235))); return ramp(13,21,a)*ramp(82,56,a)*ramp(-.238,-.275,y)*ramp(.13,.10,np.abs(x))
     bones=[('head','body',(0,-.10,.10),lambda x,y,z:ramp(-.05,.16,z)),('jaw','head',piv,jaw)]
     def pose(self,c,i): q=i/3; return {'head':[('X',5-7*q)],'jaw':[('X',-43+47*q)]}
+class Simhika(Creature):      # she rises from the sea to the waist and leans towards Hanuman, who comes from the left
+    file='sea/simhika.glb'; turn=54; size=280; canvas=(1240,1060,720,430); ground=.12
+    string=staticmethod(lambda x,y,z:z<-.25)
+    def jaw(x,y,z): a=np.degrees(np.arctan2(-(z-.362),-(y+.045))); return ramp(4,14,a)*ramp(86,60,a)*ramp(-.045,-.07,y)*ramp(.075,.055,np.abs(x))*ramp(.255,.285,z)
+    bones=[('chest','body',(0,.02,-.06),lambda x,y,z:ramp(-.12,.06,z)),('head','chest',(0,-.0,.25),lambda x,y,z:ramp(.21,.30,z)*ramp(.16,.12,np.abs(x))),('jaw','head',(0,-.045,.362),jaw),
+        ('armR','chest',(-.11,.02,.19),lambda x,y,z:ramp(-.10,-.17,x)*ramp(.27,.23,z)),('armL','chest',(.11,.02,.19),lambda x,y,z:ramp(.10,.17,x)*ramp(.27,.23,z))]
+    def pose(self,c,i): q=i/3; return {'body':[('X',14)],'chest':[('X',50+6*q)],'head':[('X',-42-16*q)],'jaw':[('X',-35*(1-q)),('move',(0,.016*(1-q),.004*(1-q)))],'armR':[('Z',24+12*q),('X',-62-10*q)],'armL':[('Z',-24-12*q),('X',-62-10*q)]}
+    def after(self,c,i,col): return np.clip(col*1.25+.02,0,1)
 class Still(Creature):      # figures and things that only stand there
     def pose(self,c,i): return {}
 class Mainaka(Still): file='scenery/mainaka.glb'; turn=0; size=200; canvas=(920,860,460,800); ground=-.5
@@ -245,7 +253,7 @@ class Sage(Biped):
         t=i/8*2*PI
         if c=='stand': return {'armR':[('to',(.2,.75,-1))],'foreR':[('to',(-.1,1,.12))],'handR':[('to',(0,.14,1))]}
         return {'body':[('move',(0,0,.005*C(2*t)))],'legL':[('X',-15*S(t))],'legR':[('X',15*S(t))],'chest':[('X',5),('Z',3*S(t))],'armR':[('to',(.2,.78+.10*S(t),-1))],'foreR':[('to',(-.1,1,.1))],'handR':[('to',(0,.20+.08*S(t),1))],'armL':[('to',(.45,-.22*S(t),-1))],'foreL':[('to',(.25,.3-.22*S(t),-1))],'head':[('X',2*S(2*t))]}
-CREATURE=dict(mainaka=Mainaka,lanka_house=LankaHouse,herb_mountain=HerbMountain,surasa=Surasa,sita=Sita,brahma=Brahma,jambavan=Jambavan,rama=Rama,surya=Surya,sage=Sage,ravana=Ravana,lanka_spirit=LankaSpirit,indrajit_chariot=IndrajitChariot,indrajit_tiger=IndrajitTiger,indrajit_tiger_far=IndrajitTigerFar,indrajit_prince=IndrajitPrince,rakshasa_archer=Archer,kinkara=Kinkara,rakshasa_guard=Guard,leopard=Leopard,cobra=Cobra,boar=Boar,vulture=Vulture,rahu=Rahu,indra=Indra,anjana=Anjana)
+CREATURE=dict(simhika=Simhika,mainaka=Mainaka,lanka_house=LankaHouse,herb_mountain=HerbMountain,surasa=Surasa,sita=Sita,brahma=Brahma,jambavan=Jambavan,rama=Rama,surya=Surya,sage=Sage,ravana=Ravana,lanka_spirit=LankaSpirit,indrajit_chariot=IndrajitChariot,indrajit_tiger=IndrajitTiger,indrajit_tiger_far=IndrajitTigerFar,indrajit_prince=IndrajitPrince,rakshasa_archer=Archer,kinkara=Kinkara,rakshasa_guard=Guard,leopard=Leopard,cobra=Cobra,boar=Boar,vulture=Vulture,rahu=Rahu,indra=Indra,anjana=Anjana)
 K=CREATURE[WHO](); K.sole=getattr(K,'sole',None)
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=os.path.join(HERE,'..','..','ArtSource',K.file)); s=bpy.context.scene
 o=[o for o in bpy.data.objects if o.type=='MESH'][0]; w=o.matrix_world.copy(); o.parent=None; o.matrix_world=w; bpy.context.view_layer.objects.active=o; o.select_set(True); o.matrix_world=Matrix.Rotation(math.radians(K.spin),4,'Z')@o.matrix_world; bpy.ops.object.transform_apply(); me=o.data

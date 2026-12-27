@@ -1,0 +1,16 @@
+{
+ "name": "simhika",
+ "lit": true,
+ "scale": 4,
+ "width": 1688,
+ "height": 1392,
+ "frames": [
+  {"name": "jaw_0", "x": 0, "y": 0, "w": 812, "h": 700, "ox": 390, "oy": 200},
+  {"name": "jaw_1", "x": 816, "y": 0, "w": 824, "h": 692, "ox": 402, "oy": 192},
+  {"name": "jaw_2", "x": 0, "y": 704, "w": 836, "h": 688, "ox": 414, "oy": 188},
+  {"name": "jaw_3", "x": 840, "y": 704, "w": 848, "h": 680, "ox": 426, "oy": 180}
+ ],
+ "clips": [
+  {"name": "jaw", "fps": 6, "loop": false, "frames": ["jaw_0", "jaw_1", "jaw_2", "jaw_3"]}
+ ]
+}
