@@ -51,7 +51,7 @@ namespace Hanuman.Core
             f.Glow(320, -20, 330, rgb, .5f); f.Light(320, 10, 480, c.X * .8f, c.Y * .8f, c.Z * .8f, 90); for (int i = 0; i < 7; i++) f.Stretch("shaft", 60 + i * 78 + MathX.Sin(t * .4f + i) * 16, -30, 120, 330, rgb, .22f);
             foreach (var o in Drops) Power(f, Now.hazard, o, t, Has);
             if (!Has) { f.Glow(GiftX, GiftY, 60, rgb, .8f); f.Glow(GiftX, GiftY, 22, 0xffffff, 1); f.Light(GiftX, GiftY, 190, c.X * 1.5f, c.Y * 1.5f, c.Z * 1.5f, 40); for (int i = 0; i < 10; i++) { float a = t * 2 + i * MathX.Tau / 10; f.Rect(GiftX + MathX.Cos(a) * 26, GiftY + MathX.Sin(a) * 26, 3, 3, i % 2 == 0 ? 0xffffff : rgb); } }
-            for (int i = 0; i < Given + (Has ? 1 : 0); i++) { float a = t * 1.4f + i * MathX.Tau / Math.Max(1, Data.gifts.Count); int g = Convert.ToInt32(Data.gifts[i].colour, 16); f.Glow(X + MathX.Cos(a) * 46, Y + MathX.Sin(a) * 34, 10, g, .9f); f.Rect(X + MathX.Cos(a) * 46 - 1, Y + MathX.Sin(a) * 34 - 1, 3, 3, 0xffffff); }
+            for (int i = 0; i < Math.Min(Data.gifts.Count, Given + (Has ? 1 : 0)); i++) { float a = t * 1.4f + i * MathX.Tau / Math.Max(1, Data.gifts.Count); int g = Convert.ToInt32(Data.gifts[i].colour, 16); f.Glow(X + MathX.Cos(a) * 46, Y + MathX.Sin(a) * 34, 10, g, .9f); f.Rect(X + MathX.Cos(a) * 46 - 1, Y + MathX.Sin(a) * 34 - 1, 3, 3, 0xffffff); }
             if (Has) { f.Glow(X, Y, 70, rgb, .6f); f.Light(X, Y, 200, c.X, c.Y, c.Z, 40); } if (Safe <= 0 || MathX.Mod((int)(Safe * 16), 2) == 0) f.Clip(G.Hero.sheet, "fly", t, X, Y + 32); G.DrawSparks(f); f.Fade = MathX.Clamp(leave);
         }
         /// <summary>One piece of a god's power: spark, fire, water, wave, shadow, arrow, iron or star.</summary>

@@ -19,10 +19,10 @@ namespace Hanuman.Tests
         /// <summary>Every part of every chapter can be won, by a player who plays plainly, without god mode.</summary>
         [Test] public void EveryPartCanBeFinished([ValueSource(nameof(Parts))] string part, [Values(1, 2)] int seed)
         {
-            var g = Start(part, seed, false, out int index); var robot = new Robot(); int rests = 0; bool was = false; float start = g.G.PlayTime; string where = "";
+            var g = Start(part, seed, false, out int index); var robot = new Robot(); int rests = 0; bool was = false; float start = g.G.PlayTime; string where = ""; var frame = new Frame(g.G.Content);
             for (int i = 0; i < 60 * 420 && g.Index == index; i++)
             {
-                g.Step(robot.Think(g)); if (g.Resting && !was) rests++; was = g.Resting;
+                g.Step(robot.Think(g)); if (i % 20 == 0) g.Draw(frame); if (g.Resting && !was) rests++; was = g.Resting;
                 if (g.Stage is PlatformStage p) { where = $"at column {p.Hero.X / 32:0.0}, row {p.Hero.Y / 32:0.0}, wave {p.Wave}, on the way to stop {robot.Next}, foes {string.Join(" ", p.Entities.OfType<Foe>().Where(e => !e.Defeated && Math.Abs(e.X - p.Hero.X) < 400).Select(e => $"{e.Stats.id}:{e.Health:0.0}@{e.X / 32:0},{e.Y / 32:0}"))}, signals {string.Join(" ", p.Signals)}, left {string.Join(" ", p.Entities.OfType<OneOfMany>().Where(e => !e.On && e.Counts).Select(e => $"{e.X / 32:0},{e.Y / 32:0}"))}"; Assert.That(robot.Stuck, Is.LessThan(60 * 240), "stuck " + where); }
             }
             Assert.That(g.Index, Is.EqualTo(index + 1), $"never finished, {rests} rests, {where}"); TestContext.WriteLine($"{part}: {rests} rests, {g.G.PlayTime - start:0} s"); Assert.That(rests, Is.LessThan(20), "much too hard");
