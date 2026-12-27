@@ -236,7 +236,7 @@ class Still(Creature):      # figures and things that only stand there
 class Mainaka(Still):      # its back is the most golden side
     file='scenery/mainaka.glb'; turn=176; size=204; canvas=(920,760,460,700); ground=-.4
     def after(self,c,i,col): return np.clip(col*np.array([1.12,1.08,.95])+.01,0,1)
-class LankaHouse(Still): file='scenery/lanka_house.glb'; turn=-24; size=160; canvas=(760,680,380,620); ground=-.5
+class LankaHouse(Still): file='scenery/lanka_house.glb'; turn=0; size=152; canvas=(760,620,380,560); ground=-.43
 class HerbMountain(Still): file='scenery/herb_mountain.glb'; turn=164; size=154; canvas=(720,540,360,500); ground=-.375      # its back shows the most herbs
 class Rama(Still):
     file='people/rama.glb'; turn=-44; size=90.7; canvas=(620,560,310,460); ground=-.5

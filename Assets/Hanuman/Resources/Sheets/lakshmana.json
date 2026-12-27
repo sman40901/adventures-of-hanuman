@@ -1,0 +1,13 @@
+{
+ "name": "lakshmana",
+ "lit": true,
+ "scale": 4,
+ "width": 140,
+ "height": 356,
+ "frames": [
+  {"name": "stand", "x": 0, "y": 0, "w": 140, "h": 356, "ox": 70, "oy": 352}
+ ],
+ "clips": [
+
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "name": "lanka_house",
+ "lit": true,
+ "scale": 4,
+ "width": 616,
+ "height": 528,
+ "frames": [
+  {"name": "lanka_house", "x": 0, "y": 0, "w": 616, "h": 528, "ox": 308, "oy": 524}
+ ],
+ "clips": [
+
+ ]
+}
