@@ -54,6 +54,12 @@ namespace Hanuman.Tests
             var db = TestContent.Load(); var g = new GameFlow(db); int At(string id) => db.Chapters.FindIndex(c => c.id == id); g.GoTo(At("gifts"), 0); Assert.That(g.G.Hero.sheet, Is.EqualTo("hero"));
             g.GoTo(At("curse"), 0); int mighty = g.G.HeroDamage; g.GoTo(At("curse"), 2); Assert.That(g.G.HeroDamage, Is.LessThan(mighty)); g.GoTo(At("lanka"), 0); Assert.That(g.G.Hero.sheet, Is.EqualTo("hanuman_adult")); Assert.That(g.G.Strength, Is.EqualTo(g.G.Hero.strength)); g.GoTo(0, 0); Assert.That(g.G.Hero, Is.SameAs(db.Hero));
         }
+        [Test] public void AJumpAtTheLastMomentClearsSpikes([Values("", "adult")] string hero, [Values(-1, 1)] int dir)
+        {
+            int wide = hero == "" ? 2 : 3; var db = Flat(hero); db.Levels["flat"].tiles[14] = new string(' ', 20) + new string('^', wide) + new string(' ', 40 - wide); db.Levels["flat"].spawnX = dir > 0 ? 14 : 28; float edge = dir > 0 ? 20 * 32 : (20 + wide) * 32;
+            for (int gap = 1; gap < 14; gap += 2) { var g = new GameFlow(db); var w = (PlatformStage)g.Stage; while ((edge - w.Hero.X) * dir > gap + 2) g.Step(new Intent { X = dir }); g.Step(new Intent { X = dir, Jump = true, JumpHeld = true }); for (int i = 0; i < 70; i++) g.Step(new Intent { X = dir, JumpHeld = true }); Assert.That(g.G.Strength, Is.EqualTo(g.G.Hero.strength), $"{gap} pixels before them"); Assert.That((w.Hero.X - edge) * dir, Is.GreaterThan(wide * 32)); }
+        }
+        [Test] public void StandingInSpikesStillHurts() { var db = Flat("adult"); db.Levels["flat"].tiles[14] = new string(' ', 8) + "^^^" + new string(' ', 49); var g = new GameFlow(db); Run(g, 60, new Intent { X = 1 }); Assert.That(g.G.Strength, Is.LessThan(g.G.Hero.strength)); }
         [Test] public void SmallHeIsNotNoticedAndFitsUnderStone()
         {
             var db = Flat("adult", new EntityData { type = "rakshasa_guard", x = 9, y = 14, a = 8, b = 10 }); for (int y = 0; y < 14; y++) db.Levels["flat"].tiles[y] = new string(' ', 14) + "###" + new string(' ', 43);
@@ -84,6 +90,18 @@ namespace Hanuman.Tests
         {
             var db = TestContent.Load(); var g = new GameFlow(db); int c = db.Chapters.FindIndex(q => q.id == "gifts"); g.GoTo(c, db.Chapters[c].stages.FindIndex(q => q.type == "gifts")); var s = (GiftsStage)g.Stage; Run(g, 60 * 2); s.X = s.GiftX; s.Y = s.GiftY; g.Step(default); Assert.That(s.Has); g.G.Strength = 3; s.Safe = 0; int gems = g.G.Gems; s.Drops.Add(new GiftsStage.Drop { X = s.X, Y = s.Y }); g.Step(default); Assert.That(g.G.Strength, Is.EqualTo(3)); Assert.That(g.G.Gems, Is.EqualTo(gems + 1));
         }
+        /// <summary>The spikes in the long hall of the palace can be jumped from both sides, also from standing where he is put back.</summary>
+        [Test] public void ThePalaceSpikesCanBeJumpedBothWays([Values(-1, 1)] int dir)
+        {
+            var db = TestContent.Load(); int c = db.Chapters.FindIndex(x => x.id == "lanka"); var g = new GameFlow(db, 1); g.G.Power = db.Powers.powers[0]; g.GoTo(c, db.Chapters[c].stages.FindIndex(x => x.level == "ravanas_palace"));
+            var w = (PlatformStage)g.Stage; for (int i = 0; i < 900; i++) g.Step(new Intent { Jump = i % 20 == 0 }); w.Entities.Clear();
+            // The outer edges of the spikes. He stands where the game puts him back after he has touched them.
+            int row = 30, cell = 45; while (w.Map.At(cell, row) != Tile.Spikes) cell++; float left = cell * Tile.Size; while (w.Map.At(cell, row) == Tile.Spikes) cell++; float right = cell * Tile.Size, goal = dir > 0 ? right : left;
+            w.Hero.X = dir > 0 ? left - 33 : right + 32; w.Hero.Y = (row + 1) * Tile.Size; w.Hero.Vx = w.Hero.Vy = 0; g.Step(new Intent());
+            for (int i = 0; i < 100; i++) g.Step(new Intent { X = dir, Jump = i == 0, JumpHeld = true });
+            Assert.That((w.Hero.X - goal) * dir, Is.GreaterThan(0), $"fell short, back at {w.Hero.X}");
+        }
+
         [Test] public void MistakesInTheNewPartsAreReported()
         {
             var db = TestContent.Load(); var c = db.Chapters.First(q => q.id == "lanka"); c.stages[0].actors[0].sheet = "nobody"; c.stages[0].cues.Add(new CueData { line = 99 }); c.stages[4].hazards.Add("cheese"); c.stages[5].hero = "ghost"; db.Levels["golden_wall"].entities.First(e => e.type == "exit").needs = "moonlight"; db.Levels["gate_arch"].waves[0].foes[0].type = "duck";

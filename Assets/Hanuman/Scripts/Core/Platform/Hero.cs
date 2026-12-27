@@ -34,7 +34,8 @@ namespace Hanuman.Core
             if (!Climbing && stun <= 0 && iy != 0 && throwing <= 0) GrabLadder(w, iy);
             if (Climbing) Climb(w, ix, iy, dt); else Move(w, i, ix, iy, dt);
             X = MathX.Clamp(X, 10, w.Map.W * Tile.Size - 10);
-            if (w.Map.AtPixel(X, Y - 6) == Tile.Spikes || Y > w.Map.H * Tile.Size + 80)
+            // On the way up he is safe, so a jump at the last moment still clears them.
+            if (Vy >= 0 && w.Map.AtPixel(X, Y - 6) == Tile.Spikes || Y > w.Map.H * Tile.Size + 80)
             {
                 Safe = 0; Hurt(w, 0, w.Level.hazardDamage); w.G.Burst(X, Y - 20, 12, GameContext.Blood); if (w.G.Strength > 0) { X = solidX; Y = solidY; Vx = Vy = 0; } w.G.Say(w.Level.spikeText);
             }

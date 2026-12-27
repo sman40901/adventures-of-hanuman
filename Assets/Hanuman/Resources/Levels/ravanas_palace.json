@@ -90,7 +90,7 @@
     "#         =====         =====         H  ###      =====               =====           H  ###",
     "#                                     H  ###                                          H  ###",
     "#                                     H  ###                                          H  ###",
-    "#                                     H                   ^^^                         H  ###",
+    "#                                     H                   ^^                          H  ###",
     "############################################################################################",
     "############################################################################################",
     "############################################################################################"
@@ -180,6 +180,9 @@
     {"type":"sign","x":10,"y":30,"text":"Small and quiet, he passes under their noses."},
     {"type":"sign","x":40,"y":30,"text":"A mouse hole, more or less."},
     {"type":"friend","x":56,"y":10,"sprite":"anjana/walk_0","text":"A queen. Is it Sita? No, Sita would not rest in this house. It is Mandodari.","a":1},
+    {"type":"sign","x":62,"y":30,"text":"Stairs up, at the far right end of the hall."},
+    {"type":"sign","x":84,"y":20,"text":"Another ladder goes up on the left. The way out is at the top, on the right."},
+    {"type":"sign","x":24,"y":10,"text":"The way out is at the far right. The golden door bars it."},
     {"type":"sign","x":77,"y":10,"text":"Pushpaka, the chariot that flies by thought. But no Sita."},
     {"type":"sign","x":86,"y":10,"text":"HANUMAN: Not here either. One place is left: the grove of ashoka trees."},
     {"type":"gem","x":11,"y":25.4},
