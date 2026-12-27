@@ -20,6 +20,7 @@ namespace Hanuman.Core
         /// <summary>A line of the chapter file, for bosses that speak.</summary>
         public string Line(int i) => i < Data.lines.Count ? Data.lines[i] : "";
 
+        public override string Whereabouts => $"{(int)(Progress * 12)} {Boss?.Strength}"; public override float HelpX => X; public override float HelpY => Y;
         public override float Meter(out int dark, out int light) { if (Boss != null) { dark = 0x7058b4; light = 0xb8a0ec; return Boss.Strength / (float)Boss.Full; } if (!Data.sun) { dark = 0x2050a0; light = 0x70b8ff; return Progress; } dark = 0xa02010; light = 0xff6a30; return Heat; }
         protected override void Enter() { X = 130; Y = 170; vx = vy = Heat = spin = cool = spawn = 0; Safe = 1; windWait = .6f; Things.Clear(); Boss = null; prey = G.Content.Picture(Data.ahead); load = G.Content.Picture(Data.carry); Size = 1; }
         public override void Retry() { float p = Boss != null ? .97f : Math.Max(0, Progress - .12f); base.Retry(); Progress = p; }

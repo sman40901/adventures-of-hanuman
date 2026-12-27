@@ -202,6 +202,11 @@
     "                                                            ",
     "                                                            "
   ],
+  "way": [
+    { "x": 13, "row": 16, "hint": "Go on to the right. They are waiting for you." },
+    { "x": 30, "row": 16, "how": "fight", "hint": "One after another, my son. Jump when they rush, then throw." },
+    { "x": 57, "row": 16, "hint": "It is done. Walk on to the right." }
+  ],
   "entities": [
     {"type":"decor","x":3,"y":12,"sprite":"column_4"},
     {"type":"decor","x":22,"y":12,"sprite":"column_4"},

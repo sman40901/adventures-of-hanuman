@@ -15,6 +15,7 @@ namespace Hanuman.Core
         enum Mode { Pause, Give, Answer, Leave } Mode mode; float wait, beat, glow, slip; int given, spoken, held = -1, lit = -1; float Pace => .62f / Math.Max(.1f, Data.difficulty);
         static readonly string[] Syllables = { "A", "I", "U", "M" }; static readonly int[] Colours = { 0xffe080, 0xff9a40, 0x70d0ff, 0xff7090 };
         float Day => MathX.Clamp((Learned + (mode == Mode.Leave ? 1 : 0)) / (float)Math.Max(1, Data.goal)); float day;
+        public override string Whereabouts => mode == Mode.Leave ? null : $"{Learned}"; public override float HelpX => 176; public override float HelpY => 200;
         public override float Meter(out int dark, out int light) { dark = 0xa06010; light = 0xffd860; return Day; }
         protected override void Enter() { Learned = spoken = 0; day = 0; held = -1; Go(Mode.Pause, 2.4f); }
         void Go(Mode m, float time) { mode = m; wait = time; beat = 0; given = 0; Said = 0; lit = -1; }

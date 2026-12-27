@@ -16,6 +16,7 @@ namespace Hanuman.Core
         float vx, vy, spawn, storm, leave; int said; const float Ground = 292, Speed = 95, Reach = 62;
         float Calm => MathX.Clamp(Taken / (float)Math.Max(1, Data.goal));
         public override float ViewX => Travel;
+        public override string Whereabouts => Leaving ? null : $"{Taken}"; public override float HelpX => X; public override float HelpY => Y;
         public override float Meter(out int dark, out int light) { dark = 0x2a7f90; light = 0x9ff0ff; return Calm; }
         protected override void Enter() { X = 150; Y = 150; vx = vy = spawn = leave = Travel = 0; storm = 6; Safe = 1; Taken = said = 0; Lives.Clear(); }
         public override void Retry() { int n = Math.Max(0, Taken - 3); base.Retry(); Taken = n; said = Said; }

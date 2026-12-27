@@ -21,8 +21,20 @@
       "ahead": "rahu/jaw_2",
       "boss": "airavata",
       "layers": [
-        { "image": "clouds_far", "drift": 34, "y": 176 },
-        { "image": "clouds_near", "drift": 80, "y": 246 }
+        {
+          "image": "clouds_far",
+          "drift": 34,
+          "y": 176
+        },
+        {
+          "image": "clouds_near",
+          "drift": 80,
+          "y": 246
+        }
+      ],
+      "hints": [
+        "Do not spin all the time. Wait, then spin just before it hits.",
+        "Leave the dotted line before it strikes. Spin when his spark is close."
       ]
     },
     {
@@ -46,7 +58,11 @@
         "He lies on the mountain and does not wake."
       ],
       "length": 38,
-      "difficulty": 1
+      "difficulty": 1,
+      "hints": [
+        "Steer him clear of the clouds. Gather my gusts on the way.",
+        "Stay high on the screen and slip between the clouds."
+      ]
     },
     {
       "type": "stillness",
@@ -59,7 +75,11 @@
         "Every living thing stands stiff, like wood."
       ],
       "goal": 18,
-      "difficulty": 1
+      "difficulty": 1,
+      "hints": [
+        "Touch the birds and the beasts to take back my breath.",
+        "Fly to each living thing, low ones too. Go around the storm clouds."
+      ]
     },
     {
       "type": "cave",
@@ -71,7 +91,9 @@
         "Outside, gods and people gasp. They run to Brahma, who made the world.",
         "BRAHMA: The wind is the breath of all. We must go to him, and to the child."
       ],
-      "effects": [ "dust" ]
+      "effects": [
+        "dust"
+      ]
     },
     {
       "type": "end",
@@ -80,7 +102,9 @@
         "NEXT: THE GIFTS OF THE GODS",
         "THE WORLD: HOLDING ITS BREATH"
       ],
-      "effects": [ "mist" ]
+      "effects": [
+        "mist"
+      ]
     }
   ]
 }

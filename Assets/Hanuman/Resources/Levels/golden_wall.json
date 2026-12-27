@@ -116,6 +116,21 @@
     "                                                                                                        ",
     "                                                                                                        "
   ],
+  "way": [
+    { "x": 14, "row": 20 },
+    { "x": 17.9, "row": 19, "hint": "Run and jump over the moat. A stone stands in the middle." },
+    { "x": 21.7, "row": 19 },
+    { "x": 36, "row": 19 },
+    { "x": 39.9, "row": 18 },
+    { "x": 43.7, "row": 19, "hint": "The second moat is like the first. Rest on the stone." },
+    { "x": 48, "row": 19 },
+    { "x": 61.5, "row": 19, "how": "crawl", "hint": "The wall is too high. But there is a drain at its foot." },
+    { "x": 67, "row": 19 },
+    { "x": 71.5, "row": 19, "how": "crawl", "hint": "One more low gate. Hold DOWN and keep walking." },
+    { "x": 83, "row": 19 },
+    { "x": 92, "row": 19, "how": "fight", "hint": "Jump when she rushes. Throw while she rests." },
+    { "x": 102, "row": 19, "hint": "The gate is free. Walk on to the right." }
+  ],
   "entities": [
     {"type":"decor","x":4,"y":20,"sprite":"forest_trees/sal_far"},
     {"type":"decor","x":25,"y":19,"sprite":"forest_trees/sal_far"},

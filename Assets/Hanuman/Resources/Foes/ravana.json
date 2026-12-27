@@ -18,10 +18,10 @@
   "fan": 0.24,
   "projectileSpeed": 235,
   "centerY": -66,
-  "hitW": 54,
+  "hitW": 48,
   "hitH": 74,
-  "touchW": 42,
-  "touchH": 44,
+  "touchW": 46,
+  "touchH": 50,
   "walkClip": "idle",
   "attackClip": "attack",
   "downClip": "hurt"

@@ -122,6 +122,19 @@ Stage types: `title`, `story`, `platform`, `leap`, `flight`, `sun`, `thunderbolt
 - `tint` colours the tileset, so that one tileset serves several places. `heroLight` gives Hanuman a light of his own in dark levels.
 - A backdrop layer can set `dark`, from 0 to 1, to stay behind the people.
 
+## Vayu's help
+
+When the player gets nowhere new for two minutes, or falls four times in one place, Vayu gives a hint and blows the way. After five minutes he says exactly what to do, and again every minute. The clock stands still while nobody touches a key. All of this, and the words he builds sentences from, is in `Config/help.json`; `"first": 0` turns him off.
+
+- **A level** has its `way`: the places to pass, in order. `x` is the column, `row` the row of the floor there, and `how` is empty to walk or jump, `up` or `down` for a ladder, `lever`, `crawl` or `fight`. `hint` is what he says to someone stuck before that place. The exact sentence and the wind are made from the places themselves. The tests walk the same way, so a wrong one is found at once.
+- **Other stages** have `hints`: first the hint, then exactly what to do.
+
+A new kind of stage overrides `Whereabouts`, which says how far the player has got.
+
+## Bodies
+
+Boxes follow the body that is drawn, without hair, tail and weapons. Hanuman's is `tall` and `halfWidth` in his file. An enemy has a middle, `centerY`, and two boxes given as half sizes: `hitW` and `hitH` for what stones hit, `touchW` and `touchH` for how near Hanuman's middle may come. A bigger `touchH` makes an enemy harder to jump over.
+
 ## New rules, in code
 
 Only a new kind of rule needs code, and it is one class with a name on it:

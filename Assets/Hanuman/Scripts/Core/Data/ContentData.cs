@@ -63,7 +63,11 @@ namespace Hanuman.Core
         public float heroLight;
         /// <summary>Groups of enemies that come one after another once he passes column "waveFrom". When the last one is beaten the signal "waves" is given, for a barrier or an exit that "needs" it.</summary>
         public List<WaveData> waves = new List<WaveData>(); public float waveFrom;
+        /// <summary>The way through the level, place by place. Vayu shows it to a player who is stuck, and the tests walk it.</summary>
+        public List<WayData> way = new List<WayData>();
     }
+    /// <summary>A place on the way: column x, and the row of the floor under it. how: empty to walk or jump there, "up" or "down" a ladder, "lever", "crawl" as small as a cat, or "fight" until the exit is free. hint: what Vayu says to someone stuck before it.</summary>
+    [Serializable] public class WayData { public float x, row; public string how, hint; }
     /// <summary>One group of enemies. "text" is said as it comes.</summary>
     [Serializable] public class WaveData { public string text, music; public List<EntityData> foes = new List<EntityData>(); }
     /// <summary>Daylight as red, green, blue from 0 to about 1. ambient comes from everywhere, key from the low sun. The second pair is for places with a back wall.</summary>
@@ -113,6 +117,7 @@ namespace Hanuman.Core
         public float runSpeed = 112, groundAccel = 900, airAccel = 420, jumpSpeed = 345, gravity = 800, shortHop = 900, maxFall = 420, climbSpeed = 78;
         public float throwSpeed = 290, throwTime = .34f, stoneGravity = 260, coyoteTime = .09f, jumpBuffer = .12f, safeTime = 1.2f;
         /// <summary>shrinks: DOWN makes him as small as a cat. rider: a picture, written sheet/name, that sits on his shoulders and shoots for him. shot: "stone" or "arrow". burning: his tail is on fire.</summary>
+        public float tall = 56, halfWidth = 9; // his body, for walls, ceilings and blows; hair, tail and arms do not count
         public bool shrinks, burning; public string rider, shot = "stone"; public float riderX, riderY = -46;
     }
 
@@ -122,6 +127,8 @@ namespace Hanuman.Core
     {
         public string type, id, music, level, text, hero;
         public List<string> lines = new List<string>(), effects = new List<string>();
+        /// <summary>What Vayu says to a player who is stuck here: first a hint, then exactly what to do.</summary>
+        public List<string> hints = new List<string>();
         /// <summary>For stages without a level: another sky and other backdrop layers than the stage's own. For flights: who waits at the end.</summary>
         public string sky, boss = "rahu"; public List<ParallaxData> layers = new List<ParallaxData>();
         public float length = 50, difficulty = 1;
@@ -176,7 +183,7 @@ namespace Hanuman.Core
         public HeroData Hero = new HeroData(); public readonly Dictionary<string, HeroData> Heroes = new Dictionary<string, HeroData>();
         /// <summary>Hanuman as a chapter or stage names him, or the usual one.</summary>
         public HeroData HeroOf(string id) => string.IsNullOrEmpty(id) ? Hero : Heroes.TryGetValue(id, out var h) ? h : throw new ContentException($"No hero called '{id}'. Put {id}.json in Resources/Heroes.");
-        public GameData Game = new GameData(); public LookData Look = new LookData(); public MenuData Menu = new MenuData(); public PowersData Powers = new PowersData();
+        public GameData Game = new GameData(); public LookData Look = new LookData(); public MenuData Menu = new MenuData(); public PowersData Powers = new PowersData(); public HelpData Help = new HelpData();
         /// <summary>Which file each name leads to after packs and swaps. Whoever draws and plays sound looks files up here.</summary>
         public readonly Dictionary<string, string> Pictures = new Dictionary<string, string>(), Normals = new Dictionary<string, string>(), Sfx = new Dictionary<string, string>(), Music = new Dictionary<string, string>();
         /// <summary>Mistakes found while putting packs and swaps together.</summary>

@@ -254,7 +254,11 @@
         0.48,
         0.7
       ],
-      "text": "Over the sea, over the forests, over all of India, in one night."
+      "text": "Over the sea, over the forests, over all of India, in one night.",
+      "hints": [
+        "Fly high, fly low, never straight. I carry you.",
+        "Spin at sparks. Go around the storm clouds, over or under."
+      ]
     },
     {
       "type": "scene",
@@ -406,7 +410,11 @@
         0.5,
         0.66
       ],
-      "text": "The mountain is heavy and wide. Keep it out of the storm clouds."
+      "text": "The mountain is heavy and wide. Keep it out of the storm clouds.",
+      "hints": [
+        "The mountain is wide. Turn early, long before a cloud.",
+        "Stay in the middle, and go around each cloud in good time."
+      ]
     },
     {
       "type": "scene",

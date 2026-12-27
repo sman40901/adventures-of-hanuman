@@ -12,9 +12,9 @@ namespace Hanuman.Core
         public readonly GameContext G; public Stage Stage { get; private set; }
         public int Chapter { get; private set; } public int Index { get; private set; }
         public bool Resting => rest > 0; public bool Paused;
-        float rest;
+        float rest; public readonly Helper Helper;
 
-        public GameFlow(ContentDb content, int seed = 1) { G = new GameContext(content, seed); GoTo(0, 0); }
+        public GameFlow(ContentDb content, int seed = 1) { G = new GameContext(content, seed); Helper = new Helper(G); GoTo(0, 0); }
 
         public void GoTo(int chapter, int index)
         {
@@ -22,7 +22,7 @@ namespace Hanuman.Core
             if (chapter >= all.Count) chapter = 0; if (index >= all[chapter].stages.Count) { chapter = (chapter + 1) % all.Count; index = 0; }
             var d = all[chapter].stages[index]; int full = G.Hero.strength; G.Hero = G.Content.HeroOf(!string.IsNullOrEmpty(d.hero) ? d.hero : all[chapter].hero); if (G.Hero.strength != full) G.Strength = Math.Max(1, MathX.Round(G.Strength * G.Hero.strength / (float)full));
             if (chapter != Chapter && index == 0) G.Strength = G.Hero.strength; // a new chapter begins rested
-            Chapter = chapter; Index = index; rest = 0; G.MoreToCome = chapter + 1 < all.Count; G.ClearSparks();
+            Chapter = chapter; Index = index; rest = 0; G.Release(); G.MoreToCome = chapter + 1 < all.Count; G.ClearSparks();
             Stage = Registry.Stages.Make(d.type); if (!string.IsNullOrEmpty(d.music)) G.Music = d.music; Stage.Begin(G, d); G.Say(d.text);
         }
 
@@ -48,15 +48,15 @@ namespace Hanuman.Core
         {
             if (Paused) return; G.Step(Dt);
             if (rest > 0) { rest -= Dt; if (rest <= 0) { G.Strength = G.Hero.strength; G.ClearSparks(); Stage.Retry(); } return; }
-            Stage.Time += Dt; Stage.Step(input, Dt); Stage.StepEffects(Dt);
-            if (G.Strength <= 0) rest = 2.2f; else if (Stage.Done) GoTo(Chapter, Index + 1);
+            Stage.Time += Dt; int before = G.Falls; Stage.Step(input, Dt); Stage.StepEffects(Dt); if (G.Falls != before) Helper.Fell(); Helper.Step(Stage, input, Dt);
+            if (G.Strength <= 0) { rest = 2.2f; Helper.Fell(); } else if (Stage.Done) GoTo(Chapter, Index + 1);
         }
 
         public void Draw(Frame f)
         {
             f.Clear(); f.Time = G.Time % 600; f.Flash = G.Flash * (G.ReduceMotion ? .3f : 1);
             if (G.Shake > 0 && !G.ReduceMotion) { f.ShakeX = MathX.Round(G.Random(-7, 7) * G.Shake); f.ShakeY = MathX.Round(G.Random(-7, 7) * G.Shake); }
-            Stage.Draw(f); Stage.EffectsInFront(f); if (Stage.ShowPanel) G.Panel.Draw(f, G, Stage);
+            Stage.Draw(f); Helper.Draw(f); Stage.EffectsInFront(f); if (Stage.ShowPanel) G.Panel.Draw(f, G, Stage);
             if (Resting) { f.Tint = new Vec3(.35f, .3f, .45f); f.Text("CATCH YOUR BREATH, LITTLE ONE", 320, 130, 0xffffff, .5f, 32); }
         }
     }
@@ -68,6 +68,12 @@ namespace Hanuman.Core
         public virtual bool ShowPanel => true;
         /// <summary>The front page, where the main menu opens instead of the game going on.</summary>
         public virtual bool IsFront => false;
+        /// <summary>Where the player has got to, in any words: somewhere new means getting on. Null where nobody can be stuck.</summary>
+        public virtual string Whereabouts => null;
+        /// <summary>What Vayu says here, first a hint and then the exact way, and which way he blows.</summary>
+        public virtual string Help(bool exact, out float dx, out float dy) { dx = dy = 0; return Data.hints.Count == 0 ? null : Data.hints[exact ? Data.hints.Count - 1 : 0]; }
+        /// <summary>Where Hanuman is on the screen, for the wind to start from.</summary>
+        public virtual float HelpX => 320; public virtual float HelpY => 150;
         /// <summary>Whether a game can be saved here.</summary>
         public virtual bool CanSave => true;
         /// <summary>Writes down what is needed to continue here, and sets "used". A stage that does not starts from its beginning when loaded.</summary>

@@ -13,10 +13,10 @@
   "projectile": "arrow",
   "projectileSpeed": 215,
   "centerY": -38,
-  "hitW": 26,
+  "hitW": 20,
   "hitH": 42,
   "touchW": 22,
-  "touchH": 34,
+  "touchH": 50,
   "attackClip": "attack",
   "overlooks": true
 }

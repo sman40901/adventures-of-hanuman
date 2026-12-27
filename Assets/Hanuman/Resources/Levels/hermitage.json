@@ -119,6 +119,24 @@
     "                                                                                                ",
     "                                                                                                "
   ],
+  "way": [
+    { "x": 7, "row": 18, "hint": "Run into their things or throw stones. Nothing may stay whole." },
+    { "x": 12.2, "row": 15 },
+    { "x": 16.5, "row": 12, "hint": "Things stand up high too. Jump from roof to roof." },
+    { "x": 20.5, "row": 18 },
+    { "x": 27, "row": 16 },
+    { "x": 32, "row": 16 },
+    { "x": 39.5, "row": 14 },
+    { "x": 44, "row": 18 },
+    { "x": 53, "row": 18, "hint": "Look up as well. There are pots on the high shelves." },
+    { "x": 58, "row": 15 },
+    { "x": 63.5, "row": 12 },
+    { "x": 70, "row": 15 },
+    { "x": 79, "row": 18 },
+    { "x": 82, "row": 15 },
+    { "x": 87, "row": 13, "hint": "Go on to the right, and leave nothing whole behind you." },
+    { "x": 93, "row": 18 }
+  ],
   "entities": [
     {"type":"decor","x":5,"y":18,"sprite":"forest_trees/banyan"},
     {"type":"decor","x":21,"y":18,"sprite":"forest_trees/sal"},

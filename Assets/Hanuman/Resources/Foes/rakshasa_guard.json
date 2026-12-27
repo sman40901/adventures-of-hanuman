@@ -11,10 +11,10 @@
   "warnTime": 0.6,
   "attackTime": 1.1,
   "centerY": -38,
-  "hitW": 26,
+  "hitW": 20,
   "hitH": 42,
-  "touchW": 24,
-  "touchH": 34,
+  "touchW": 23,
+  "touchH": 48,
   "attackClip": "attack",
   "warnSound": "growl",
   "overlooks": true

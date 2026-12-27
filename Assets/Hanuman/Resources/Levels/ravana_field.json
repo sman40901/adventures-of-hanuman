@@ -107,6 +107,11 @@
     "                                                      ",
     "                                                      "
   ],
+  "way": [
+    { "x": 10, "row": 16, "hint": "Go on to the right. They are waiting for you." },
+    { "x": 26, "row": 16, "how": "fight", "hint": "Rama shoots from your shoulders. Jump, turn to Ravana, shoot." },
+    { "x": 50, "row": 16, "hint": "It is done. Walk on to the right." }
+  ],
   "entities": [
     {"type":"decor","x":3.5,"y":13.7,"sprite":"props/banner"},
     {"type":"decor","x":18.5,"y":13.7,"sprite":"props/banner"},

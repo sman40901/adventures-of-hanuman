@@ -20,8 +20,8 @@
   "centerY": -50,
   "hitW": 62,
   "hitH": 58,
-  "touchW": 52,
-  "touchH": 38,
+  "touchW": 64,
+  "touchH": 58,
   "walkClip": "ride",
   "attackClip": "shoot",
   "downClip": "fallen"

@@ -107,6 +107,11 @@
     "                                                  ",
     "                                                  "
   ],
+  "way": [
+    { "x": 10, "row": 16, "hint": "Go on to the right. They are waiting for you." },
+    { "x": 24, "row": 16, "how": "fight", "hint": "Jump over his arrows. Throw when his chariot stands still." },
+    { "x": 46, "row": 16, "hint": "It is done. Walk on to the right." }
+  ],
   "entities": [
     {"type":"decor","x":4,"y":12,"sprite":"column_4"},
     {"type":"decor","x":17,"y":12,"sprite":"column_4"},

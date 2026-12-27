@@ -15,6 +15,7 @@ namespace Hanuman.Core
         public sealed class Drop { public float X, Y, Vx, Vy, Seed; public bool Gone; }
         public float X, Y, Safe, GiftX, GiftY; public int Given { get; private set; } public bool Has { get; private set; } public readonly List<Drop> Drops = new List<Drop>();
         float vx, vy, spawn, wait, age, leave; GiftData Now => Data.gifts[Math.Min(Given, Data.gifts.Count - 1)];
+        public override string Whereabouts => leave > 0 ? null : $"{Given} {Has}"; public override float HelpX => X; public override float HelpY => Y;
         public override float Meter(out int dark, out int light) { dark = 0x8a5a10; light = 0xffe080; return Given / (float)Math.Max(1, Data.gifts.Count); }
         protected override void Enter() { X = 320; Y = 220; vx = vy = leave = 0; Safe = 1; Given = 0; Begin(); }
         void Begin() { Has = false; age = 0; spawn = 1.2f; wait = 0; GiftX = 320; GiftY = -60; Drops.Clear(); if (Data.gifts.Count > 0) G.Say(Now.text); }

@@ -1,6 +1,8 @@
 {
   "sheet": "hero",
   "strength": 6,
+  "halfWidth": 9,
+  "tall": 56,
   "damage": 3,
   "maxStones": 3,
   "runSpeed": 138,

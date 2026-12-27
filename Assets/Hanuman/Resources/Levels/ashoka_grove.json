@@ -210,6 +210,11 @@
     "                                                            ",
     "                                                            "
   ],
+  "way": [
+    { "x": 13, "row": 16, "hint": "Go on to the right. They are waiting for you." },
+    { "x": 30, "row": 16, "how": "fight", "hint": "Let them come. Jump when they rush, throw while they rest." },
+    { "x": 57, "row": 16, "hint": "It is done. Walk on to the right." }
+  ],
   "entities": [
     {"type":"decor","x":6,"y":16,"sprite":"forest_trees/sal"},
     {"type":"decor","x":20,"y":16,"sprite":"forest_trees/banyan"},

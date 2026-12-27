@@ -13,6 +13,7 @@ namespace Hanuman.Core
         public sealed class Thing { public string Kind; public float X, Y, Wait, Seed; public int Look; public bool Gone, Struck; }
         public float X, Y, Progress, Safe, Wind; public readonly List<Thing> Things = new List<Thing>(); public bool Landing => land > 0;
         int caught; float vx, vy, spawn, gust, land, turn; bool half, near; const float Column = 26, Speed = 235;
+        public override string Whereabouts => $"{(int)(Progress * 12)}"; public override float HelpX => X; public override float HelpY => Y;
         public override float Meter(out int dark, out int light) { dark = 0x2a7f90; light = 0x9ff0ff; return Wind; }
         protected override void Enter() { X = 320; Y = 110; vx = vy = spawn = land = turn = Progress = Wind = caught = 0; Safe = 1.2f; gust = .8f; half = near = false; Things.Clear(); }
         public override void Retry() { float p = Math.Max(0, Progress - .15f); base.Retry(); Progress = p; }

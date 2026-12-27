@@ -2,10 +2,10 @@ using System;
 
 namespace Hanuman.Core
 {
-    /// <summary>Hanuman on foot. X, Y is the point between his feet. He is 18 wide and 56 tall to the stone around him, or 22 tall while he makes himself small.</summary>
+    /// <summary>Hanuman on foot. X, Y is the point between his feet. He is twice "halfWidth" wide and as tall as his file says, or 22 tall while he makes himself small.</summary>
     public sealed class Hero
     {
-        const float HalfWidth = 9, FootWidth = 7, Big = 56, Little = 22;
+        const float Little = 22; float HalfWidth => Small ? 8 : d.halfWidth; float FootWidth => HalfWidth - 2; float Big => d.tall;
         public float X, Y, Vx, Vy, Safe; public int Dir = 1; public bool Grounded, Climbing, WantsUp;
         /// <summary>As small as a cat: he fits under low stone, and guards do not notice him.</summary>
         public bool Small { get; private set; } float size = 1; float Tall => Small ? Little : Big;
@@ -24,7 +24,7 @@ namespace Hanuman.Core
             if (Safe > 0 || !w.G.Harm(damage)) return; Safe = d.safeTime; w.G.Shake = .3f; w.G.Play("hurt"); stun = .3f; Climbing = false; Vx = push * 120; Vy = -150;
         }
 
-        bool WallAt(PlatformStage w, float x, float y) { for (int k = 0; k < (Small ? 1 : 3); k++) { float yy = y - 2 - k * 26; if (w.Map.SolidPixel(x, yy) || w.Blocked(x, yy)) return true; } return false; }
+        bool WallAt(PlatformStage w, float x, float y) { for (float h = 2; ; h = Math.Min(h + 26, Tall - 2)) { float yy = y - h; if (w.Map.SolidPixel(x, yy) || w.Blocked(x, yy)) return true; if (h >= Tall - 2) return false; } }
 
         public void Step(PlatformStage w, Intent i, float dt)
         {
@@ -37,7 +37,7 @@ namespace Hanuman.Core
             // On the way up he is safe, so a jump at the last moment still clears them.
             if (Vy >= 0 && w.Map.AtPixel(X, Y - 6) == Tile.Spikes || Y > w.Map.H * Tile.Size + 80)
             {
-                Safe = 0; Hurt(w, 0, w.Level.hazardDamage); w.G.Burst(X, Y - 20, 12, GameContext.Blood); if (w.G.Strength > 0) { X = solidX; Y = solidY; Vx = Vy = 0; } w.G.Say(w.Level.spikeText);
+                Safe = 0; Hurt(w, 0, w.Level.hazardDamage); w.G.Burst(X, Y - 20, 12, GameContext.Blood); if (w.G.Strength > 0) { X = solidX; Y = solidY; Vx = Vy = 0; } w.G.Falls++; w.G.Say(w.Level.spikeText);
             }
         }
 
@@ -64,7 +64,7 @@ namespace Hanuman.Core
             if (buffer > 0 && (Grounded || coyote > 0)) { Vy = -d.jumpSpeed * (Small ? .7f : 1); Grounded = false; coyote = buffer = 0; w.G.Play("jump"); w.G.Burst(X, Y, 4, GameContext.Dust, 40, 60); }
             if (!i.JumpHeld && Vy < -150) Vy += d.shortHop * dt; Vy = Math.Min(Vy + d.gravity * dt, d.maxFall);
             if (i.Action && !Small && throwing <= 0 && w.Shots.Count < d.maxStones) { throwing = d.throwTime; loose = true; }
-            if (loose && throwing < d.throwTime * .6f) { loose = false; w.G.Play("hit"); w.Shots.Add(new Shot { X = X + Dir * 16, Y = Y - 38 + (Ridden ? d.riderY * .8f + 34 : 0), Vx = Dir * d.throwSpeed + Vx * .3f, Vy = -14 + (iy < 0 ? -130 : 0), Gravity = d.stoneGravity, Clip = string.IsNullOrEmpty(d.shot) ? "stone" : d.shot, Damage = w.G.HeroDamage }); }
+            if (loose && throwing < d.throwTime * .6f) { loose = false; w.G.Play("hit"); w.Shots.Add(new Shot { X = X + Dir * 16, Y = Y - Big * .64f + (Ridden ? d.riderY * .8f + 34 : 0), Vx = Dir * d.throwSpeed + Vx * .3f, Vy = -14 + (iy < 0 ? -130 : 0), Gravity = d.stoneGravity, Clip = string.IsNullOrEmpty(d.shot) ? "stone" : d.shot, Damage = w.G.HeroDamage }); }
 
             X += Vx * dt; if (Vx != 0 && WallAt(w, X + MathX.Sign(Vx) * HalfWidth, Y)) { X -= Vx * dt; Vx = 0; }
             float before = Y; Y += Vy * dt; bool was = Grounded; Grounded = false;

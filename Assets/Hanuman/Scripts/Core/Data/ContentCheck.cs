@@ -24,7 +24,7 @@ namespace Hanuman.Core
             {
                 if (!db.Sheets.TryGetValue(h.Value.sheet ?? "", out var s)) { bad.Add($"Hero {h.Key}: missing sheet '{h.Value.sheet}'"); continue; }
                 foreach (var c in new[] { "idle", "run", "jump", "fall", "climb", "throw", "hurt", "fly", "spin" }) if (s.At(c, 0) == null) bad.Add($"Hero {h.Key}: sheet {h.Value.sheet} has no clip or frame '{c}'");
-                Picture($"Hero {h.Key}: ", db, h.Value.rider, bad);
+                Picture($"Hero {h.Key}: ", db, h.Value.rider, bad); if (h.Value.tall < 24 || h.Value.halfWidth < 4) bad.Add($"Hero {h.Key}: tall must be 24 or more and halfWidth 4 or more");
             }
             foreach (var l in db.Levels.Values) Level(db, l, bad);
             foreach (var c in db.Chapters) foreach (var s in c.stages)
@@ -61,6 +61,7 @@ namespace Hanuman.Core
         }
 
         static void Effects(string at, List<string> names, List<string> bad) { foreach (var n in names) if (!Registry.Effects.Has(n)) bad.Add($"{at}unknown effect '{n}'. Known: {Registry.Effects.Names}"); }
+        static readonly string[] Ways = { "up", "down", "lever", "crawl", "fight" };
         static void Level(ContentDb db, LevelData l, List<string> bad)
         {
             string at = "Level " + l.id + ": "; if (l.tiles.Count == 0) { bad.Add(at + "no tiles"); return; }
@@ -79,6 +80,11 @@ namespace Hanuman.Core
                 if (e.type == "breakable" || e.type == "house" || e.type == "friend" || e.type == "lamp") Picture($"{at}{e.type}: ", db, e.sprite, bad); if (e.type == "breakable") Picture($"{at}{e.type}: ", db, e.sprite + "_broken", bad);
                 if (e.type == "exit" && !string.IsNullOrEmpty(e.needs) && !ids.Contains(e.needs)) bad.Add($"{at}the exit needs '{e.needs}', which nothing in the level gives");
                 if (e.type == "barrier" && !ids.Contains(e.needs ?? "")) bad.Add($"{at}barrier at {e.x},{e.y} needs '{e.needs}', which nothing in the level gives");
+            }
+            for (int i = 0; i < l.way.Count; i++)
+            {
+                var p = l.way[i]; string stop = $"{at}place {i + 1} of the way "; if (!string.IsNullOrEmpty(p.how) && System.Array.IndexOf(Ways, p.how) < 0) bad.Add($"{stop}uses unknown how '{p.how}'. Known: {string.Join(", ", Ways)}");
+                char under = p.x < 0 || p.x >= w || p.row < 1 || p.row >= l.tiles.Count ? ' ' : map.At(MathX.Floor(p.x), MathX.Floor(p.row)); if (under != Tile.Solid && under != Tile.Plank && under != Tile.Ladder) bad.Add($"{stop}at {p.x},{p.row} has no floor under it");
             }
             Effects(at, l.effects, bad); if (!exit) bad.Add(at + "there is no exit");
             foreach (var p in l.backdrop.layers) if (!db.Sheets.ContainsKey("@" + p.image)) bad.Add($"{at}missing backdrop '{p.image}'");

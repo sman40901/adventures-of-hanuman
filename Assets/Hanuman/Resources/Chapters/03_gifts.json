@@ -80,6 +80,10 @@
         "A boar shakes himself and wonders how long he has slept.",
         "Leaves stir. Somewhere a bird tries one note.",
         "The whole forest breathes in."
+      ],
+      "hints": [
+        "Touch every still creature. It will breathe again.",
+        "Fly to each still thing, low ones too. Go around the storm clouds."
       ]
     },
     {
@@ -137,6 +141,10 @@
           "hazard": "star",
           "colour": "fff0c0"
         }
+      ],
+      "hints": [
+        "Catch the ball of light. Then that power cannot hurt you.",
+        "Keep moving. Go for the light when a gap opens beside it."
       ]
     },
     {

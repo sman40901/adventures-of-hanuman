@@ -85,7 +85,7 @@ namespace Hanuman.Tests
         }
         [Test] public void TheChapterCanBeFinishedInGodMode()
         {
-            var s = Playing("hanuman"); var robot = new Robot(); int last = s.Content.Chapters[0].stages.Count - 1; for (int i = 0; i < 60 * 600 && s.Game.Index != last; i++) { s.Step(robot.Think(s.Game)); Assert.That(robot.Stuck, Is.LessThan(60 * 30), $"stuck on the way to stop {robot.Next}"); } Assert.That(s.Game.Index, Is.EqualTo(last)); Assert.That(s.CanSave, Is.False);
+            var s = Playing("hanuman"); var robot = new Robot(); int last = s.Content.Chapters[0].stages.Count - 1; for (int i = 0; i < 60 * 600 && s.Game.Index != last; i++) { s.Step(robot.Think(s.Game)); Assert.That(robot.Stuck, Is.LessThan(60 * 30), $"stuck on the way to stop {robot.Next}, at {(s.Game.Stage is PlatformStage p ? $"{p.Hero.X / 32:0.0}, {p.Hero.Y / 32:0.0}" : "")}"); } Assert.That(s.Game.Index, Is.EqualTo(last)); Assert.That(s.CanSave, Is.False);
         }
         [Test] public void EveryScreenDraws()
         {

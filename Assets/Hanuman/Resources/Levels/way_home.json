@@ -121,6 +121,17 @@
     "                                                                                    ",
     "                                                                                    "
   ],
+  "way": [
+    { "x": 14, "row": 16 },
+    { "x": 17, "row": 15, "hint": "Run before you jump, and jump late, from the very edge." },
+    { "x": 26, "row": 14 },
+    { "x": 29.8, "row": 14 },
+    { "x": 40, "row": 14, "hint": "Your stones are weak now. Jump over the animals." },
+    { "x": 56, "row": 17 },
+    { "x": 66, "row": 15 },
+    { "x": 69.8, "row": 15 },
+    { "x": 81, "row": 15, "hint": "Your mother waits on the right. Follow the light." }
+  ],
   "entities": [
     {"type":"decor","x":6,"y":16,"sprite":"forest_trees/sal"},
     {"type":"decor","x":20,"y":14,"sprite":"forest_trees/banyan"},

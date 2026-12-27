@@ -1,0 +1,21 @@
+{
+  "name": "VAYU",
+  "first": 120,
+  "exact": 300,
+  "again": 60,
+  "falls": 4,
+  "idle": 20,
+  "blows": 10,
+  "nothing": "I am with you, my son. Try once more.",
+  "left": "go left",
+  "right": "go right",
+  "upLeft": "jump up on the left",
+  "upRight": "jump up on the right",
+  "climbUp": "climb the ladder up",
+  "climbDown": "climb the ladder down",
+  "lever": "press UP at the lever",
+  "crawl": "hold DOWN to be small and go through",
+  "fight": "win the fight",
+  "one": "something is still left there",
+  "then": ", then "
+}

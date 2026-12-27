@@ -203,6 +203,11 @@
     "                                                                ",
     "                                                                "
   ],
+  "way": [
+    { "x": 13, "row": 16, "hint": "Go on to the right. They are waiting for you." },
+    { "x": 32, "row": 16, "how": "fight", "hint": "Stay in motion. Jump when they rush, throw while they rest." },
+    { "x": 61, "row": 16, "hint": "It is done. Walk on to the right." }
+  ],
   "entities": [
     {"type":"decor","x":7.5,"y":13.7,"sprite":"props/banner"},
     {"type":"decor","x":21.5,"y":13.7,"sprite":"props/banner"},

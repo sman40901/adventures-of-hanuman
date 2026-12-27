@@ -131,6 +131,25 @@
     "                                                                                            ",
     "                                                                                            "
   ],
+  "way": [
+    { "x": 37, "row": 31 },
+    { "x": 40.5, "row": 31 },
+    { "x": 45, "row": 31, "how": "crawl", "hint": "The hole in the wall is low. Hold DOWN and walk through." },
+    { "x": 57, "row": 31 },
+    { "x": 61.5, "row": 31, "hint": "Take a run and jump over the thorns. Then go on to the right." },
+    { "x": 86.5, "row": 31 },
+    { "x": 86.5, "row": 21, "how": "up", "hint": "A ladder goes up at the far right end of the hall." },
+    { "x": 64.8, "row": 21 },
+    { "x": 60, "row": 21, "how": "crawl", "hint": "Go left now. The low door wants you small. Hold DOWN." },
+    { "x": 43.5, "row": 21 },
+    { "x": 41.5, "row": 18, "hint": "Jump onto the ledge above the thorns, then down on the other side." },
+    { "x": 39, "row": 21 },
+    { "x": 13, "row": 21, "hint": "A golden key lies on the far left of this floor." },
+    { "x": 22.5, "row": 21 },
+    { "x": 22.5, "row": 11, "how": "up", "hint": "You have the key. The ladder up is near, on the right." },
+    { "x": 61, "row": 11 },
+    { "x": 87.5, "row": 11, "hint": "The key opens the golden door. The way out is far right." }
+  ],
   "entities": [
     {"type":"decor","x":4,"y":27,"sprite":"column_4"},
     {"type":"decor","x":18,"y":27,"sprite":"column_4"},

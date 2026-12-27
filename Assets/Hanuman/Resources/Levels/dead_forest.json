@@ -123,6 +123,20 @@
     "                                                                                            ",
     "                                                                                            "
   ],
+  "way": [
+    { "x": 17, "row": 18 },
+    { "x": 21.6, "row": 17, "hint": "You are grown now. Run, and jump from the very edge." },
+    { "x": 34, "row": 17 },
+    { "x": 37.9, "row": 17 },
+    { "x": 41.7, "row": 18 },
+    { "x": 52, "row": 18, "hint": "Go on to the right. Something big waits there." },
+    { "x": 54, "row": 16 },
+    { "x": 59.7, "row": 17 },
+    { "x": 66, "row": 17 },
+    { "x": 72, "row": 18 },
+    { "x": 80, "row": 18, "how": "fight", "hint": "Jump when the demon rushes. Throw while he rests." },
+    { "x": 90, "row": 18, "hint": "He is beaten. Go on to the right." }
+  ],
   "entities": [
     {"type":"decor","x":7,"y":18,"sprite":"forest_trees/sal"},
     {"type":"decor","x":26,"y":17,"sprite":"forest_trees/banyan"},

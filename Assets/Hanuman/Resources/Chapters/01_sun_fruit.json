@@ -40,7 +40,11 @@
       "effects": [
         "embers"
       ],
-      "boss": "rahu"
+      "boss": "rahu",
+      "hints": [
+        "Ride my wind when you grow hot. Spin at what comes too near.",
+        "Spin just as his shadows reach you. They fly back and hit him."
+      ]
     },
     {
       "type": "sun",

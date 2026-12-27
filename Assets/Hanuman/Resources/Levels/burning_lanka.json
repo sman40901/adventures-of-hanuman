@@ -116,6 +116,21 @@
     "                                                                                                                ",
     "                                                                                                                "
   ],
+  "way": [
+    { "x": 20, "row": 20, "hint": "Run past the houses. Your tail sets them alight." },
+    { "x": 22.9, "row": 18 },
+    { "x": 25.7, "row": 18, "hint": "Jump over the gap. Stay on the wall in the middle." },
+    { "x": 40, "row": 18 },
+    { "x": 42.9, "row": 17 },
+    { "x": 45.7, "row": 20, "hint": "On to the right, from wall to wall." },
+    { "x": 58, "row": 20 },
+    { "x": 60.9, "row": 18 },
+    { "x": 63.7, "row": 17, "hint": "Up onto the high street. Two more houses stand there." },
+    { "x": 78, "row": 17 },
+    { "x": 81.4, "row": 17 },
+    { "x": 84.8, "row": 20 },
+    { "x": 110, "row": 20, "hint": "Down on the right the last house waits. Then to the sea!" }
+  ],
   "entities": [
     {"type":"house","x":9,"y":19,"text":"The house of Prahasta takes fire.","id":"lanka_burns","sprite":"lanka_house/lanka_house","after":"All Lanka is burning, from the lords' houses to Ravana's own. To the wall!"},
     {"type":"house","x":16.5,"y":19,"text":"And the next!","id":"lanka_burns","sprite":"lanka_house/lanka_house","after":"All Lanka is burning, from the lords' houses to Ravana's own. To the wall!"},
