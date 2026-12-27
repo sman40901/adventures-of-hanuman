@@ -1,0 +1,13 @@
+{
+ "name": "sita",
+ "lit": true,
+ "scale": 4,
+ "width": 208,
+ "height": 216,
+ "frames": [
+  {"name": "sit", "x": 0, "y": 0, "w": 208, "h": 216, "ox": 112, "oy": 210}
+ ],
+ "clips": [
+
+ ]
+}

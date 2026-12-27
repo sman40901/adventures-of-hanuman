@@ -1,0 +1,13 @@
+{
+ "name": "jambavan",
+ "lit": true,
+ "scale": 4,
+ "width": 196,
+ "height": 368,
+ "frames": [
+  {"name": "stand", "x": 0, "y": 0, "w": 196, "h": 368, "ox": 108, "oy": 364}
+ ],
+ "clips": [
+
+ ]
+}

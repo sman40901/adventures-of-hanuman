@@ -1,0 +1,16 @@
+{
+ "name": "surasa",
+ "lit": true,
+ "scale": 4,
+ "width": 1728,
+ "height": 1540,
+ "frames": [
+  {"name": "jaw_0", "x": 0, "y": 0, "w": 572, "h": 744, "ox": 301, "oy": 356},
+  {"name": "jaw_1", "x": 576, "y": 0, "w": 572, "h": 756, "ox": 297, "oy": 368},
+  {"name": "jaw_2", "x": 1152, "y": 0, "w": 576, "h": 764, "ox": 293, "oy": 376},
+  {"name": "jaw_3", "x": 0, "y": 768, "w": 580, "h": 772, "ox": 289, "oy": 384}
+ ],
+ "clips": [
+  {"name": "jaw", "fps": 6, "loop": false, "frames": ["jaw_0", "jaw_1", "jaw_2", "jaw_3"]}
+ ]
+}

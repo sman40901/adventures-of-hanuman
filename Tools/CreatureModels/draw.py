@@ -217,11 +217,22 @@ class IndrajitPrince(Team,Biped):
         if c=='fallen': K.stands=False; K.place=(-.42,-.30,.115); return {'body':[('X',-90),('Z',7)],'legL':[('X',-8)],'shinL':[('X',14)],'armR':[('to',(.75,.05,-1))],'foreR':[('to',(.45,.05,-1))],'handR':[('world',[('X',-90),('Z',-30)])],'armL':[('to',(.6,.1,-1))],'foreL':[('to',(-.1,.5,-1))],'head':[('Z',-12)]}      # lies still on his back
         if c=='shoot': return {**self.stance(14,12),'chest':[('X',-3),('Z',30)],'armR':[('to',(.10,1,.06))],'foreR':[('to',(-.02,1,.08))],'handR':[('world',[('Z',90),('X',-4)])],'armL':[('to',(1,-.3,.05))],'foreL':[('to',(-1,.40,.10))],'head':[('Z',-26),('X',-2)]}
         return {**self.stance(12,10),'body':[('move',(0,0,.008*w))],'chest':[('X',5+1.5*w)],'armR':[('to',(.35,.45,-1))],'foreR':[('to',(.1,1,.25))],'handR':[('world',[('Z',90),('X',16+2*w)])],'armL':[('to',(.35,.6,-1))],'foreL':[('to',(-.25,1,.0))],'head':[('X',-5)]}
+class Surasa(Creature):      # she looks to the left, towards Hanuman who flies to the right, like Rahu
+    file='sea/surasa.glb'; turn=56; size=253; canvas=(1000,1100,620,560); ground=.125; piv=(0,-.235,.20)
+    string=staticmethod(lambda x,y,z:z<-.25 or (y>.075 and z>.19))      # her coils stay under water; the tail behind the hood is a fault of the model
+    def jaw(x,y,z): a=np.degrees(np.arctan2(-(z-.20),-(y+.235))); return ramp(13,21,a)*ramp(82,56,a)*ramp(-.238,-.275,y)*ramp(.13,.10,np.abs(x))
+    bones=[('head','body',(0,-.10,.10),lambda x,y,z:ramp(-.05,.16,z)),('jaw','head',piv,jaw)]
+    def pose(self,c,i): q=i/3; return {'head':[('X',5-7*q)],'jaw':[('X',-43+47*q)]}
 class Still(Creature):      # figures and things that only stand there
     def pose(self,c,i): return {}
 class Rama(Still):
     file='people/rama.glb'; turn=-44; size=90.7; canvas=(620,560,310,460); ground=-.5
     def after(self,c,i,col): return np.clip(col*1.06+.01,0,1)
+class Jambavan(Still): file='people/jambavan.glb'; turn=-48; size=90; canvas=(600,520,300,420); ground=-.5
+class Sita(Still):
+    file='people/sita.glb'; turn=-40; size=54; canvas=(480,360,240,270); ground=-.472
+    def after(self,c,i,col): return np.clip(col*np.array([.93,.87,1.05]),0,1)      # a worn robe
+class Brahma(Still): file='heaven/brahma.glb'; turn=-34; size=100; canvas=(640,560,320,450); ground=-.5
 class Surya(Still): file='heaven/surya.glb'; turn=-64; size=139; canvas=(900,720,450,560); ground=-.428
 class Sage(Biped):
     file='people/sage.glb'; turn=-54; size=79; canvas=(560,520,270,430); R=((-.115,.18),(-.165,.045),(-.243,.06)); L=((.12,.17),(.205,.0),(.256,-.11)); grip=.045; fat=.055
@@ -231,11 +242,11 @@ class Sage(Biped):
         t=i/8*2*PI
         if c=='stand': return {'armR':[('to',(.2,.75,-1))],'foreR':[('to',(-.1,1,.12))],'handR':[('to',(0,.14,1))]}
         return {'body':[('move',(0,0,.005*C(2*t)))],'legL':[('X',-15*S(t))],'legR':[('X',15*S(t))],'chest':[('X',5),('Z',3*S(t))],'armR':[('to',(.2,.78+.10*S(t),-1))],'foreR':[('to',(-.1,1,.1))],'handR':[('to',(0,.20+.08*S(t),1))],'armL':[('to',(.45,-.22*S(t),-1))],'foreL':[('to',(.25,.3-.22*S(t),-1))],'head':[('X',2*S(2*t))]}
-CREATURE=dict(rama=Rama,surya=Surya,sage=Sage,ravana=Ravana,lanka_spirit=LankaSpirit,indrajit_chariot=IndrajitChariot,indrajit_tiger=IndrajitTiger,indrajit_tiger_far=IndrajitTigerFar,indrajit_prince=IndrajitPrince,rakshasa_archer=Archer,kinkara=Kinkara,rakshasa_guard=Guard,leopard=Leopard,cobra=Cobra,boar=Boar,vulture=Vulture,rahu=Rahu,indra=Indra,anjana=Anjana)
+CREATURE=dict(surasa=Surasa,sita=Sita,brahma=Brahma,jambavan=Jambavan,rama=Rama,surya=Surya,sage=Sage,ravana=Ravana,lanka_spirit=LankaSpirit,indrajit_chariot=IndrajitChariot,indrajit_tiger=IndrajitTiger,indrajit_tiger_far=IndrajitTigerFar,indrajit_prince=IndrajitPrince,rakshasa_archer=Archer,kinkara=Kinkara,rakshasa_guard=Guard,leopard=Leopard,cobra=Cobra,boar=Boar,vulture=Vulture,rahu=Rahu,indra=Indra,anjana=Anjana)
 K=CREATURE[WHO](); K.sole=getattr(K,'sole',None)
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=os.path.join(HERE,'..','..','ArtSource',K.file)); s=bpy.context.scene
 o=[o for o in bpy.data.objects if o.type=='MESH'][0]; w=o.matrix_world.copy(); o.parent=None; o.matrix_world=w; bpy.context.view_layer.objects.active=o; o.select_set(True); o.matrix_world=Matrix.Rotation(math.radians(K.spin),4,'Z')@o.matrix_world; bpy.ops.object.transform_apply(); me=o.data
-if getattr(K,'string',None):      # the bowstring of the model is cut out, cords() draws a new one
+if getattr(K,'string',None):      # parts of the model that are cut out, such as a bowstring, which cords() draws anew
     import bmesh; bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.delete(bm,geom=[v for v in bm.verts if K.string(*v.co)],context='VERTS'); bm.to_mesh(me); bm.free()
 V=np.array([v.co[:] for v in me.vertices]); L=np.empty(len(me.loops),int); me.loops.foreach_get('vertex_index',L); N0=np.empty(len(L)*3,np.float32); me.corner_normals.foreach_get('vector',N0); N0=N0.reshape(-1,3); X,Y,Z=V.T; ED=np.empty(len(me.edges)*2,int); me.edges.foreach_get('vertices',ED); K.prepare(V,ED.reshape(-1,2))
 W={'body':np.ones(len(V))}; UP={'body':None}; PV={'body':(0,0,0)}
