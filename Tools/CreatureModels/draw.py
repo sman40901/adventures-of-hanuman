@@ -249,7 +249,6 @@ class Sita(Still):
 class Brahma(Still): file='heaven/brahma.glb'; turn=-34; size=100; canvas=(640,560,320,450); ground=-.5
 class Surya(Still):
     file='heaven/surya.glb'; turn=-64; size=139; canvas=(900,720,450,560); ground=-.428
-    def after(self,c,i,col): return col*.74      # he stands in front of the burning sun
 class Vanara(Biped):
     file='people/vanara.glb'; turn=-56; size=73; canvas=(560,460,300,380); R=((-.115,.20),(-.212,.05),(-.25,-.15)); L=((.115,.20),(.212,.05),(.25,-.15)); grip=.04; fat=.06
     hip,knee,hem,neck,ankle=-.03,-.29,-.12,.25,-.455; feet=(.09,.09); hy=-.13; place=(0,.14,0); skirt=.04; headx=.14
