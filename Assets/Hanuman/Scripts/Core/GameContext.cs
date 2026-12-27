@@ -9,7 +9,7 @@ namespace Hanuman.Core
         public readonly ContentDb Content; public readonly Random Rng;
         public readonly List<string> Sounds = new List<string>(); public string Music = "";
         public int Strength, Gems, Food; public float Time, PlayTime, Shake, Flash;
-        public string Message = ""; public float MessageTime; public bool Touch, ReduceMotion;
+        public string Message = ""; public float MessageTime; public bool Touch, ReduceMotion, MenuOpen;
         public readonly List<string> Bag = new List<string>();   // pictures of carried items, for the status panel
         struct Spark { public float X, Y, Vx, Vy, Life, Gravity; public int Color, Size; }
         readonly List<Spark> sparks = new List<Spark>();
@@ -18,6 +18,14 @@ namespace Hanuman.Core
         public GameContext(ContentDb content, int seed = 1) { Content = content; Rng = new Random(seed); Panel = Registry.Panels.Make(content.PanelName); NewGame(); }
         /// <summary>The status panel in use. Levels keep clear of the part of the screen it covers.</summary>
         public readonly Panel Panel; public int PlayHeight => Frame.Height - Panel.Height;
+        /// <summary>What the player's name unlocked, or the plain rules.</summary>
+        public PowerData Power = new PowerData();
+        /// <summary>How hard a blow of Hanuman's lands.</summary>
+        public int HeroDamage => Scaled(Content.Hero.damage, Power.damageDealt);
+        /// <summary>Takes strength from Hanuman. False if the blow did nothing, so that he does not flinch either.</summary>
+        public bool Harm(int damage) { int n = Scaled(damage, Power.damageTaken); Strength = Math.Max(0, Strength - n); return n > 0; }
+        // Whole numbers, and anything above nothing counts for at least one.
+        static int Scaled(int n, float times) => n <= 0 || times <= 0 ? 0 : Math.Max(1, MathX.Round(n * times));
         public void NewGame() { Strength = Content.Hero.strength; Gems = Food = 0; PlayTime = 0; Bag.Clear(); sparks.Clear(); Message = ""; }
         public float Random(float a = 0, float b = 1) => a + (float)Rng.NextDouble() * (b - a);
         public void Say(string t) { if (Message == t || string.IsNullOrEmpty(t)) return; Message = t; MessageTime = Time; }

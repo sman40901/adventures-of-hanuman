@@ -56,17 +56,19 @@ These parts are chosen by a word in a file. To add one, write a class with `[Nam
 | Boss of a flight | `FlightBoss` | `boss` in a `flight` stage | `rahu` |
 | Enemy behaviour | `FoeBehaviour` | `behaviour` in an enemy file | `patroller`, `charger`, `swooper`, `thrower` |
 | Thing in a level | `Entity` | `type` in a level | see ADDING_CONTENT.md |
+| Menu line | `MenuAction` | `action` in `Config/menu.json` | see MENUS_AND_SAVES.md |
 | Kind of stage | `Stage` | `type` in a chapter | `title`, `story`, `platform`, `leap`, `flight`, `sun`, `end` |
 
 ## Graphics, sound and controls
 
-Three parts talk to the outside world. Each is behind an interface in `Scripts/Game/Parts.cs`:
+Four parts talk to the outside world. Each is behind an interface, in `Scripts/Game/Parts.cs` or, for saves, `Scripts/Core/Session/ProfileData.cs`:
 
 | Interface | Standard part | A swap could be |
 |---|---|---|
 | `IFrameView` | `FrameRenderer` | a URP renderer |
 | `ISoundOutput` | `SoundPlayer` | FMOD or Wwise |
 | `IInputSource` | `PlayerInput` | touch controls, the new Input System |
+| `IProfileStore` | `FileProfileStore` | Steam Cloud saves |
 
 Write a component with the interface and drop it on the **Hanuman** object in the scene. The game then uses it instead of the standard one. Files can come from somewhere else in the same way, through `IContentSource`.
 

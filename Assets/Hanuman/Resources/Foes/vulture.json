@@ -3,6 +3,7 @@
   "sheet": "vulture",
   "behaviour": "swooper",
   "hp": 1,
+  "damage": 1,
   "treasure": 1,
   "steals": true,
   "walkSpeed": 0,

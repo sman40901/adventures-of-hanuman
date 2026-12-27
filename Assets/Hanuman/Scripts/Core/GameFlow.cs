@@ -24,6 +24,24 @@ namespace Hanuman.Core
             Stage = Registry.Stages.Make(d.type); if (!string.IsNullOrEmpty(d.music)) G.Music = d.music; Stage.Begin(G, d); G.Say(d.text);
         }
 
+        /// <summary>Starts the story from the beginning, after the title.</summary>
+        public void Begin() { G.NewGame(); GoTo(0, 0); if (Stage.IsFront) GoTo(0, 1); }
+
+        /// <summary>The game as it is now, ready to be written to disk.</summary>
+        public SaveData Save()
+        {
+            var c = G.Content.Chapters[Chapter]; var d = c.stages[Index]; string level = !string.IsNullOrEmpty(d.level) && G.Content.Levels.TryGetValue(d.level, out var l) ? l.title : "";
+            var s = new SaveData { chapter = c.id ?? "", stage = Index, stageType = d.type ?? "", level = d.level ?? "", place = !string.IsNullOrEmpty(d.title) ? d.title : !string.IsNullOrEmpty(level) ? level : c.title ?? "", strength = G.Strength > 0 ? G.Strength : G.Content.Hero.strength, gems = G.Gems, food = G.Food, playTime = G.PlayTime };
+            Stage.Remember(s.state); return s;
+        }
+        /// <summary>Goes on from a save. If the stage was moved since, it is looked for; if it is gone, its chapter starts over.</summary>
+        public void Load(SaveData s)
+        {
+            var all = G.Content.Chapters; int c = Math.Max(0, all.FindIndex(x => x.id == s.chapter)); var stages = all[c].stages; bool Same(StageData d) => (d.type ?? "") == s.stageType && (d.level ?? "") == s.level;
+            int i = s.stage >= 0 && s.stage < stages.Count && Same(stages[s.stage]) ? s.stage : stages.FindIndex(Same); bool found = i >= 0; G.NewGame(); GoTo(c, found ? i : 0); if (Stage.IsFront) GoTo(c, Index + 1);
+            G.Strength = MathX.Clamp(s.strength, 1, G.Content.Hero.strength); G.Gems = s.gems; G.Food = s.food; G.PlayTime = s.playTime; if (found && s.state != null && s.state.used) Stage.Restore(s.state);
+        }
+
         public void Step(Intent input)
         {
             if (Paused) return; G.Step(Dt);
@@ -38,7 +56,6 @@ namespace Hanuman.Core
             if (G.Shake > 0 && !G.ReduceMotion) { f.ShakeX = MathX.Round(G.Random(-7, 7) * G.Shake); f.ShakeY = MathX.Round(G.Random(-7, 7) * G.Shake); }
             Stage.Draw(f); Stage.EffectsInFront(f); if (Stage.ShowPanel) G.Panel.Draw(f, G, Stage);
             if (Resting) { f.Tint = new Vec3(.35f, .3f, .45f); f.Text("CATCH YOUR BREATH, LITTLE ONE", 320, 130, 0xffffff, .5f, 32); }
-            if (Paused) { f.Tint = new Vec3(.35f, .3f, .45f); f.Text("PAUSED", 320, 140, 0xffffff, .5f, 32); }
         }
     }
 
@@ -47,6 +64,14 @@ namespace Hanuman.Core
     {
         protected GameContext G; protected StageData Data; public float Time; public bool Done { get; protected set; }
         public virtual bool ShowPanel => true;
+        /// <summary>The front page, where the main menu opens instead of the game going on.</summary>
+        public virtual bool IsFront => false;
+        /// <summary>Whether a game can be saved here.</summary>
+        public virtual bool CanSave => true;
+        /// <summary>Writes down what is needed to continue here, and sets "used". A stage that does not starts from its beginning when loaded.</summary>
+        public virtual void Remember(StageSave s) { }
+        /// <summary>Continues from what Remember wrote. Called right after the stage began.</summary>
+        public virtual void Restore(StageSave s) { }
         /// <summary>A second bar under strength: how full it is, its dark and light colours. Full below zero hides it.</summary>
         public virtual float Meter(out int dark, out int light) { dark = light = 0; return -1; }
         public void Begin(GameContext g, StageData data) { G = g; Data = data; Enter(); if (G.Content.Look.effects) foreach (var n in EffectNames) { var e = Registry.Effects.Make(n); e.Begin(G, this); effects.Add(e); } }

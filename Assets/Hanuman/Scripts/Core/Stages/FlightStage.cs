@@ -14,11 +14,13 @@ namespace Hanuman.Core
         public override float Meter(out int dark, out int light) { if (Boss != null) { dark = 0x7058b4; light = 0xb8a0ec; return Boss.Strength / (float)Boss.Full; } dark = 0xa02010; light = 0xff6a30; return Heat; }
         protected override void Enter() { X = 130; Y = 170; vx = vy = Heat = spin = cool = spawn = 0; Safe = 1; windWait = .6f; Things.Clear(); Boss = null; }
         public override void Retry() { float p = Boss != null ? .97f : Math.Max(0, Progress - .12f); base.Retry(); Progress = p; }
+        public override void Remember(StageSave s) { s.used = true; s.progress = Boss != null ? .97f : Progress; }
+        public override void Restore(StageSave s) => Progress = MathX.Clamp(s.progress, 0, .97f);
         public void Add(Flyer t) => Things.Add(t);
         public void ClearThings() => Things.Clear();
         public void Finish() => Done = true;
         public void Cool() => Heat = 0;
-        public void Hurt() { if (Safe > 0) return; G.Strength--; Safe = 1.2f; G.Shake = .3f; G.Play("hurt"); }
+        public void Hurt() { if (Safe > 0 || !G.Harm(Data.damage)) return; Safe = 1.2f; G.Shake = .3f; G.Play("hurt"); }
 
         public override void Step(Intent input, float dt)
         {

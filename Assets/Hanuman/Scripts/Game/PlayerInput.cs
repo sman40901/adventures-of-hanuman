@@ -14,6 +14,19 @@ namespace Hanuman.Game
         public bool MutePressed => Down(KeyCode.M);
 
         public void Gather() { jump |= Down(JumpKeys); action |= Down(ActionKeys); }
+        static readonly KeyCode[] MenuKeys = { KeyCode.Return, KeyCode.KeypadEnter, KeyCode.JoystickButton0 };
+        int lastX, lastY; float repeat;
+        public MenuInput ReadMenu(bool typing)
+        {
+            int x = Way(Held(KeyCode.RightArrow), Held(KeyCode.LeftArrow), typing ? 0 : Axis("Horizontal")), y = Way(Held(KeyCode.DownArrow) || !typing && Held(KeyCode.S), Held(KeyCode.UpArrow) || !typing && Held(KeyCode.W), typing ? 0 : -Axis("Vertical")); float now = Time.unscaledTime;
+            if (typing) { x = x != 0 ? x : Pad("Horizontal"); y = y != 0 ? y : -Pad("Vertical"); }
+            // A held direction moves once, waits a little, and then keeps moving.
+            bool fresh = x != lastX || y != lastY; bool go = fresh || now >= repeat; if (go) repeat = now + (fresh ? .4f : .12f); lastX = x; lastY = y;
+            return new MenuInput { X = go ? x : 0, Y = go ? y : 0, Confirm = Down(MenuKeys) || !typing && Down(KeyCode.Space, KeyCode.X), Back = Down(KeyCode.Escape, KeyCode.JoystickButton1) || !typing && Down(KeyCode.P, KeyCode.Backspace, KeyCode.JoystickButton7), Erase = Down(KeyCode.JoystickButton2), Typed = typing ? Input.inputString : "" };
+        }
+        // Unity's axes also listen to A, D, W and S, which are letters while a name is typed.
+        static int Pad(string axis) => Held(KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S) ? 0 : Way(false, false, Axis(axis));
+        static int Way(bool more, bool less, float axis) => more == less ? (axis > .5f ? 1 : axis < -.5f ? -1 : 0) : more ? 1 : -1;
         public Intent Take()
         {
             var i = new Intent { Jump = jump, Action = action, JumpHeld = Held(JumpKeys), ActionHeld = Held(ActionKeys) }; jump = action = false;

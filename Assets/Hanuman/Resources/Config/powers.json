@@ -1,0 +1,16 @@
+{
+  "powers": [
+    {
+      "id": "god_mode",
+      "names": ["hanuman"],
+      "damageTaken": 0,
+      "damageDealt": 3,
+      "title": "GOD MODE UNLOCKED",
+      "lines": ["{damage}X DAMAGE", "NO DAMAGE TAKEN"],
+      "badge": "GOD MODE  {damage}X",
+      "colour": "ffd040",
+      "seconds": 5,
+      "sound": "thunder"
+    }
+  ]
+}

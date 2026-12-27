@@ -19,9 +19,11 @@ namespace Hanuman.Tests
         }
 #if UNITY_5_3_OR_NEWER
         public T Parse<T>(string json) => UnityEngine.JsonUtility.FromJson<T>(json);
+        public static string Write(object o) => UnityEngine.JsonUtility.ToJson(o);
 #else
         static readonly System.Text.Json.JsonSerializerOptions Options = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
         public T Parse<T>(string json) => System.Text.Json.JsonSerializer.Deserialize<T>(json, Options);
+        public static string Write(object o) => System.Text.Json.JsonSerializer.Serialize(o, o.GetType(), Options);
 #endif
         static string[] Files(string folder, params string[] ends) { string dir = Path.Combine(Root, folder); return Directory.Exists(dir) ? Directory.GetFiles(dir).Where(f => ends.Any(f.EndsWith)).OrderBy(f => f, System.StringComparer.Ordinal).ToArray() : new string[0]; }
         static string Name(string file) => Path.GetFileNameWithoutExtension(file);

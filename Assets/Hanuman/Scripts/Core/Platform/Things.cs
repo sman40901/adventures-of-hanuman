@@ -34,7 +34,7 @@ namespace Hanuman.Core
     /// <summary>Pulled with UP or by hitting it with a stone. Opens every barrier whose "needs" is this lever's id.</summary>
     [Named("lever")] public sealed class Lever : Entity
     {
-        bool on;
+        bool on; public override bool On { get => on; set => on = value; }
         public override void Step(PlatformStage w, float dt) { if (!on && HeroNear(w, 26, 8)) { w.G.Say(string.IsNullOrEmpty(w.LeverHint) ? "A lever. Throw a stone or press UP." : w.LeverHint); if (w.Hero.WantsUp) Pull(w); } }
         public override bool Struck(PlatformStage w, Shot s) { if (on || MathX.Len(s.X - X, s.Y - Y + 16) > 18) return false; Pull(w); return true; }
         void Pull(PlatformStage w) { on = true; w.Signals.Add(Data.id); w.G.Play("gate"); w.G.Shake = .5f; w.G.Say(string.IsNullOrEmpty(Data.text) ? "Stone grinds far below. A door has opened." : Data.text); }
@@ -45,7 +45,7 @@ namespace Hanuman.Core
     [Named("barrier")] public sealed class Barrier : Entity
     {
         const int Height = 128; float open; bool opening;
-        public override bool Behind => true;
+        public override bool Behind => true; public override bool On { get => opening; set { opening = value; open = value ? 1 : 0; } }
         public override void Spawn(PlatformStage w) { X = Data.x * Tile.Size + 3; Y = Data.y * Tile.Size; }
         public override void Step(PlatformStage w, float dt)
         {
@@ -63,7 +63,7 @@ namespace Hanuman.Core
     {
         float wait;
         public override void Spawn(PlatformStage w) { X = Data.x * Tile.Size + 16; Y = Data.y * Tile.Size + 16; Dir = Data.a > 0 ? 1 : -1; wait = 1.2f + MathX.Mod(MathX.Round(Data.x * 7), 10) * .15f; }
-        public override void Step(PlatformStage w, float dt) { wait -= dt; if (wait > 0) return; wait = 2.7f; if (HeroNear(w, 420, 150)) { w.Bolts.Add(new Shot { X = X + Dir * 6, Y = Y + 6, Vx = Dir * 150, Clip = "fire" }); w.G.Play("dart"); } }
+        public override void Step(PlatformStage w, float dt) { wait -= dt; if (wait > 0) return; wait = 2.7f; if (HeroNear(w, 420, 150)) { w.Bolts.Add(new Shot { X = X + Dir * 6, Y = Y + 6, Vx = Dir * 150, Clip = "fire", Damage = w.Level.hazardDamage }); w.G.Play("dart"); } }
         public override void Draw(Frame f, PlatformStage w, float x, float y) => f.Sprite("items", wait < .45f || wait > 2.5f ? "makara_open" : "makara_shut", x, y, Dir > 0);
     }
 

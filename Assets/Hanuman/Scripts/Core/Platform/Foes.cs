@@ -16,13 +16,13 @@ namespace Hanuman.Core
             flash -= dt; Wait -= dt;
             if (falling) { fall -= dt; vy += 700 * dt; X += vx * dt; Y += vy * dt; Gone = fall <= 0; return; }
             mind.Step(this, w, dt); if (Gone) return; float dx = w.Hero.X - X, dy = w.Hero.Y - 28 - CenterY;
-            if (MathX.Abs(dx) < Stats.touchW && MathX.Abs(dy) < Stats.touchH && w.Hero.Safe <= 0 && !mind.Touch(this, w)) w.Hero.Hurt(w, MathX.Sign(dx) == 0 ? 1 : MathX.Sign(dx));
+            if (MathX.Abs(dx) < Stats.touchW && MathX.Abs(dy) < Stats.touchH && w.Hero.Safe <= 0 && !mind.Touch(this, w)) w.Hero.Hurt(w, MathX.Sign(dx) == 0 ? 1 : MathX.Sign(dx), Stats.damage);
         }
         public override bool Struck(PlatformStage w, Shot s)
         {
             if (falling || MathX.Abs(s.X - X) > Stats.hitW || MathX.Abs(s.Y - CenterY) > Stats.hitH) return false;
             flash = .1f; w.G.Play("thud"); w.G.Burst(s.X, s.Y, 10, GameContext.Fire, 120, 200);
-            if (--hp > 0) { mind.Hit(this, w); return true; }
+            hp -= s.Damage; if (hp > 0) { mind.Hit(this, w); return true; }
             if (Loot > 0) { w.G.Gems += Loot; w.G.Say("You got your treasure back!"); } w.G.Gems += Stats.treasure; falling = true; fall = 1.4f; vx = MathX.Sign(s.Vx) * 90; vy = -200; return true;
         }
         public override void Draw(Frame f, PlatformStage w, float x, float y)
@@ -112,7 +112,7 @@ namespace Hanuman.Core
         bool armed;
         public override void Step(Foe e, PlatformStage w, float dt)
         {
-            if (armed) { e.Alert = true; if (e.Wait <= 0) { armed = false; e.Alert = false; e.Wait = e.Stats.restTime; w.Bolts.Add(new Shot { X = e.X + e.Dir * 14, Y = e.CenterY, Vx = e.Dir * e.Stats.projectileSpeed, Clip = e.Stats.projectile }); w.G.Play("dart"); } return; }
+            if (armed) { e.Alert = true; if (e.Wait <= 0) { armed = false; e.Alert = false; e.Wait = e.Stats.restTime; w.Bolts.Add(new Shot { X = e.X + e.Dir * 14, Y = e.CenterY, Vx = e.Dir * e.Stats.projectileSpeed, Clip = e.Stats.projectile, Damage = e.Stats.damage }); w.G.Play("dart"); } return; }
             Patrol(e, dt); if (e.Wait <= 0 && Sees(e, w)) { armed = true; e.Wait = e.Stats.warnTime; e.Clip = e.Stats.attackClip; }
         }
     }

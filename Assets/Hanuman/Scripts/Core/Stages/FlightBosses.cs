@@ -12,7 +12,7 @@ namespace Hanuman.Core
         public virtual void Enter(FlightStage s, GameContext g) => Strength = Full;
         /// <summary>Moves and attacks. Call s.Add for shots, s.Hurt to hurt the player and s.Finish when it is over.</summary>
         public abstract void Step(FlightStage s, GameContext g, float dt);
-        /// <summary>One of its own shots came back, or it was struck.</summary>
+        /// <summary>One of its own shots came back, or it was struck. g.HeroDamage says how hard.</summary>
         public abstract void Hit(FlightStage s, GameContext g);
         public abstract void Draw(Frame f, float t);
     }
@@ -44,7 +44,7 @@ namespace Hanuman.Core
         void Go(Mode m, float time) { mode = m; wait = time; spat = 0; struck = false; }
         public override void Hit(FlightStage s, GameContext g)
         {
-            Strength--; flash = .16f; g.Shake = .35f; g.Play("thud"); g.Burst(X - 30, Y, 22, new[] { 0xb8a0ec, 0xffd040, 0xffffff }, 210, 0); if (Strength > 0) return;
+            Strength = Math.Max(0, Strength - g.HeroDamage); flash = .16f; g.Shake = .35f; g.Play("thud"); g.Burst(X - 30, Y, 22, new[] { 0xb8a0ec, 0xffd040, 0xffffff }, 210, 0); if (Strength > 0) return;
             Go(Mode.Flee, 0); age = 0; foreach (var t in s.Things) t.Gone = true; g.Play("roar"); g.Say("RAHU: Another Rahu has come for the sun! INDRA! Save me!");
         }
         public override void Draw(Frame f, float t) => f.Sprite("rahu", flash > 0 ? "hurt" : "jaw_" + MathX.Clamp(MathX.Round(jaw * 3), 0, 3), X, Y + MathX.Sin(t * 2) * 4);

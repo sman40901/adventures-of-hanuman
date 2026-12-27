@@ -3,6 +3,7 @@
   "sheet": "boar",
   "behaviour": "charger",
   "hp": 2,
+  "damage": 1,
   "treasure": 1,
   "steals": false,
   "walkSpeed": 26,

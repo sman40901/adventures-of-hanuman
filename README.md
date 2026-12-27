@@ -15,7 +15,8 @@ A 2D action platformer about the whole life of Hanuman, in the spirit of the Bit
 | Run, climb, fly | Arrows or WASD | Left stick |
 | Jump | Space | A |
 | Throw a stone, spin in the air | X, J or Enter | X |
-| Pause | P or Esc | Start |
+| Pause menu: save, load, quit | P or Esc | Start |
+| In menus | Arrows, Enter; Esc goes back | Left stick, A; B goes back |
 | Sound on or off | M | |
 
 While testing: **F5** loads all files again and restarts the stage. **F2** changes the look of the whole game. **Page Down** and **Page Up** move between stages.
@@ -28,4 +29,5 @@ While testing: **F5** loads all files again and restarts the stage. **F2** chang
 
 - [Docs/ADDING_CONTENT.md](Docs/ADDING_CONTENT.md): how to add levels, enemies, art, sounds and chapters
 - [Docs/SWAPPING.md](Docs/SWAPPING.md): how to exchange any picture, sound, look or module
+- [Docs/MENUS_AND_SAVES.md](Docs/MENUS_AND_SAVES.md): menus, players, saved games and god mode, and where to change their texts and numbers
 - [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md): how the software is designed, and why

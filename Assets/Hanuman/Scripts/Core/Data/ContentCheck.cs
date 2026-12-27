@@ -29,7 +29,20 @@ namespace Hanuman.Core
                 if (!string.IsNullOrEmpty(s.sky) && !db.Sheets.ContainsKey("@" + s.sky)) bad.Add($"Chapter {c.id}: missing sky '{s.sky}'"); foreach (var p in s.layers) if (!db.Sheets.ContainsKey("@" + p.image)) bad.Add($"Chapter {c.id}: missing backdrop '{p.image}'"); Effects($"Chapter {c.id}: ", s.effects, bad);
             }
             if (db.Chapters.Count == 0) bad.Add("There is no chapter to play");
-            return bad;
+            Menus(db, bad); return bad;
+        }
+
+        static void Menus(ContentDb db, List<string> bad)
+        {
+            void Sound(string at, string id) { if (!string.IsNullOrEmpty(id) && db.Sfx.Count > 0 && !db.Sfx.ContainsKey(id)) bad.Add($"{at}missing sound '{id}'"); }
+            var m = db.Menu; Sound("Menu: ", m.moveSound); Sound("Menu: ", m.chooseSound); if (m.nameLength < 1) bad.Add("Menu: nameLength must be 1 or more");
+            var needed = new HashSet<string>(Session.NeededScreens); foreach (var s in m.screens) foreach (var i in s.items) { if (!Registry.Actions.Has(i.action)) bad.Add($"Menu screen {s.id}: unknown action '{i.action}'. Known: {Registry.Actions.Names}"); if (i.action == "open_save") needed.Add("save"); if (i.action == "open_load") needed.Add("load"); }
+            foreach (var id in needed) if (m.Screen(id) == null) bad.Add($"Menu: there is no screen '{id}'");
+            var names = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase); foreach (var p in db.Powers.powers)
+            {
+                Sound($"Power {p.id}: ", p.sound); if (p.names.Count == 0) bad.Add($"Power {p.id}: no name unlocks it"); if (p.damageTaken < 0 || p.damageDealt <= 0) bad.Add($"Power {p.id}: damageTaken must be 0 or more and damageDealt more than 0");
+                foreach (var n in p.names) if (!names.Add(n.Trim())) bad.Add($"Power {p.id}: the name '{n}' already unlocks another power"); else if (n.Trim().Length > m.nameLength) bad.Add($"Power {p.id}: the name '{n}' is longer than the menu allows");
+            }
         }
 
         static void Effects(string at, List<string> names, List<string> bad) { foreach (var n in names) if (!Registry.Effects.Has(n)) bad.Add($"{at}unknown effect '{n}'. Known: {Registry.Effects.Names}"); }

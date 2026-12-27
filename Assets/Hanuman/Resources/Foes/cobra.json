@@ -3,6 +3,7 @@
   "sheet": "cobra",
   "behaviour": "striker",
   "hp": 1,
+  "damage": 1,
   "treasure": 1,
   "steals": false,
   "walkSpeed": 16,

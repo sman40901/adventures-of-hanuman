@@ -5,6 +5,8 @@ namespace Hanuman.Core
     public sealed class LeapStage : PlatformStage
     {
         bool leapt;
+        // A short scene: it simply plays again.
+        public override void Remember(StageSave s) { } public override void Restore(StageSave s) { }
         protected override void Enter()
         {
             base.Enter(); while (Entities.RemoveAll(e => e is Foe || e is Pickup) > 0) { } leapt = false; var exit = Level.entities.Find(e => e.type == "exit");

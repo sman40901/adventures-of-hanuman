@@ -36,7 +36,7 @@
 ## How one step works
 
 1. `PlayerInput` turns keys or gamepad into an `Intent`: direction, jump, action.
-2. `GameRoot` calls `GameFlow.Step(intent)` exactly 60 times a second, whatever the screen speed.
+2. `GameRoot` calls `Session.Step(intent)` exactly 60 times a second, whatever the screen speed. `Session` holds the player, the menus and the saved games, and passes the step on to `GameFlow` unless a menu is open. See [MENUS_AND_SAVES.md](MENUS_AND_SAVES.md).
 3. `GameFlow` runs the current `Stage`. When it is done, the next one in the chapter starts. When strength runs out, Hanuman rests and the stage resumes from the last checkpoint.
 4. `GameFlow.Draw(frame)` fills a `Frame`: a list of pictures, lamps and colours.
 5. `FrameRenderer` draws that list. `SoundPlayer` plays the sounds that were asked for.
@@ -73,8 +73,8 @@
 ```
 Assets/Hanuman/
   Resources/        all content, see ADDING_CONTENT.md; Packs holds art packs, see SWAPPING.md
-  Scripts/Core/     Data (file formats, checks), Platform (hero, foes, things, tiles), Stages, Panels, Effects
-  Scripts/Game/     GameRoot, Parts (interfaces), ContentLoader, FrameRenderer, PlayerInput, SoundPlayer
+  Scripts/Core/     Data (file formats, checks), Platform (hero, foes, things, tiles), Session (players, menus, saves), Stages, Panels, Effects
+  Scripts/Game/     GameRoot, Parts (interfaces), ContentLoader, FrameRenderer, PlayerInput, SoundPlayer, FileProfileStore
   Scripts/Editor/   level editor, swap window, menus, import rules, setup
   Tests/
 Tools/ChildModel/     the film-style child Hanuman: bones, poses, drawing (Python, Blender)
@@ -97,7 +97,6 @@ When you add a level, copy the route idea in `Tests/Robot.cs`: a list of points 
 
 | Next | Where it fits |
 |---|---|
-| Saving progress between sessions | a store behind `GameFlow` holding chapter, stage and checkpoint |
 | Touch controls | another `IInputSource` |
 | A shop between levels, as in Gods | a new `Stage`, spending `GameContext.Gems` |
 | Boss arenas on foot | a `PlatformStage` subclass, or a `FoeBehaviour` with phases |

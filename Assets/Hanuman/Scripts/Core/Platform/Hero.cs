@@ -12,9 +12,12 @@ namespace Hanuman.Core
 
         public Hero(HeroData data, SheetData art, float x, float y) { d = data; sheet = art; X = solidX = x; Y = solidY = y; Grounded = true; }
 
-        public void Hurt(PlatformStage w, int push)
+        /// <summary>The last firm ground away from spikes.</summary>
+        public float FirmX => solidX; public float FirmY => solidY;
+
+        public void Hurt(PlatformStage w, int push, int damage)
         {
-            if (Safe > 0) return; w.G.Strength--; Safe = d.safeTime; w.G.Shake = .3f; w.G.Play("hurt"); stun = .3f; Climbing = false; Vx = push * 120; Vy = -150;
+            if (Safe > 0 || !w.G.Harm(damage)) return; Safe = d.safeTime; w.G.Shake = .3f; w.G.Play("hurt"); stun = .3f; Climbing = false; Vx = push * 120; Vy = -150;
         }
 
         bool WallAt(PlatformStage w, float x, float y) { for (int k = 0; k < 3; k++) { float yy = y - 2 - k * 26; if (w.Map.SolidPixel(x, yy) || w.Blocked(x, yy)) return true; } return false; }
@@ -28,7 +31,7 @@ namespace Hanuman.Core
             X = MathX.Clamp(X, 10, w.Map.W * Tile.Size - 10);
             if (w.Map.AtPixel(X, Y - 6) == Tile.Spikes || Y > w.Map.H * Tile.Size + 80)
             {
-                Safe = 0; Hurt(w, 0); w.G.Burst(X, Y - 20, 12, GameContext.Blood); if (w.G.Strength > 0) { X = solidX; Y = solidY; Vx = Vy = 0; } w.G.Say(w.Level.spikeText);
+                Safe = 0; Hurt(w, 0, w.Level.hazardDamage); w.G.Burst(X, Y - 20, 12, GameContext.Blood); if (w.G.Strength > 0) { X = solidX; Y = solidY; Vx = Vy = 0; } w.G.Say(w.Level.spikeText);
             }
         }
 
@@ -54,7 +57,7 @@ namespace Hanuman.Core
             if (buffer > 0 && (Grounded || coyote > 0)) { Vy = -d.jumpSpeed; Grounded = false; coyote = buffer = 0; w.G.Play("jump"); w.G.Burst(X, Y, 4, GameContext.Dust, 40, 60); }
             if (!i.JumpHeld && Vy < -150) Vy += d.shortHop * dt; Vy = Math.Min(Vy + d.gravity * dt, d.maxFall);
             if (i.Action && throwing <= 0 && w.Shots.Count < d.maxStones) { throwing = d.throwTime; loose = true; }
-            if (loose && throwing < d.throwTime * .6f) { loose = false; w.G.Play("hit"); w.Shots.Add(new Shot { X = X + Dir * 16, Y = Y - 38, Vx = Dir * d.throwSpeed + Vx * .3f, Vy = -14 + (iy < 0 ? -130 : 0), Gravity = d.stoneGravity, Clip = "stone" }); }
+            if (loose && throwing < d.throwTime * .6f) { loose = false; w.G.Play("hit"); w.Shots.Add(new Shot { X = X + Dir * 16, Y = Y - 38, Vx = Dir * d.throwSpeed + Vx * .3f, Vy = -14 + (iy < 0 ? -130 : 0), Gravity = d.stoneGravity, Clip = "stone", Damage = w.G.HeroDamage }); }
 
             X += Vx * dt; if (Vx != 0 && WallAt(w, X + MathX.Sign(Vx) * HalfWidth, Y)) { X -= Vx * dt; Vx = 0; }
             float before = Y; Y += Vy * dt; bool was = Grounded; Grounded = false;

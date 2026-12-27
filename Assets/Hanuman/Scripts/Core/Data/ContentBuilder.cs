@@ -42,7 +42,7 @@ namespace Hanuman.Core
             foreach (var t in Texts("Sheets")) { var s = Read<SheetData>(t); if (string.IsNullOrEmpty(s.name)) s.name = t.Key; db.Sheets[s.name] = s; db.Normals.Remove(s.name); }
             found += Pictures(root + "Sheets", ""); found += Pictures(root + "Backdrops", "@");
             foreach (var t in Texts("Levels")) { var l = Read<LevelData>(t); db.Levels[l.id] = l; } foreach (var t in Texts("Foes")) { var f = Read<FoeData>(t); db.Foes[f.id] = f; }
-            foreach (var t in Texts("Chapters")) chapters[t.Key] = Read<ChapterData>(t); foreach (var t in Texts("Config")) if (t.Key == "hero") db.Hero = Read<HeroData>(t);
+            foreach (var t in Texts("Chapters")) chapters[t.Key] = Read<ChapterData>(t); foreach (var t in Texts("Config")) if (t.Key == "hero") db.Hero = Read<HeroData>(t); else if (t.Key == "menu") db.Menu = Read<MenuData>(t); else if (t.Key == "powers") db.Powers = Read<PowersData>(t);
             foreach (var n in source.Sounds(root + "Audio/Sfx")) { db.Sfx[n] = root + "Audio/Sfx/" + n; found++; } foreach (var n in source.Sounds(root + "Audio/Music")) { db.Music[n] = root + "Audio/Music/" + n; found++; }
             if (found == 0 && root != "") db.Problems.Add($"Look {db.Look.name}: the art pack folder {root.TrimEnd('/')} is missing or empty");
         }

@@ -1,0 +1,48 @@
+{
+  "slots": 3,
+  "nameLength": 14,
+  "autosave": true,
+  "moveSound": "step",
+  "chooseSound": "chip",
+  "screens": [
+    { "id": "players", "title": "WHO IS PLAYING?", "items": [
+        { "action": "players" },
+        { "action": "new_player", "text": "NEW PLAYER" } ] },
+    { "id": "name", "title": "WHAT IS YOUR NAME?", "hint": "TYPE YOUR NAME AND PRESS ENTER" },
+    { "id": "main", "title": "NAMASTE, {name}", "items": [
+        { "action": "continue", "text": "CONTINUE" },
+        { "action": "new_game", "text": "NEW GAME" },
+        { "action": "open_load", "text": "LOAD GAME" },
+        { "action": "change_player", "text": "CHANGE PLAYER" },
+        { "action": "quit", "text": "QUIT" } ] },
+    { "id": "pause", "title": "PAUSED", "items": [
+        { "action": "resume", "text": "RESUME" },
+        { "action": "open_save", "text": "SAVE GAME" },
+        { "action": "open_load", "text": "LOAD GAME" },
+        { "action": "main_menu", "text": "MAIN MENU" },
+        { "action": "quit", "text": "QUIT" } ] },
+    { "id": "save", "title": "SAVE GAME", "items": [
+        { "action": "save_slots" },
+        { "action": "back", "text": "BACK" } ] },
+    { "id": "load", "title": "LOAD GAME", "items": [
+        { "action": "load_slots" },
+        { "action": "back", "text": "BACK" } ] },
+    { "id": "replace", "title": "REPLACE THIS SAVE?", "items": [
+        { "action": "back", "text": "NO" },
+        { "action": "yes", "text": "YES, REPLACE IT" } ] },
+    { "id": "restart", "title": "START A NEW GAME?", "hint": "THE AUTO SAVE STARTS OVER. YOUR SLOTS STAY.", "items": [
+        { "action": "back", "text": "NO" },
+        { "action": "yes", "text": "YES, START OVER" } ] }
+  ],
+  "texts": {
+    "slot": "SLOT {slot}",
+    "autosave": "AUTO",
+    "empty": "EMPTY",
+    "minutes": "{minutes} MIN",
+    "saved": "GAME SAVED",
+    "saveFailed": "THE GAME COULD NOT BE SAVED",
+    "nameEmpty": "PLEASE ENTER A NAME",
+    "nameKnown": "WELCOME BACK, {name}",
+    "date": "d MMM HH:mm"
+  }
+}

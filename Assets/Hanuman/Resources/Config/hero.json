@@ -1,6 +1,7 @@
 {
   "sheet": "hero",
   "strength": 6,
+  "damage": 1,
   "maxStones": 3,
   "runSpeed": 112,
   "groundAccel": 900,

@@ -3,7 +3,7 @@ namespace Hanuman.Core
     [Named("title")]
     public sealed class TitleStage : Stage
     {
-        public override bool ShowPanel => false;
+        public override bool ShowPanel => false; public override bool IsFront => true; public override bool CanSave => false;
         protected override void Enter() => G.NewGame();
         public override void Step(Intent input, float dt) { if (input.Any && Time > .3f) Done = true; }
         public override void Draw(Frame f)
@@ -13,7 +13,7 @@ namespace Hanuman.Core
             for (int x = 0; x < 13; x++) for (int y = 0; y < 5; y++) { int top = x < 6 ? 0 : -1; Block(f, 250 + x * 32, 250 + (y + top) * 32, x, y, y == 0); }
             f.Shadow(400, 250, 34); f.Clip(G.Content.Hero.sheet, "idle", t, 400, 250); f.Light(400 + MathX.Sin(t) * 60, 180, 150, .5f, .4f, .3f);
             f.Sprite("title", "logo", 24, 14); f.Sprite("title", "subtitle", 34, 112); float s = 260 + MathX.Sin(t * .8f) * 260; f.Light(s, 40, 240, 1.3f, 1.1f, .8f, 40); f.Light(s - 40, 130, 170, .8f, .8f, .9f, 34);
-            if (t % 1 < .7f) f.Text(G.Touch ? "TAP TO START" : "PRESS SPACE TO START", 34, 172, 0xffffff, 0, 32);
+            if (G.MenuOpen) return; if (t % 1 < .7f) f.Text(G.Touch ? "TAP TO START" : "PRESS SPACE TO START", 34, 172, 0xffffff, 0, 32);
             f.Text(G.Touch ? "STICK to run and climb, JUMP, HIT to throw" : "ARROWS run and climb   SPACE jump   X throw", 34, 210, 0xffe9b0);
         }
         static void Block(Frame f, float x, float y, int i, int j, bool top) { f.Sprite("shrine_tiles", "floor_" + i % 4 + (j + 2) % 4, x, y); if (top) { f.Sprite("shrine_tiles", "top_moss_" + i % 4, x, y); f.Sprite("shrine_tiles", "grass_" + i * 5 % 8, x, y); } }
@@ -22,7 +22,7 @@ namespace Hanuman.Core
     [Named("end")]
     public sealed class EndStage : Stage
     {
-        public override bool ShowPanel => false;
+        public override bool ShowPanel => false; public override bool CanSave => false;
         protected override void Enter() { G.Flash = 1; G.Play("thunder"); }
         public override void Step(Intent input, float dt) { if (input.Any && Time > 1.2f) Done = true; }
         public override void Draw(Frame f)

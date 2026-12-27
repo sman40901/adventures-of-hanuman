@@ -55,6 +55,8 @@ namespace Hanuman.Core
         public LightData light = new LightData();
         /// <summary>Said when Hanuman lands on spikes.</summary>
         public string spikeText = "The old spikes are still sharp.";
+        /// <summary>Strength lost to spikes and fire mouths.</summary>
+        public int hazardDamage = 1;
     }
     /// <summary>Daylight as red, green, blue from 0 to about 1. ambient comes from everywhere, key from the low sun. The second pair is for places with a back wall.</summary>
     [Serializable] public class LightData { public float[] ambient = { .62f, .52f, .62f }, key = { .72f, .46f, .3f }, ambientInside = { .36f, .35f, .5f }, keyInside = { .1f, .07f, .1f }; }
@@ -79,7 +81,8 @@ namespace Hanuman.Core
     [Serializable] public class FoeData
     {
         public string id, sheet, behaviour = "patroller";
-        public int hp = 1, treasure = 1; public bool steals;
+        /// <summary>hp: how much harm it can take. damage: how much strength its touch or shot costs Hanuman.</summary>
+        public int hp = 1, damage = 1, treasure = 1; public bool steals;
         public float walkSpeed = 30, attackSpeed = 120, sight = 190, warnTime = .5f, attackTime = 1.6f, restTime = 1.5f;
         // Boxes are half sizes around a centre that sits centerY pixels from the anchor (negative is up).
         public float centerY = -18, hitW = 24, hitH = 24, touchW = 24, touchH = 32;
@@ -90,7 +93,7 @@ namespace Hanuman.Core
     /// <summary>Config/hero.json: how Hanuman moves and throws, in pixels and seconds.</summary>
     [Serializable] public class HeroData
     {
-        public string sheet = "hero"; public int strength = 6, maxStones = 3;
+        public string sheet = "hero"; public int strength = 6, damage = 1, maxStones = 3;
         public float runSpeed = 112, groundAccel = 900, airAccel = 420, jumpSpeed = 345, gravity = 800, shortHop = 900, maxFall = 420, climbSpeed = 78;
         public float throwSpeed = 290, throwTime = .34f, stoneGravity = 260, coyoteTime = .09f, jumpBuffer = .12f, safeTime = 1.2f;
     }
@@ -104,6 +107,8 @@ namespace Hanuman.Core
         /// <summary>For stages without a level: another sky and other backdrop layers than the stage's own. For flights: who waits at the end.</summary>
         public string sky, boss = "rahu"; public List<ParallaxData> layers = new List<ParallaxData>();
         public float length = 50, difficulty = 1;
+        /// <summary>Strength lost to anything that hits him in a flight, and the name shown for a saved game.</summary>
+        public int damage = 1; public string title;
     }
 
     /// <summary>Config/game.json: which looks exist, which one is on, and what is swapped for what.</summary>
@@ -132,7 +137,7 @@ namespace Hanuman.Core
         public readonly Dictionary<string, LevelData> Levels = new Dictionary<string, LevelData>();
         public readonly Dictionary<string, FoeData> Foes = new Dictionary<string, FoeData>();
         public readonly List<ChapterData> Chapters = new List<ChapterData>();
-        public HeroData Hero = new HeroData(); public GameData Game = new GameData(); public LookData Look = new LookData();
+        public HeroData Hero = new HeroData(); public GameData Game = new GameData(); public LookData Look = new LookData(); public MenuData Menu = new MenuData(); public PowersData Powers = new PowersData();
         /// <summary>Which file each name leads to after packs and swaps. Whoever draws and plays sound looks files up here.</summary>
         public readonly Dictionary<string, string> Pictures = new Dictionary<string, string>(), Normals = new Dictionary<string, string>(), Sfx = new Dictionary<string, string>(), Music = new Dictionary<string, string>();
         /// <summary>Mistakes found while putting packs and swaps together.</summary>

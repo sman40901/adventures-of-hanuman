@@ -26,12 +26,33 @@ namespace Hanuman.Core
         {
             Entity e = G.Content.Foes.TryGetValue(d.type ?? "", out var foe) ? new Foe(foe, G.Content) : Registry.Entities.Make(d.type); e.Data = d; e.Spawn(this); if (!e.Gone) Entities.Add(e); return e;
         }
-        void Place(float x, float y) { Hero = new Hero(G.Content.Hero, G.Content.Sheet(G.Content.Hero.sheet), x * Tile.Size + 16, (y + 1) * Tile.Size); Shots.Clear(); Bolts.Clear(); Follow(1000); inside = Map.Back(TileMap.Cell(Hero.X), TileMap.Cell(Hero.Y - 30)) != Tile.Empty ? 1 : 0; }
+        void Place(float x, float y) => Stand(x * Tile.Size + 16, (y + 1) * Tile.Size);
+        void Stand(float x, float y) { Hero = new Hero(G.Content.Hero, G.Content.Sheet(G.Content.Hero.sheet), x, y); Shots.Clear(); Bolts.Clear(); Follow(1000); inside = Map.Back(TileMap.Cell(Hero.X), TileMap.Cell(Hero.Y - 30)) != Tile.Empty ? 1 : 0; }
         // Doors opened and things collected stay so; creatures come back, except right beside him.
         public override void Retry()
         {
-            Place(Checkpoint?.x ?? Level.spawnX, Checkpoint?.y ?? Level.spawnY); Entities.RemoveAll(e => e is Foe);
+            Place(Checkpoint?.x ?? Level.spawnX, Checkpoint?.y ?? Level.spawnY); Wake();
+        }
+        void Wake()
+        {
+            Entities.RemoveAll(e => e is Foe);
             foreach (var d in Level.entities) if (G.Content.Foes.ContainsKey(d.type ?? "")) { var e = Add(d); if (MathX.Abs(e.X - Hero.X) < 130 && MathX.Abs(e.Y - Hero.Y) < 100) Entities.Remove(e); }
+        }
+
+        // A save names things by kind and cell, so it still fits after other things were added to the level.
+        static string Key(EntityData d) => string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}@{1},{2}", d.type, d.x, d.y);
+        public override void Remember(StageSave s)
+        {
+            if (Talking) return; s.used = true; s.x = Hero.FirmX; s.y = Hero.FirmY; s.dir = Hero.Dir; s.checkpoint = Checkpoint != null ? Key(Checkpoint) : ""; s.leverHint = LeverHint ?? "";
+            var here = new HashSet<string>(Entities.Select(e => Key(e.Data))); s.gone.AddRange(Level.entities.Where(d => d.type != "decor" && !G.Content.Foes.ContainsKey(d.type ?? "")).Select(Key).Where(k => !here.Contains(k)));
+            s.on.AddRange(Entities.Where(e => e.On).Select(e => Key(e.Data))); s.signals.AddRange(Signals); s.bag.AddRange(G.Bag); foreach (var i in Items) s.items.Add(new ItemSave { id = i.Key, picture = i.Value });
+        }
+        public override void Restore(StageSave s)
+        {
+            line = Level.intro.Count; Entities.RemoveAll(e => s.gone.Contains(Key(e.Data))); foreach (var e in Entities) if (s.on.Contains(Key(e.Data))) e.On = true;
+            Signals.UnionWith(s.signals); foreach (var i in s.items) Items[i.id] = i.picture; G.Bag.AddRange(s.bag); Checkpoint = Level.entities.Find(d => Key(d) == s.checkpoint); LeverHint = s.leverHint.Length > 0 ? s.leverHint : null;
+            // If the level was rebuilt since and he would stand in stone or in the air, the checkpoint will do.
+            if (Map.SolidPixel(s.x, s.y + 2) && !Map.SolidPixel(s.x, s.y - 4) && !Map.SolidPixel(s.x, s.y - 40)) Stand(s.x, s.y); else Place(Checkpoint?.x ?? Level.spawnX, Checkpoint?.y ?? Level.spawnY); Hero.Dir = s.dir < 0 ? -1 : 1; Follow(1000); Wake(); G.Say(Level.title);
         }
         public void Finish() => Done = true;
         public bool Blocked(float x, float y) { foreach (var e in Entities) if (e.Blocks(x, y)) return true; return false; }
@@ -43,7 +64,7 @@ namespace Hanuman.Core
             G.PlayTime += dt; Hero.Step(this, input, dt);
             for (int i = 0; i < Entities.Count; i++) { var e = Entities[i]; e.Age += dt; e.Step(this, dt); }
             foreach (var s in Shots) { Fly(s, dt, GameContext.Stone, "chip"); if (!s.Gone) foreach (var b in Bolts) if (!b.Gone && MathX.Len(b.X - s.X, b.Y - s.Y) < 14) { b.Gone = s.Gone = true; G.Burst(b.X, b.Y, 10, GameContext.Fire, 110, 0); } if (!s.Gone) foreach (var e in Entities) if (e.Struck(this, s)) { s.Gone = true; break; } }
-            foreach (var b in Bolts) { Fly(b, dt, GameContext.Fire, null); if (!b.Gone && MathX.Abs(b.X - Hero.X) < 13 && b.Y > Hero.Y - 54 && b.Y < Hero.Y) { if (Hero.Safe <= 0) b.Gone = true; Hero.Hurt(this, MathX.Sign(b.Vx)); } }
+            foreach (var b in Bolts) { Fly(b, dt, GameContext.Fire, null); if (!b.Gone && MathX.Abs(b.X - Hero.X) < 13 && b.Y > Hero.Y - 54 && b.Y < Hero.Y) { if (Hero.Safe <= 0) b.Gone = true; Hero.Hurt(this, MathX.Sign(b.Vx), b.Damage); } }
             Entities.RemoveAll(e => e.Gone); Shots.RemoveAll(s => s.Gone); Bolts.RemoveAll(s => s.Gone); Follow(dt);
         }
         void Fly(Shot s, float dt, int[] sparks, string sound)

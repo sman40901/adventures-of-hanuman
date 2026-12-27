@@ -22,6 +22,7 @@
     },
     {
       "type": "leap",
+      "title": "The great fruit in the sky",
       "level": "kadali_forest",
       "music": "wonder",
       "lines": [
@@ -31,6 +32,7 @@
     },
     {
       "type": "flight",
+      "title": "The flight to the sun",
       "music": "flight",
       "text": "Vayu, god of the wind, flies beside his son and cools him.",
       "length": 50,
@@ -42,6 +44,7 @@
     },
     {
       "type": "sun",
+      "title": "The sun",
       "music": "wonder",
       "text": "Nothing stands between the hungry child and the great fruit.",
       "lines": [
