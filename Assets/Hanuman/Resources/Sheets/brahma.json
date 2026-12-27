@@ -1,0 +1,13 @@
+{
+ "name": "brahma",
+ "lit": true,
+ "scale": 4,
+ "width": 344,
+ "height": 404,
+ "frames": [
+  {"name": "stand", "x": 0, "y": 0, "w": 344, "h": 404, "ox": 172, "oy": 402}
+ ],
+ "clips": [
+
+ ]
+}
