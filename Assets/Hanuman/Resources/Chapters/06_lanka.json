@@ -1,0 +1,893 @@
+{
+  "id": "lanka",
+  "title": "Rama and the leap to Lanka",
+  "hero": "adult",
+  "stages": [
+    {
+      "type": "scene",
+      "title": "Two strangers in the forest",
+      "music": "forest",
+      "sky": "sky_day",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 120,
+          "drift": 3
+        },
+        {
+          "image": "forest_far",
+          "depth": 0,
+          "y": 90,
+          "drift": 0
+        },
+        {
+          "image": "forest_near",
+          "depth": 0,
+          "y": 110,
+          "drift": 0
+        }
+      ],
+      "effects": [
+        "leaves",
+        "dust"
+      ],
+      "ground": "forest_tiles",
+      "ambient": [
+        0.58,
+        0.54,
+        0.58
+      ],
+      "key": [
+        0.8,
+        0.56,
+        0.36
+      ],
+      "lines": [
+        "SUGRIVA: Two men with bows, in my forest! Hanuman, find out who they are.",
+        "SAGE: Welcome, strangers. You walk like kings, and you dress like hermits.",
+        "RAMA: You speak well, friend. I am Rama. My wife Sita has been stolen.",
+        "HANUMAN: And I am Hanuman, son of the wind. Forgive my disguise.",
+        "RAMA: Ravana took her. Take my ring. If you find her, she will trust it.",
+        "HANUMAN: I will find her."
+      ],
+      "actors": [
+        {
+          "sheet": "sage",
+          "image": "walk",
+          "x": 80,
+          "y": 268,
+          "toX": 250,
+          "until": 2,
+          "time": 2.4
+        },
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 250,
+          "y": 268,
+          "until": 4,
+          "from": 3
+        },
+        {
+          "sheet": "hero",
+          "image": "kneel",
+          "x": 250,
+          "y": 268,
+          "from": 5
+        },
+        {
+          "sheet": "rama",
+          "image": "stand",
+          "x": 410,
+          "y": 268,
+          "flip": true
+        },
+        {
+          "sheet": "lakshmana",
+          "image": "stand",
+          "x": 480,
+          "y": 268,
+          "flip": true
+        },
+        {
+          "sheet": "props",
+          "image": "ring",
+          "x": 330,
+          "y": 190,
+          "sway": 4,
+          "glow": "ffd060",
+          "from": 4
+        }
+      ],
+      "cues": [
+        {
+          "line": 3,
+          "sound": "air",
+          "flash": 0.4
+        },
+        {
+          "line": 4,
+          "sound": "fruit",
+          "music": "wonder"
+        }
+      ]
+    },
+    {
+      "type": "platform",
+      "level": "dead_forest",
+      "music": "forest",
+      "title": "The dead forest"
+    },
+    {
+      "type": "platform",
+      "level": "riksha_cave",
+      "music": "shrine",
+      "title": "The cave of illusion"
+    },
+    {
+      "type": "scene",
+      "title": "The one who was silent",
+      "music": "wonder",
+      "ground": "forest_tiles",
+      "sky": "sky_dawn",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 120,
+          "drift": 4
+        },
+        {
+          "image": "sea_far",
+          "depth": 0,
+          "y": 190,
+          "drift": 20
+        }
+      ],
+      "ambient": [
+        0.58,
+        0.5,
+        0.56
+      ],
+      "key": [
+        0.85,
+        0.55,
+        0.34
+      ],
+      "effects": [
+        "dust"
+      ],
+      "lines": [
+        "The sea. The month is over, and they have found nothing.",
+        "SAMPATI: I am old and my wings are burnt, but my eyes are good. Sita is in Lanka.",
+        "ANGADA: A hundred yojanas of water! Who can leap that far? Not I.",
+        "JAMBAVAN: And you, Hanuman? Why do you sit there and say nothing?",
+        "JAMBAVAN: You are the son of the Wind! As a child you leapt at the sun!",
+        "JAMBAVAN: No thunderbolt can hurt you, no water, no weapon. Remember who you are!",
+        "HANUMAN: I ... remember. I remember all of it!"
+      ],
+      "actors": [
+        {
+          "sheet": "vanara",
+          "image": "stand",
+          "x": 470,
+          "y": 268,
+          "flip": true
+        },
+        {
+          "sheet": "jambavan",
+          "image": "stand",
+          "x": 380,
+          "y": 268,
+          "flip": true
+        },
+        {
+          "sheet": "vulture",
+          "image": "fly",
+          "x": 560,
+          "y": 120,
+          "toX": 440,
+          "toY": 150,
+          "sway": 6,
+          "flip": true,
+          "size": 1.6,
+          "until": 2,
+          "from": 1
+        },
+        {
+          "sheet": "hero",
+          "image": "kneel",
+          "x": 240,
+          "y": 268,
+          "until": 5
+        },
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 240,
+          "y": 268,
+          "size": 1.7,
+          "glow": "ffc040",
+          "from": 6
+        }
+      ],
+      "cues": [
+        {
+          "line": 1,
+          "sound": "wind"
+        },
+        {
+          "line": 4,
+          "sound": "air"
+        },
+        {
+          "line": 6,
+          "sound": "leap",
+          "flash": 0.8,
+          "shake": 0.8,
+          "music": "flight"
+        }
+      ]
+    },
+    {
+      "type": "flight",
+      "title": "The leap",
+      "music": "flight",
+      "sun": false,
+      "sky": "sky_day",
+      "length": 32,
+      "difficulty": 0.9,
+      "hazards": [
+        "storm",
+        "storm",
+        "spark"
+      ],
+      "boss": "mainaka",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 120,
+          "drift": 14
+        },
+        {
+          "image": "sea_far",
+          "depth": 0,
+          "y": 206,
+          "drift": 60
+        },
+        {
+          "image": "sea_near",
+          "depth": 0,
+          "y": 256,
+          "drift": 130
+        }
+      ],
+      "ambient": [
+        0.62,
+        0.62,
+        0.66
+      ],
+      "key": [
+        0.8,
+        0.7,
+        0.5
+      ],
+      "text": "Mount Mahendra shakes under his feet. He leaps!",
+      "lines": [
+        "Something golden rises out of the sea.",
+        "MAINAKA: Rest on me, son of the Wind. Your father once saved my wings.",
+        "HANUMAN: Thank you, friend. I have promised not to stop. But I feel new again!"
+      ]
+    },
+    {
+      "type": "flight",
+      "title": "Surasa, mother of the Nagas",
+      "music": "flight",
+      "sun": false,
+      "sky": "sky_day",
+      "length": 22,
+      "difficulty": 1,
+      "hazards": [
+        "storm",
+        "spark"
+      ],
+      "boss": "surasa",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 120,
+          "drift": 14
+        },
+        {
+          "image": "sea_far",
+          "depth": 0,
+          "y": 206,
+          "drift": 60
+        },
+        {
+          "image": "sea_near",
+          "depth": 0,
+          "y": 256,
+          "drift": 130
+        }
+      ],
+      "ambient": [
+        0.58,
+        0.58,
+        0.64
+      ],
+      "key": [
+        0.8,
+        0.62,
+        0.42
+      ],
+      "text": "The gods want to know how clever he is.",
+      "lines": [
+        "SURASA: The gods have given you to me as food. All who pass must enter my mouth!",
+        "Hold SPACE and grow! Make her open her mouth as wide as it goes.",
+        "SURASA: Aaaah! Now let go, be tiny, and fly in!",
+        "SURASA: Too slow, little snack. Try again.",
+        "SURASA: In and out before I could close it! Go, clever one, and find Sita."
+      ]
+    },
+    {
+      "type": "flight",
+      "title": "Simhika, who hunts shadows",
+      "music": "flight",
+      "sun": false,
+      "sky": "sky_dawn",
+      "length": 22,
+      "difficulty": 1.1,
+      "hazards": [
+        "storm",
+        "spark"
+      ],
+      "boss": "simhika",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 120,
+          "drift": 14
+        },
+        {
+          "image": "sea_far",
+          "depth": 0,
+          "y": 206,
+          "drift": 60
+        },
+        {
+          "image": "sea_near",
+          "depth": 0,
+          "y": 256,
+          "drift": 130
+        }
+      ],
+      "ambient": [
+        0.46,
+        0.42,
+        0.56
+      ],
+      "key": [
+        0.7,
+        0.44,
+        0.36
+      ],
+      "text": "His shadow runs before him over the water.",
+      "lines": [
+        "He stops in the air. Something holds him by his shadow!",
+        "Spin to throw her dark hands back. Keep away from her.",
+        "SIMHIKA opens her jaws! Spin right into them, and tear her from within.",
+        "The sea closes over Simhika. And there, on the horizon, is a golden light."
+      ]
+    },
+    {
+      "type": "platform",
+      "level": "golden_wall",
+      "music": "shrine",
+      "title": "The golden wall of Lanka"
+    },
+    {
+      "type": "platform",
+      "level": "ravanas_palace",
+      "music": "shrine",
+      "title": "The palace of Ravana"
+    },
+    {
+      "type": "scene",
+      "title": "Sita",
+      "music": "wonder",
+      "sky": "sky_night",
+      "layers": [
+        {
+          "image": "lanka_far",
+          "depth": 0,
+          "y": 110,
+          "drift": 0
+        },
+        {
+          "image": "forest_near",
+          "depth": 0,
+          "y": 110,
+          "drift": 0
+        }
+      ],
+      "ground": "forest_tiles",
+      "ambient": [
+        0.46,
+        0.46,
+        0.62
+      ],
+      "key": [
+        0.4,
+        0.4,
+        0.56
+      ],
+      "effects": [
+        "leaves",
+        "mist"
+      ],
+      "lines": [
+        "In the grove, under a golden tree, sits a woman in a worn yellow robe.",
+        "HANUMAN: There was a king named Rama. He loved truth, and he loved his wife ...",
+        "SITA: Who sings that? Is it another trick of Ravana's?",
+        "HANUMAN: I am Rama's messenger. Look. His ring.",
+        "SITA: His ring! Then he is alive, and he is looking for me!",
+        "HANUMAN: Climb on my back. I can carry you home tonight.",
+        "SITA: No. Rama must come himself. Give him my jewel, and tell him: one month."
+      ],
+      "actors": [
+        {
+          "sheet": "forest_trees",
+          "image": "great_tree",
+          "x": 430,
+          "y": 272,
+          "size": 0.62
+        },
+        {
+          "sheet": "sita",
+          "image": "sit",
+          "x": 430,
+          "y": 268
+        },
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 130,
+          "y": 268,
+          "toX": 280,
+          "time": 2,
+          "until": 2,
+          "from": 1
+        },
+        {
+          "sheet": "hero",
+          "image": "kneel",
+          "x": 300,
+          "y": 268,
+          "from": 3
+        },
+        {
+          "sheet": "props",
+          "image": "ring",
+          "x": 372,
+          "y": 205,
+          "sway": 3,
+          "glow": "ffd060",
+          "from": 3,
+          "until": 4
+        },
+        {
+          "sheet": "props",
+          "image": "jewel",
+          "x": 360,
+          "y": 205,
+          "sway": 3,
+          "glow": "70d0ff",
+          "from": 6
+        }
+      ],
+      "cues": [
+        {
+          "line": 3,
+          "sound": "fruit"
+        },
+        {
+          "line": 6,
+          "sound": "fruit",
+          "flash": 0.3
+        }
+      ]
+    },
+    {
+      "type": "platform",
+      "level": "ashoka_grove",
+      "music": "forest",
+      "title": "The ashoka grove"
+    },
+    {
+      "type": "platform",
+      "level": "gate_arch",
+      "music": "battle",
+      "title": "One against Lanka"
+    },
+    {
+      "type": "platform",
+      "level": "indrajit_field",
+      "music": "battle",
+      "title": "Indrajit"
+    },
+    {
+      "type": "scene",
+      "title": "Indrajit plays dead",
+      "music": "wonder",
+      "sky": "sky_war",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 130,
+          "drift": 4
+        },
+        {
+          "image": "lanka_far",
+          "depth": 0,
+          "y": 110,
+          "drift": 0
+        }
+      ],
+      "ground": "shrine_tiles",
+      "ambient": [
+        0.5,
+        0.4,
+        0.5
+      ],
+      "key": [
+        0.8,
+        0.42,
+        0.3
+      ],
+      "effects": [
+        "embers"
+      ],
+      "lines": [
+        "It is quiet. Indrajit lies beside his broken chariot, and his bow is out of reach.",
+        "HANUMAN: JAI SHRI RAM!",
+        "He turns his back. Behind him, an eye opens.",
+        "INDRAJIT: Never turn your back on me.",
+        "Bands of light! It is Brahma's own weapon.",
+        "HANUMAN: It cannot hold me long. But I bow to it, and it takes me to Ravana.",
+        "The guards add ropes, and the bands of light fade. Only Indrajit sees it."
+      ],
+      "actors": [
+        {
+          "sheet": "indrajit",
+          "image": "fallen",
+          "x": 450,
+          "y": 268,
+          "until": 2
+        },
+        {
+          "sheet": "indrajit",
+          "image": "shoot",
+          "x": 450,
+          "y": 268,
+          "flip": true,
+          "from": 3
+        },
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 250,
+          "y": 268,
+          "until": 1
+        },
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 250,
+          "y": 268,
+          "flip": true,
+          "until": 3,
+          "from": 2
+        },
+        {
+          "sheet": "hero",
+          "image": "hurt",
+          "x": 240,
+          "y": 268,
+          "until": 4,
+          "glow": "80c0ff",
+          "from": 4
+        },
+        {
+          "sheet": "hero",
+          "image": "kneel",
+          "x": 240,
+          "y": 268,
+          "until": 5,
+          "glow": "80c0ff",
+          "from": 5
+        },
+        {
+          "sheet": "hero",
+          "image": "kneel",
+          "x": 240,
+          "y": 268,
+          "from": 6
+        },
+        {
+          "sheet": "rakshasa_guard",
+          "image": "walk",
+          "x": 20,
+          "y": 268,
+          "toX": 170,
+          "time": 1.8,
+          "from": 6
+        },
+        {
+          "sheet": "rakshasa_guard",
+          "image": "walk",
+          "x": 640,
+          "y": 268,
+          "toX": 320,
+          "time": 1.8,
+          "flip": true,
+          "from": 6
+        }
+      ],
+      "cues": [
+        {
+          "line": 1,
+          "sound": "roar",
+          "shake": 0.4
+        },
+        {
+          "line": 3,
+          "sound": "dart",
+          "music": "battle"
+        },
+        {
+          "line": 4,
+          "sound": "thunder",
+          "flash": 1,
+          "shake": 0.8
+        }
+      ]
+    },
+    {
+      "type": "scene",
+      "title": "Ravana's hall",
+      "music": "shrine",
+      "sky": "sky_night",
+      "layers": [
+        {
+          "image": "lanka_far",
+          "depth": 0,
+          "y": 60,
+          "drift": 0
+        }
+      ],
+      "ground": "shrine_tiles",
+      "ambient": [
+        0.52,
+        0.44,
+        0.5
+      ],
+      "key": [
+        0.7,
+        0.5,
+        0.32
+      ],
+      "effects": [
+        "dust",
+        "embers"
+      ],
+      "lines": [
+        "Ten heads turn at once. Hanuman thinks: what a king he could have been.",
+        "HANUMAN: I bring you Rama's word. Give Sita back, and live.",
+        "RAVANA: Kill him!",
+        "VIBHISHANA: Brother, no! One does not kill a messenger.",
+        "RAVANA: Then burn his tail. They say monkeys love their tails.",
+        "In the grove Sita prays: Fire, be cool to him. And the fire is cool."
+      ],
+      "actors": [
+        {
+          "sheet": "ravana",
+          "image": "idle",
+          "x": 480,
+          "y": 268,
+          "flip": true,
+          "glow": "ff8040"
+        },
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 220,
+          "y": 268
+        },
+        {
+          "sheet": "rakshasa_guard",
+          "image": "walk_0",
+          "x": 120,
+          "y": 268
+        },
+        {
+          "sheet": "rakshasa_guard",
+          "image": "walk_0",
+          "x": 310,
+          "y": 268,
+          "flip": true,
+          "tint": [
+            0.8,
+            0.9,
+            1.2
+          ]
+        },
+        {
+          "sheet": "fx",
+          "image": "flame",
+          "x": 186,
+          "y": 238,
+          "size": 1.6,
+          "glow": "ff7a28",
+          "from": 5
+        }
+      ],
+      "cues": [
+        {
+          "line": 2,
+          "sound": "roar",
+          "shake": 0.4
+        },
+        {
+          "line": 4,
+          "sound": "growl"
+        },
+        {
+          "line": 5,
+          "sound": "dart",
+          "flash": 0.3
+        }
+      ]
+    },
+    {
+      "type": "platform",
+      "level": "burning_lanka",
+      "music": "battle",
+      "hero": "adult_burning",
+      "title": "The burning city"
+    },
+    {
+      "type": "scene",
+      "title": "Sita is found",
+      "music": "wonder",
+      "sky": "sky_dawn",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 120,
+          "drift": 4
+        },
+        {
+          "image": "mountains_far",
+          "depth": 0,
+          "y": 92,
+          "drift": 0
+        }
+      ],
+      "effects": [
+        "leaves"
+      ],
+      "ground": "forest_tiles",
+      "ambient": [
+        0.58,
+        0.54,
+        0.58
+      ],
+      "key": [
+        0.8,
+        0.56,
+        0.36
+      ],
+      "lines": [
+        "One more leap, and a roar over the sea. The others know: he has found her.",
+        "HANUMAN: I have seen her, Rama. She lives.",
+        "He lays the jewel in Rama's hand. For a long time Rama says nothing.",
+        "RAMA: No one has ever done more for me. I have nothing to give you but this.",
+        "And Rama takes Hanuman in his arms."
+      ],
+      "actors": [
+        {
+          "sheet": "rama",
+          "image": "stand",
+          "x": 400,
+          "y": 268,
+          "flip": true,
+          "until": 3
+        },
+        {
+          "sheet": "rama",
+          "image": "stand",
+          "x": 330,
+          "y": 268,
+          "flip": true,
+          "from": 4
+        },
+        {
+          "sheet": "lakshmana",
+          "image": "stand",
+          "x": 480,
+          "y": 268,
+          "flip": true
+        },
+        {
+          "sheet": "jambavan",
+          "image": "stand",
+          "x": 100,
+          "y": 268
+        },
+        {
+          "sheet": "vanara",
+          "image": "stand",
+          "x": 40,
+          "y": 268
+        },
+        {
+          "sheet": "hero",
+          "image": "kneel",
+          "x": 280,
+          "y": 268,
+          "until": 3
+        },
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 290,
+          "y": 268,
+          "glow": "ffe0a0",
+          "from": 4
+        },
+        {
+          "sheet": "props",
+          "image": "jewel",
+          "x": 345,
+          "y": 200,
+          "sway": 3,
+          "glow": "70d0ff",
+          "from": 1,
+          "until": 3
+        }
+      ],
+      "cues": [
+        {
+          "line": 0,
+          "sound": "roar"
+        },
+        {
+          "line": 2,
+          "sound": "fruit"
+        },
+        {
+          "line": 4,
+          "sound": "wind"
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "music": "shrine",
+      "lines": [
+        "NEXT: THE WAR FOR LANKA",
+        "SITA: FOUND"
+      ],
+      "effects": [
+        "mist"
+      ]
+    }
+  ]
+}

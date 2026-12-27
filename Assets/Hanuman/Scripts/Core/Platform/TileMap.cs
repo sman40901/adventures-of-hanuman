@@ -34,6 +34,8 @@ namespace Hanuman.Core
     /// </summary>
     public sealed class TileSkin
     {
+        /// <summary>Colours every picture of the skin.</summary>
+        public Vec3 Tint = Vec3.One;
         struct Piece { public FrameData Image; public int X, Y; public float Alpha; }
         readonly SheetData sheet; readonly List<Piece> back = new List<Piece>(), front = new List<Piece>();
 
@@ -64,7 +66,7 @@ namespace Hanuman.Core
         /// <summary>How many cells of stone lie above this one. Deep stone fades into darkness.</summary>
         static int Depth(TileMap m, int x, int y) { int d = 0; while (d < 4 && m.Solid(x, y - d - 1)) d++; return m.Solid(x, y) ? d : 0; }
         static void Add(List<Piece> to, FrameData f, int x, int y, float alpha = 1) { if (f != null) to.Add(new Piece { Image = f, X = x, Y = y, Alpha = alpha }); }
-        void Draw(List<Piece> list, Frame f, int cx, int cy) { foreach (var p in list) { int k = p.Image.Home(sheet).scale, left = p.X - cx - p.Image.ox / k; if (left < Frame.Width + 8 && left + p.Image.w / k > -8) f.Sprite(sheet, p.Image, p.X - cx, p.Y - cy, false, p.Alpha); } }
+        void Draw(List<Piece> list, Frame f, int cx, int cy) { foreach (var p in list) { int k = p.Image.Home(sheet).scale, left = p.X - cx - p.Image.ox / k; if (left < Frame.Width + 8 && left + p.Image.w / k > -8) { int n = f.Sprites.Count; f.Sprite(sheet, p.Image, p.X - cx, p.Y - cy, false, p.Alpha); if (f.Sprites.Count > n) f.Dye(Tint); } } }
         public void DrawBack(Frame f, int cx, int cy) => Draw(back, f, cx, cy);
         public void DrawFront(Frame f, int cx, int cy) => Draw(front, f, cx, cy);
     }

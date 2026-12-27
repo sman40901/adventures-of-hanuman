@@ -1,0 +1,225 @@
+{
+  "id": "last_battle",
+  "title": "The last battle",
+  "tileset": "shrine_tiles",
+  "spawnX": 4,
+  "spawnY": 15,
+  "waveFrom": 12,
+  "tint": [
+    0.9,
+    0.78,
+    0.78
+  ],
+  "intro": [
+    "The whole army stands again, as if they had only slept. And Lanka knows it.",
+    "Kumbhakarna's sons lead the demons out, for the last time.",
+    "HANUMAN: Once more, friends!"
+  ],
+  "light": {
+    "ambient": [
+      0.44,
+      0.38,
+      0.52
+    ],
+    "key": [
+      0.76,
+      0.4,
+      0.34
+    ],
+    "ambientInside": [
+      0.44,
+      0.38,
+      0.52
+    ],
+    "keyInside": [
+      0.76,
+      0.4,
+      0.34
+    ]
+  },
+  "backdrop": {
+    "sky": "sky_war",
+    "sun": false,
+    "layers": [
+      {
+        "image": "clouds_far",
+        "depth": 0.05,
+        "y": 130,
+        "drift": 3
+      },
+      {
+        "image": "lanka_far",
+        "depth": 0.1,
+        "y": 110,
+        "drift": 0
+      }
+    ]
+  },
+  "effects": [
+    "embers",
+    "dust",
+    "mist"
+  ],
+  "waves": [
+    {
+      "text": "They come from both sides!",
+      "music": "battle",
+      "foes": [
+        {
+          "type": "kinkara",
+          "x": 50,
+          "y": 15,
+          "a": 14,
+          "b": 58
+        },
+        {
+          "type": "kinkara",
+          "x": 10,
+          "y": 15,
+          "a": 4,
+          "b": 48
+        },
+        {
+          "type": "rakshasa_archer",
+          "x": 31,
+          "y": 11,
+          "a": 28,
+          "b": 34
+        }
+      ]
+    },
+    {
+      "text": "Generals of Lanka!",
+      "foes": [
+        {
+          "type": "general",
+          "x": 50,
+          "y": 15,
+          "a": 8,
+          "b": 58
+        },
+        {
+          "type": "general",
+          "x": 10,
+          "y": 15,
+          "a": 4,
+          "b": 50
+        },
+        {
+          "type": "rakshasa_archer",
+          "x": 46,
+          "y": 12,
+          "a": 44,
+          "b": 49
+        }
+      ]
+    },
+    {
+      "text": "The night guards, all that are left.",
+      "foes": [
+        {
+          "type": "rakshasa_guard",
+          "x": 50,
+          "y": 15,
+          "a": 12,
+          "b": 58
+        },
+        {
+          "type": "rakshasa_guard",
+          "x": 44,
+          "y": 15,
+          "a": 12,
+          "b": 58
+        },
+        {
+          "type": "rakshasa_archer",
+          "x": 14,
+          "y": 12,
+          "a": 12,
+          "b": 17
+        },
+        {
+          "type": "rakshasa_archer",
+          "x": 46,
+          "y": 12,
+          "a": 44,
+          "b": 49
+        }
+      ]
+    },
+    {
+      "text": "NIKUMBHA: My club has broken armies. Come here, Hanuman!",
+      "foes": [
+        {
+          "type": "nikumbha",
+          "x": 50,
+          "y": 15,
+          "after": "The club breaks on Hanuman's chest. Then Nikumbha falls too.",
+          "a": 8,
+          "b": 58
+        }
+      ]
+    }
+  ],
+  "tiles": [
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                          =========                            ",
+    "#           ======                          ======              ",
+    "#                                                               ",
+    "#                                                               ",
+    "################################################################",
+    "################################################################",
+    "################################################################",
+    "################################################################",
+    "################################################################",
+    "################################################################"
+  ],
+  "back": [
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                "
+  ],
+  "entities": [
+    {"type":"decor","x":7.5,"y":13.7,"sprite":"props/banner"},
+    {"type":"decor","x":21.5,"y":13.7,"sprite":"props/banner"},
+    {"type":"decor","x":39.5,"y":13.7,"sprite":"props/banner"},
+    {"type":"decor","x":55.5,"y":13.7,"sprite":"props/banner"},
+    {"type":"friend","x":7,"y":15,"sprite":"jambavan/stand","text":"JAMBAVAN: As long as you live, we all live.","b":2},
+    {"type":"mango","x":14,"y":11},
+    {"type":"mango","x":47,"y":11},
+    {"type":"mango","x":31,"y":10},
+    {"type":"checkpoint","x":10,"y":15},
+    {"type":"checkpoint","x":31,"y":15},
+    {"type":"exit","x":61,"y":15,"needs":"waves","text":"One more time. Hold the field."}
+  ]
+}

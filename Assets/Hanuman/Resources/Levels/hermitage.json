@@ -1,0 +1,173 @@
+{
+  "id": "hermitage",
+  "title": "The hermitage of the sages",
+  "tileset": "forest_tiles",
+  "spawnX": 3,
+  "spawnY": 17,
+  "intro": [
+    "The gifts made him strong and fearless, and still he is a child.",
+    "Bhrigu's and Angiras' people live here. They pray, and they want peace.",
+    "HANUMAN: So many things to play with!"
+  ],
+  "spikeText": "Thorns! They cannot hurt him much now, but they do tickle.",
+  "light": {
+    "ambient": [
+      0.62,
+      0.62,
+      0.56
+    ],
+    "key": [
+      0.84,
+      0.66,
+      0.4
+    ],
+    "ambientInside": [
+      0.62,
+      0.62,
+      0.56
+    ],
+    "keyInside": [
+      0.84,
+      0.66,
+      0.4
+    ]
+  },
+  "backdrop": {
+    "sky": "sky_day",
+    "sun": false,
+    "layers": [
+      {
+        "image": "clouds_far",
+        "depth": 0.04,
+        "y": 120,
+        "drift": 2
+      },
+      {
+        "image": "mountains_far",
+        "depth": 0.06,
+        "y": 100,
+        "drift": 0
+      },
+      {
+        "image": "forest_far",
+        "depth": 0.12,
+        "y": 90,
+        "drift": 0
+      },
+      {
+        "image": "forest_near",
+        "depth": 0.2,
+        "y": 110,
+        "drift": 0
+      }
+    ]
+  },
+  "effects": [
+    "beams",
+    "dust",
+    "leaves"
+  ],
+  "tiles": [
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "               =====                                          ====                              ",
+    "                                                                                     =====      ",
+    "                                     ======                                                     ",
+    "        =====                                           =====      ##########   =====           ",
+    "                        ##########                                 ##########                   ",
+    "                        ##########                                 ##########                   ",
+    "###############################################    #############################################",
+    "###############################################^^^^#############################################",
+    "################################################################################################",
+    "################################################################################################",
+    "################################################################################################",
+    "################################################################################################"
+  ],
+  "back": [
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                ",
+    "                                                                                                "
+  ],
+  "entities": [
+    {"type":"decor","x":5,"y":18,"sprite":"forest_trees/banyan"},
+    {"type":"decor","x":21,"y":18,"sprite":"forest_trees/sal"},
+    {"type":"decor","x":29,"y":16,"sprite":"forest_trees/banyan"},
+    {"type":"decor","x":45,"y":18,"sprite":"forest_trees/sal"},
+    {"type":"decor","x":54,"y":18,"sprite":"forest_trees/banyan"},
+    {"type":"decor","x":71.5,"y":15,"sprite":"forest_trees/sal"},
+    {"type":"decor","x":92,"y":18,"sprite":"forest_trees/banyan"},
+    {"type":"decor","x":2,"y":18,"sprite":"fern"},
+    {"type":"decor","x":14,"y":18,"sprite":"banana"},
+    {"type":"decor","x":31,"y":16,"sprite":"fern"},
+    {"type":"decor","x":43,"y":18,"sprite":"stump"},
+    {"type":"decor","x":63,"y":18,"sprite":"banana"},
+    {"type":"decor","x":75,"y":15,"sprite":"fern"},
+    {"type":"decor","x":79,"y":18,"sprite":"boulder"},
+    {"type":"decor","x":94,"y":18,"sprite":"fern"},
+    {"type":"breakable","x":7,"y":17,"sprite":"props/jar","text":"Crash! He laughs.","id":"mischief","after":"Nothing is whole. The sages come out of their huts, one by one."},
+    {"type":"breakable","x":10,"y":14,"sprite":"props/pot","text":"A pot for water. It was.","id":"mischief","after":"Nothing is whole. The sages come out of their huts, one by one."},
+    {"type":"breakable","x":17,"y":11,"sprite":"props/jar","text":"Up here too? The sages thought it was safe.","id":"mischief","after":"Nothing is whole. The sages come out of their huts, one by one."},
+    {"type":"breakable","x":20,"y":17,"sprite":"props/altar","text":"The place for the holy fire. He does not know that.","id":"mischief","after":"Nothing is whole. The sages come out of their huts, one by one."},
+    {"type":"breakable","x":27,"y":15,"sprite":"props/robe","text":"Robes of bark cloth. They fly so well!","id":"mischief","after":"Nothing is whole. The sages come out of their huts, one by one."},
+    {"type":"breakable","x":32,"y":15,"sprite":"props/jar","text":"Another one!","id":"mischief","after":"Nothing is whole. The sages come out of their huts, one by one."},
+    {"type":"breakable","x":39.5,"y":13,"sprite":"props/pot","text":"It rolls, it rings, it breaks.","id":"mischief","after":"Nothing is whole. The sages come out of their huts, one by one."},
+    {"type":"breakable","x":53,"y":17,"sprite":"props/robe","text":"Whoosh!","id":"mischief","after":"Nothing is whole. The sages come out of their huts, one by one."},
+    {"type":"breakable","x":58,"y":14,"sprite":"props/jar","text":"Clay flies everywhere.","id":"mischief","after":"Nothing is whole. The sages come out of their huts, one by one."},
+    {"type":"breakable","x":63.5,"y":11,"sprite":"props/pot","text":"The last clean water of the day.","id":"mischief","after":"Nothing is whole. The sages come out of their huts, one by one."},
+    {"type":"breakable","x":70,"y":14,"sprite":"props/altar","text":"Sticks and bricks. What fun.","id":"mischief","after":"Nothing is whole. The sages come out of their huts, one by one."},
+    {"type":"breakable","x":82,"y":14,"sprite":"props/jar","text":"Crash!","id":"mischief","after":"Nothing is whole. The sages come out of their huts, one by one."},
+    {"type":"breakable","x":87,"y":12,"sprite":"props/pot","text":"One more!","id":"mischief","after":"Nothing is whole. The sages come out of their huts, one by one."},
+    {"type":"breakable","x":78,"y":17,"sprite":"props/robe","text":"He wears it for a moment, then drops it.","id":"mischief","after":"Nothing is whole. The sages come out of their huts, one by one."},
+    {"type":"sign","x":4,"y":17,"text":"Knock over all their things. Run into them, or throw a stone."},
+    {"type":"friend","x":23,"y":17,"sprite":"sage/stand","text":"SAGE: Child! That water was for the evening prayer.","a":1},
+    {"type":"friend","x":44,"y":17,"sprite":"sage/stand","text":"SAGE: Your father has warned you. Kesari has begged you to stop!","a":1},
+    {"type":"friend","x":74,"y":14,"sprite":"anjana/walk_0","text":"ANJANA: Little one, they are gentle people. Leave them be!","a":1},
+    {"type":"gem","x":9,"y":14},
+    {"type":"gem","x":11,"y":14},
+    {"type":"gem","x":16,"y":11},
+    {"type":"gem","x":18,"y":11},
+    {"type":"gem","x":63,"y":12.4},
+    {"type":"mango","x":35,"y":16},
+    {"type":"mango","x":68,"y":13},
+    {"type":"ruby","x":89,"y":11},
+    {"type":"gem","x":60,"y":16},
+    {"type":"gem","x":61,"y":16},
+    {"type":"gem","x":80,"y":16},
+    {"type":"gem","x":81,"y":16},
+    {"type":"checkpoint","x":35,"y":17},
+    {"type":"checkpoint","x":52,"y":17},
+    {"type":"checkpoint","x":78,"y":17},
+    {"type":"exit","x":93,"y":17,"needs":"mischief","text":"Something is still standing back there. He cannot have that."}
+  ]
+}

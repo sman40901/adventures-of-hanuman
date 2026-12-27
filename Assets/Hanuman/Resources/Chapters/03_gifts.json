@@ -1,0 +1,154 @@
+{
+  "id": "gifts",
+  "title": "The gifts of the gods",
+  "stages": [
+    {
+      "type": "scene",
+      "title": "Brahma in the cave",
+      "music": "shrine",
+      "ground": "rocks",
+      "ambient": [
+        0.36,
+        0.36,
+        0.54
+      ],
+      "key": [
+        0.2,
+        0.16,
+        0.2
+      ],
+      "effects": [
+        "dust"
+      ],
+      "text": "",
+      "lines": [
+        "The gods stand at the mouth of the cave. Nobody can breathe.",
+        "BRAHMA: Vayu. Let me see your son.",
+        "Brahma lays his hand on the child, and the child opens his eyes.",
+        "HANUMAN: Father? I am hungry.",
+        "BRAHMA: Breathe again, Vayu, and the world will breathe with you."
+      ],
+      "actors": [
+        {
+          "sheet": "hanuman_asleep",
+          "image": "lie",
+          "x": 320,
+          "y": 254,
+          "until": 1,
+          "glow": "ffb050"
+        },
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 320,
+          "y": 252,
+          "from": 2,
+          "glow": "ffd080"
+        },
+        {
+          "sheet": "brahma",
+          "image": "stand",
+          "x": 560,
+          "y": 250,
+          "toX": 430,
+          "flip": true,
+          "glow": "ffe0a0",
+          "from": 1
+        }
+      ],
+      "cues": [
+        {
+          "line": 2,
+          "sound": "wind",
+          "flash": 0.5
+        },
+        {
+          "line": 4,
+          "sound": "air"
+        }
+      ]
+    },
+    {
+      "type": "stillness",
+      "title": "The wind returns",
+      "music": "wonder",
+      "wake": true,
+      "goal": 14,
+      "difficulty": 0.8,
+      "text": "VAYU: Come, my son. Let us give the world its breath back.",
+      "lines": [
+        "A boar shakes himself and wonders how long he has slept.",
+        "Leaves stir. Somewhere a bird tries one note.",
+        "The whole forest breathes in."
+      ]
+    },
+    {
+      "type": "gifts",
+      "title": "The gifts of the gods",
+      "music": "flight",
+      "difficulty": 1,
+      "text": "",
+      "gifts": [
+        {
+          "text": "INDRA: My thunderbolt broke your jaw, your hanu. So you are Hanuman.",
+          "after": "INDRA: And my thunderbolt will never hurt you again.",
+          "hazard": "spark",
+          "colour": "8ac0ff"
+        },
+        {
+          "text": "SURYA: You wanted to eat me, little one? Take a little of my light.",
+          "after": "SURYA: A hundredth part of my light. When you are ready, I will teach you.",
+          "hazard": "fire",
+          "colour": "ffb040"
+        },
+        {
+          "text": "VARUNA: I am the water of all the seas.",
+          "after": "VARUNA: Neither my waters nor my noose will ever harm you.",
+          "hazard": "wave",
+          "colour": "40a0ff"
+        },
+        {
+          "text": "YAMA: Everyone meets me one day.",
+          "after": "YAMA: You are safe from my staff, and from every sickness.",
+          "hazard": "shadow",
+          "colour": "a070ff"
+        },
+        {
+          "text": "KUBERA: I guard the treasures of the earth. My mace is heavy!",
+          "after": "KUBERA: You will never tire in battle, and my mace will not harm you.",
+          "hazard": "iron",
+          "colour": "60e090"
+        },
+        {
+          "text": "SHIVA: My arrows never miss.",
+          "after": "SHIVA: They will never touch you.",
+          "hazard": "arrow",
+          "colour": "c0e0ff"
+        },
+        {
+          "text": "VISHVAKARMA: I made the weapons of the gods.",
+          "after": "VISHVAKARMA: None that I have forged can wound you. Live long.",
+          "hazard": "iron",
+          "colour": "ffa060"
+        },
+        {
+          "text": "BRAHMA: And I made the world. Come, child, the last one.",
+          "after": "BRAHMA: Fear of enemies, joy of friends, any shape you wish. That is my gift.",
+          "hazard": "star",
+          "colour": "fff0c0"
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "music": "shrine",
+      "lines": [
+        "NEXT: THE CURSE OF THE SAGES",
+        "AFRAID OF ANYTHING: NO"
+      ],
+      "effects": [
+        "mist"
+      ]
+    }
+  ]
+}

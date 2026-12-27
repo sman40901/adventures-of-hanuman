@@ -1,0 +1,218 @@
+{
+  "id": "war_field",
+  "title": "Before the gates of Lanka",
+  "tileset": "shrine_tiles",
+  "spawnX": 4,
+  "spawnY": 15,
+  "waveFrom": 12,
+  "tint": [
+    0.95,
+    0.82,
+    0.74
+  ],
+  "intro": [
+    "The bridge is built and the army stands before Lanka. The gates open.",
+    "JAMBAVAN: Here they come. Hanuman, take the western gate!",
+    "The earth is dark with demons."
+  ],
+  "light": {
+    "ambient": [
+      0.5,
+      0.42,
+      0.48
+    ],
+    "key": [
+      0.8,
+      0.46,
+      0.32
+    ],
+    "ambientInside": [
+      0.5,
+      0.42,
+      0.48
+    ],
+    "keyInside": [
+      0.8,
+      0.46,
+      0.32
+    ]
+  },
+  "backdrop": {
+    "sky": "sky_war",
+    "sun": false,
+    "layers": [
+      {
+        "image": "clouds_far",
+        "depth": 0.05,
+        "y": 130,
+        "drift": 3
+      },
+      {
+        "image": "lanka_far",
+        "depth": 0.1,
+        "y": 110,
+        "drift": 0
+      }
+    ]
+  },
+  "effects": [
+    "embers",
+    "dust"
+  ],
+  "waves": [
+    {
+      "text": "The first rank!",
+      "music": "battle",
+      "foes": [
+        {
+          "type": "rakshasa_guard",
+          "x": 44,
+          "y": 15,
+          "a": 14,
+          "b": 58
+        },
+        {
+          "type": "rakshasa_guard",
+          "x": 50,
+          "y": 15,
+          "a": 14,
+          "b": 58
+        },
+        {
+          "type": "kinkara",
+          "x": 54,
+          "y": 15,
+          "a": 14,
+          "b": 58
+        }
+      ]
+    },
+    {
+      "text": "DHUMRAKSHA: Smoke is in my eyes and smoke is in my name!",
+      "foes": [
+        {
+          "type": "dhumraksha",
+          "x": 50,
+          "y": 15,
+          "after": "Dhumraksha falls under a mountain peak.",
+          "a": 8,
+          "b": 58
+        },
+        {
+          "type": "rakshasa_archer",
+          "x": 46,
+          "y": 12,
+          "a": 44,
+          "b": 49
+        }
+      ]
+    },
+    {
+      "text": "Arrows from every side!",
+      "foes": [
+        {
+          "type": "rakshasa_archer",
+          "x": 14,
+          "y": 12,
+          "a": 12,
+          "b": 17
+        },
+        {
+          "type": "rakshasa_archer",
+          "x": 46,
+          "y": 12,
+          "a": 44,
+          "b": 49
+        },
+        {
+          "type": "rakshasa_guard",
+          "x": 52,
+          "y": 15,
+          "a": 12,
+          "b": 58
+        },
+        {
+          "type": "rakshasa_guard",
+          "x": 8,
+          "y": 15,
+          "a": 4,
+          "b": 50
+        }
+      ]
+    },
+    {
+      "text": "AKAMPANA: They call me the one who never trembles.",
+      "foes": [
+        {
+          "type": "akampana",
+          "x": 50,
+          "y": 15,
+          "after": "An uprooted tree, and Akampana trembles after all.",
+          "a": 8,
+          "b": 58
+        }
+      ]
+    }
+  ],
+  "tiles": [
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                                                              #",
+    "#                          =========                            ",
+    "#           ======                          ======              ",
+    "#                                                               ",
+    "#                                                               ",
+    "################################################################",
+    "################################################################",
+    "################################################################",
+    "################################################################",
+    "################################################################",
+    "################################################################"
+  ],
+  "back": [
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                ",
+    "                                                                "
+  ],
+  "entities": [
+    {"type":"decor","x":7.5,"y":13.7,"sprite":"props/banner"},
+    {"type":"decor","x":21.5,"y":13.7,"sprite":"props/banner"},
+    {"type":"decor","x":39.5,"y":13.7,"sprite":"props/banner"},
+    {"type":"decor","x":55.5,"y":13.7,"sprite":"props/banner"},
+    {"type":"friend","x":7,"y":15,"sprite":"vanara/stand","text":"VANARA: For Rama! For Sita!"},
+    {"type":"mango","x":14,"y":11},
+    {"type":"mango","x":47,"y":11},
+    {"type":"mango","x":31,"y":10},
+    {"type":"checkpoint","x":10,"y":15},
+    {"type":"checkpoint","x":31,"y":15},
+    {"type":"exit","x":61,"y":15,"needs":"waves","text":"The field is not won yet."}
+  ]
+}

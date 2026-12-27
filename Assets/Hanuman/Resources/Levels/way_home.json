@@ -1,0 +1,172 @@
+{
+  "id": "way_home",
+  "title": "The long way home",
+  "tileset": "forest_tiles",
+  "spawnX": 2,
+  "spawnY": 15,
+  "intro": [
+    "Evening. The strength is gone. He does not know that it was ever there.",
+    "HANUMAN: The stones are so heavy now. And everything is so high.",
+    "He is small again. He will have to be careful."
+  ],
+  "spikeText": "Thorns. And this time they hurt.",
+  "light": {
+    "ambient": [
+      0.4,
+      0.36,
+      0.52
+    ],
+    "key": [
+      0.62,
+      0.34,
+      0.26
+    ],
+    "ambientInside": [
+      0.4,
+      0.36,
+      0.52
+    ],
+    "keyInside": [
+      0.62,
+      0.34,
+      0.26
+    ]
+  },
+  "backdrop": {
+    "sky": "sky_dawn",
+    "sun": true,
+    "layers": [
+      {
+        "image": "clouds_far",
+        "depth": 0.04,
+        "y": 120,
+        "drift": 2
+      },
+      {
+        "image": "mountains_far",
+        "depth": 0.06,
+        "y": 100,
+        "drift": 0
+      },
+      {
+        "image": "forest_far",
+        "depth": 0.12,
+        "y": 90,
+        "drift": 0
+      },
+      {
+        "image": "forest_near",
+        "depth": 0.2,
+        "y": 110,
+        "drift": 0
+      }
+    ],
+    "sunX0": 560,
+    "sunY0": 300,
+    "sunR0": 44,
+    "sunX1": 470,
+    "sunY1": 330,
+    "sunR1": 40
+  },
+  "effects": [
+    "mist",
+    "leaves",
+    "foreground"
+  ],
+  "tiles": [
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                    ====                                            ",
+    "                                ====                                                ",
+    "                  #########  ############                                           ",
+    "               ############  ##############                ########  ###############",
+    "###########################  ################    ===     ##########  ###############",
+    "###########################  ######################################^^###############",
+    "###########################^^#######################################################",
+    "####################################################################################",
+    "####################################################################################",
+    "####################################################################################"
+  ],
+  "back": [
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    ",
+    "                                                                                    "
+  ],
+  "entities": [
+    {"type":"decor","x":6,"y":16,"sprite":"forest_trees/sal"},
+    {"type":"decor","x":20,"y":14,"sprite":"forest_trees/banyan"},
+    {"type":"decor","x":33,"y":14,"sprite":"forest_trees/sal"},
+    {"type":"decor","x":48,"y":17,"sprite":"forest_trees/banyan"},
+    {"type":"decor","x":62,"y":15,"sprite":"forest_trees/sal"},
+    {"type":"decor","x":78,"y":15,"sprite":"forest_trees/banyan"},
+    {"type":"decor","x":3,"y":16,"sprite":"fern"},
+    {"type":"decor","x":12,"y":16,"sprite":"stump"},
+    {"type":"decor","x":24,"y":14,"sprite":"fern"},
+    {"type":"decor","x":30,"y":14,"sprite":"boulder"},
+    {"type":"decor","x":46,"y":17,"sprite":"log"},
+    {"type":"decor","x":55,"y":17,"sprite":"fern"},
+    {"type":"decor","x":60,"y":15,"sprite":"termite_mound"},
+    {"type":"decor","x":72,"y":15,"sprite":"fern"},
+    {"type":"decor","x":82,"y":15,"sprite":"banana"},
+    {"type":"sign","x":6,"y":15,"text":"His stones are light and slow. Better to jump over trouble than to fight it."},
+    {"type":"sign","x":30,"y":13,"text":"From up here he could once see the whole world. Or did he dream that?"},
+    {"type":"sign","x":60,"y":14,"text":"A light between the trees. Someone is calling."},
+    {"type":"cobra","x":11,"y":15,"a":9,"b":13},
+    {"type":"cobra","x":22,"y":13,"a":20,"b":25},
+    {"type":"boar","x":52,"y":16,"a":47,"b":55},
+    {"type":"cobra","x":63,"y":14,"a":61,"b":65},
+    {"type":"vulture","x":37,"y":8.5},
+    {"type":"mango","x":8,"y":14},
+    {"type":"mango","x":72,"y":14},
+    {"type":"mango","x":38,"y":11},
+    {"type":"mango","x":50,"y":15.4},
+    {"type":"gem","x":20,"y":12.4},
+    {"type":"gem","x":24,"y":12.4},
+    {"type":"gem","x":33,"y":12.4},
+    {"type":"gem","x":34,"y":12.4},
+    {"type":"gem","x":37,"y":10.6},
+    {"type":"gem","x":46,"y":15},
+    {"type":"gem","x":47,"y":15},
+    {"type":"gem","x":54,"y":15},
+    {"type":"gem","x":62,"y":13},
+    {"type":"gem","x":64,"y":13},
+    {"type":"gem","x":74,"y":13},
+    {"type":"gem","x":75,"y":13},
+    {"type":"checkpoint","x":18.5,"y":13},
+    {"type":"checkpoint","x":29.5,"y":13},
+    {"type":"checkpoint","x":45.5,"y":16},
+    {"type":"checkpoint","x":59.5,"y":14},
+    {"type":"checkpoint","x":70,"y":14},
+    {"type":"friend","x":79,"y":14,"sprite":"anjana/walk_0","text":"ANJANA: There you are! Come, it is late. Whatever they took, you are still my son.","a":1},
+    {"type":"exit","x":81,"y":14}
+  ]
+}

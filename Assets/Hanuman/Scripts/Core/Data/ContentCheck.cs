@@ -20,18 +20,32 @@ namespace Hanuman.Core
                 if (!db.Sheets.TryGetValue(f.sheet ?? "", out var s)) { bad.Add($"Foe {f.id}: missing sheet '{f.sheet}'"); continue; }
                 foreach (var c in new[] { f.walkClip, f.attackClip }) if (s.At(c, 0) == null) bad.Add($"Foe {f.id}: sheet {f.sheet} has no clip or frame '{c}'");
             }
+            if (db.Heroes.Count > 0) foreach (var h in db.Heroes)
+            {
+                if (!db.Sheets.TryGetValue(h.Value.sheet ?? "", out var s)) { bad.Add($"Hero {h.Key}: missing sheet '{h.Value.sheet}'"); continue; }
+                foreach (var c in new[] { "idle", "run", "jump", "fall", "climb", "throw", "hurt", "fly", "spin" }) if (s.At(c, 0) == null) bad.Add($"Hero {h.Key}: sheet {h.Value.sheet} has no clip or frame '{c}'");
+                Picture($"Hero {h.Key}: ", db, h.Value.rider, bad);
+            }
             foreach (var l in db.Levels.Values) Level(db, l, bad);
             foreach (var c in db.Chapters) foreach (var s in c.stages)
             {
                 if (!Registry.Stages.Has(s.type)) bad.Add($"Chapter {c.id}: unknown stage type '{s.type}'. Known: {Registry.Stages.Names}");
                 if (!string.IsNullOrEmpty(s.level) && !db.Levels.ContainsKey(s.level)) bad.Add($"Chapter {c.id}: missing level '{s.level}'");
-                if (!string.IsNullOrEmpty(s.music) && db.Music.Count > 0 && !db.Music.ContainsKey(s.music)) bad.Add($"Chapter {c.id}: missing music '{s.music}'"); if (s.type == "flight" && !Registry.Bosses.Has(s.boss)) bad.Add($"Chapter {c.id}: unknown boss '{s.boss}'. Known: {Registry.Bosses.Names}");
+                if (!string.IsNullOrEmpty(s.music) && db.Music.Count > 0 && !db.Music.ContainsKey(s.music)) bad.Add($"Chapter {c.id}: missing music '{s.music}'"); if (s.type == "flight" && s.boss != "none" && !Registry.Bosses.Has(s.boss)) bad.Add($"Chapter {c.id}: unknown boss '{s.boss}'. Known: none, {Registry.Bosses.Names}");
                 if (!string.IsNullOrEmpty(s.ahead) && db.Picture(s.ahead) == null) bad.Add($"Chapter {c.id}: missing picture '{s.ahead}'"); if (s.length <= 0) bad.Add($"Chapter {c.id}: the length of {s.type} must be more than 0");
                 if (!string.IsNullOrEmpty(s.sky) && !db.Sheets.ContainsKey("@" + s.sky)) bad.Add($"Chapter {c.id}: missing sky '{s.sky}'"); foreach (var p in s.layers) if (!db.Sheets.ContainsKey("@" + p.image)) bad.Add($"Chapter {c.id}: missing backdrop '{p.image}'"); Effects($"Chapter {c.id}: ", s.effects, bad);
+                string at = $"Chapter {c.id}, {s.title ?? s.type}: "; Hero(at, db, s.hero, bad); Picture(at, db, s.carry, bad); foreach (var h in s.hazards) if (System.Array.IndexOf(FlightStage.Hazards, h) < 0) bad.Add($"{at}unknown hazard '{h}'. Known: {string.Join(", ", FlightStage.Hazards)}");
+                foreach (var a in s.actors) if (!string.IsNullOrEmpty(a.sheet) && a.sheet != "hero") { if (!db.Sheets.TryGetValue(a.sheet, out var who)) bad.Add($"{at}missing sheet '{a.sheet}'"); else if (who.At(a.image, 0) == null) bad.Add($"{at}sheet {a.sheet} has no clip or frame '{a.image}'"); }
+                foreach (var q in s.cues) { if (q.line >= s.lines.Count) bad.Add($"{at}a cue waits for line {q.line}, which is not there"); if (!string.IsNullOrEmpty(q.sound) && db.Sfx.Count > 0 && !db.Sfx.ContainsKey(q.sound)) bad.Add($"{at}missing sound '{q.sound}'"); if (!string.IsNullOrEmpty(q.music) && db.Music.Count > 0 && !db.Music.ContainsKey(q.music)) bad.Add($"{at}missing music '{q.music}'"); }
+                foreach (var g in s.gifts) if (System.Array.IndexOf(GiftsStage.Hazards, g.hazard) < 0) bad.Add($"{at}unknown power '{g.hazard}'. Known: {string.Join(", ", GiftsStage.Hazards)}"); if (s.type == "gifts" && s.gifts.Count == 0) bad.Add(at + "there are no gifts"); if (s.type == "scene" && s.lines.Count == 0) bad.Add(at + "nobody says anything");
             }
+            foreach (var c in db.Chapters) Hero($"Chapter {c.id}: ", db, c.hero, bad);
             if (db.Chapters.Count == 0) bad.Add("There is no chapter to play");
             Menus(db, bad); return bad;
         }
+
+        static void Hero(string at, ContentDb db, string id, List<string> bad) { if (!string.IsNullOrEmpty(id) && !db.Heroes.ContainsKey(id)) bad.Add($"{at}unknown hero '{id}'. Known: {string.Join(", ", db.Heroes.Keys)}"); }
+        static void Picture(string at, ContentDb db, string id, List<string> bad) { if (!string.IsNullOrEmpty(id) && db.Picture(id) == null) bad.Add($"{at}missing picture '{id}'"); }
 
         static void Menus(ContentDb db, List<string> bad)
         {
@@ -55,12 +69,15 @@ namespace Hanuman.Core
             var map = new TileMap(l); int sx = MathX.Floor(l.spawnX), sy = MathX.Floor(l.spawnY);
             if (map.Solid(sx, sy) || !map.Solid(sx, sy + 1)) bad.Add(at + "the start is not standing on ground");
             var ids = new HashSet<string>(); bool exit = false; foreach (var e in l.entities) if (!string.IsNullOrEmpty(e.id)) ids.Add(e.id);
+            if (l.waves.Count > 0) ids.Add("waves"); foreach (var v in l.waves) { if (v.foes.Count == 0) bad.Add(at + "a wave has no foes"); foreach (var e in v.foes) if (!db.Foes.ContainsKey(e.type ?? "")) bad.Add($"{at}a wave has the unknown foe '{e.type}'. Known: {string.Join(", ", db.Foes.Keys)}"); }
             foreach (var e in l.entities)
             {
                 exit |= e.type == "exit"; bool foe = db.Foes.ContainsKey(e.type ?? "");
                 if (!foe && !Registry.Entities.Has(e.type)) bad.Add($"{at}unknown thing '{e.type}'. Known: {Registry.Entities.Names}, {string.Join(", ", db.Foes.Keys)}");
                 if (e.x < 0 || e.x >= w || e.y < -1 || e.y >= l.tiles.Count) bad.Add($"{at}{e.type} at {e.x},{e.y} is off the map");
                 if (e.type == "decor" && skin != null && skin.Frame(e.sprite) == null && db.Picture(e.sprite) == null) bad.Add($"{at}decor uses missing picture '{e.sprite}'");
+                if (e.type == "breakable" || e.type == "house" || e.type == "friend" || e.type == "lamp") Picture($"{at}{e.type}: ", db, e.sprite, bad); if (e.type == "breakable") Picture($"{at}{e.type}: ", db, e.sprite + "_broken", bad);
+                if (e.type == "exit" && !string.IsNullOrEmpty(e.needs) && !ids.Contains(e.needs)) bad.Add($"{at}the exit needs '{e.needs}', which nothing in the level gives");
                 if (e.type == "barrier" && !ids.Contains(e.needs ?? "")) bad.Add($"{at}barrier at {e.x},{e.y} needs '{e.needs}', which nothing in the level gives");
             }
             Effects(at, l.effects, bad); if (!exit) bad.Add(at + "there is no exit");

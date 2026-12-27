@@ -2,11 +2,15 @@ using System;
 
 namespace Hanuman.Core
 {
-    /// <summary>Hanuman on foot. X, Y is the point between his feet. He is 18 wide and 56 tall to the stone around him.</summary>
+    /// <summary>Hanuman on foot. X, Y is the point between his feet. He is 18 wide and 56 tall to the stone around him, or 22 tall while he makes himself small.</summary>
     public sealed class Hero
     {
-        const float HalfWidth = 9, FootWidth = 7, Tall = 56;
+        const float HalfWidth = 9, FootWidth = 7, Big = 56, Little = 22;
         public float X, Y, Vx, Vy, Safe; public int Dir = 1; public bool Grounded, Climbing, WantsUp;
+        /// <summary>As small as a cat: he fits under low stone, and guards do not notice him.</summary>
+        public bool Small { get; private set; } float size = 1; float Tall => Small ? Little : Big;
+        /// <summary>The middle and the top of him, for whatever hits him.</summary>
+        public float Middle => Y - Tall / 2; public float Top => Y - Tall + 2;
         public bool Throwing => throwing > .1f;
         readonly HeroData d; readonly SheetData sheet; float throwing, stun, coyote, buffer, stride, solidX, solidY; bool loose;
 
@@ -20,12 +24,13 @@ namespace Hanuman.Core
             if (Safe > 0 || !w.G.Harm(damage)) return; Safe = d.safeTime; w.G.Shake = .3f; w.G.Play("hurt"); stun = .3f; Climbing = false; Vx = push * 120; Vy = -150;
         }
 
-        bool WallAt(PlatformStage w, float x, float y) { for (int k = 0; k < 3; k++) { float yy = y - 2 - k * 26; if (w.Map.SolidPixel(x, yy) || w.Blocked(x, yy)) return true; } return false; }
+        bool WallAt(PlatformStage w, float x, float y) { for (int k = 0; k < (Small ? 1 : 3); k++) { float yy = y - 2 - k * 26; if (w.Map.SolidPixel(x, yy) || w.Blocked(x, yy)) return true; } return false; }
 
         public void Step(PlatformStage w, Intent i, float dt)
         {
             int ix = MathX.Abs(i.X) > .3f ? MathX.Sign(i.X) : 0, iy = MathX.Abs(i.Y) > .45f ? MathX.Sign(i.Y) : 0;
             WantsUp = iy < 0; Safe -= dt; throwing -= dt; stun -= dt; coyote -= dt; buffer = i.Jump ? d.jumpBuffer : buffer - dt;
+            if (d.shrinks) { bool under = Small && (w.Map.SolidPixel(X - FootWidth, Y - Big + 4) || w.Map.SolidPixel(X + FootWidth, Y - Big + 4) || w.Map.SolidPixel(X - FootWidth, Y - Little - 6) || w.Map.SolidPixel(X + FootWidth, Y - Little - 6)), small = !Climbing && (under || iy > 0 && !Ladder(w, Y + 4)); if (small != Small) { Small = small; w.G.Play("air"); w.G.Burst(X, Y - 20, 10, GameContext.Fire, 70, 0); } } size = MathX.Follow(size, Small ? .36f : 1, 16, dt);
             if (!Climbing && stun <= 0 && iy != 0 && throwing <= 0) GrabLadder(w, iy);
             if (Climbing) Climb(w, ix, iy, dt); else Move(w, i, ix, iy, dt);
             X = MathX.Clamp(X, 10, w.Map.W * Tile.Size - 10);
@@ -35,6 +40,7 @@ namespace Hanuman.Core
             }
         }
 
+        bool Ridden => !string.IsNullOrEmpty(d.rider);
         bool Ladder(PlatformStage w, float y) => w.Map.AtPixel(X, y) == Tile.Ladder;
         void GrabLadder(PlatformStage w, int iy)
         {
@@ -53,11 +59,11 @@ namespace Hanuman.Core
         void Move(PlatformStage w, Intent i, int ix, int iy, float dt)
         {
             const int S = Tile.Size;
-            if (stun <= 0) { Vx = MathX.Toward(Vx, Throwing && Grounded ? 0 : ix * d.runSpeed, (Grounded ? d.groundAccel : d.airAccel) * dt); if (ix != 0 && throwing <= 0) Dir = ix; }
-            if (buffer > 0 && (Grounded || coyote > 0)) { Vy = -d.jumpSpeed; Grounded = false; coyote = buffer = 0; w.G.Play("jump"); w.G.Burst(X, Y, 4, GameContext.Dust, 40, 60); }
+            if (stun <= 0) { Vx = MathX.Toward(Vx, Throwing && Grounded && !Ridden ? 0 : ix * d.runSpeed * (Small ? .8f : 1), (Grounded ? d.groundAccel : d.airAccel) * dt); if (ix != 0 && throwing <= 0) Dir = ix; }
+            if (buffer > 0 && (Grounded || coyote > 0)) { Vy = -d.jumpSpeed * (Small ? .7f : 1); Grounded = false; coyote = buffer = 0; w.G.Play("jump"); w.G.Burst(X, Y, 4, GameContext.Dust, 40, 60); }
             if (!i.JumpHeld && Vy < -150) Vy += d.shortHop * dt; Vy = Math.Min(Vy + d.gravity * dt, d.maxFall);
-            if (i.Action && throwing <= 0 && w.Shots.Count < d.maxStones) { throwing = d.throwTime; loose = true; }
-            if (loose && throwing < d.throwTime * .6f) { loose = false; w.G.Play("hit"); w.Shots.Add(new Shot { X = X + Dir * 16, Y = Y - 38, Vx = Dir * d.throwSpeed + Vx * .3f, Vy = -14 + (iy < 0 ? -130 : 0), Gravity = d.stoneGravity, Clip = "stone", Damage = w.G.HeroDamage }); }
+            if (i.Action && !Small && throwing <= 0 && w.Shots.Count < d.maxStones) { throwing = d.throwTime; loose = true; }
+            if (loose && throwing < d.throwTime * .6f) { loose = false; w.G.Play("hit"); w.Shots.Add(new Shot { X = X + Dir * 16, Y = Y - 38 + (Ridden ? d.riderY * .8f + 34 : 0), Vx = Dir * d.throwSpeed + Vx * .3f, Vy = -14 + (iy < 0 ? -130 : 0), Gravity = d.stoneGravity, Clip = string.IsNullOrEmpty(d.shot) ? "stone" : d.shot, Damage = w.G.HeroDamage }); }
 
             X += Vx * dt; if (Vx != 0 && WallAt(w, X + MathX.Sign(Vx) * HalfWidth, Y)) { X -= Vx * dt; Vx = 0; }
             float before = Y; Y += Vy * dt; bool was = Grounded; Grounded = false;
@@ -76,12 +82,15 @@ namespace Hanuman.Core
             int cx = TileMap.Cell(X), cy = TileMap.Cell(Y); if (w.Map.Solid(cx, cy) && !w.Map.Solid(cx, cy - 1) && w.Map.At(cx - 1, cy - 1) != Tile.Spikes && w.Map.At(cx, cy - 1) != Tile.Spikes && w.Map.At(cx + 1, cy - 1) != Tile.Spikes) { solidX = X; solidY = Y; }
         }
 
-        public void Draw(Frame f, float x, float y, float time)
+        public void Draw(Frame f, float x, float y, float time, FrameData rider = null)
         {
             if (Safe > 0 && MathX.Mod(MathX.Floor(Safe * 16), 2) == 1) return;
             FrameData p = stun > 0 ? sheet.At("hurt", 0) : Climbing ? sheet.Step("climb", MathX.Floor(stride)) : throwing > 0 ? sheet.Step("throw", MathX.Floor((1 - throwing / d.throwTime) * 4))
                 : !Grounded ? sheet.At(Vy < 40 ? "jump" : "fall", 0) : MathX.Abs(Vx) > 14 ? sheet.Step("run", MathX.Floor(stride)) : sheet.At("idle", time);
-            if (Grounded) f.Shadow(x, y, 34); f.Sprite(sheet, p, x, y, Dir < 0);
+            if (Grounded) f.Shadow(x, y, 34 * size);
+            if (d.burning) { float tx = x - Dir * 26 * size, ty = y - 34 * size; f.Glow(tx, ty, 46, 0xff7a28, .5f); f.Clip("fx", "flame", time, tx, ty + 12); f.Light(tx, ty, 170, 1.7f, .9f, .4f); }
+            if (rider != null) { f.Sprite(rider.Home(null), rider, x + d.riderX * Dir, y + d.riderY, Dir < 0); f.Scale(.8f, x + d.riderX * Dir, y + d.riderY); }
+            f.Sprite(sheet, p, x, y, Dir < 0); f.Scale(size, x, y);
         }
     }
 }

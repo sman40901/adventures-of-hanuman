@@ -1,0 +1,22 @@
+{
+  "sheet": "hanuman_adult",
+  "strength": 8,
+  "damage": 1,
+  "maxStones": 3,
+  "runSpeed": 136,
+  "groundAccel": 1000,
+  "airAccel": 420,
+  "jumpSpeed": 404,
+  "gravity": 800,
+  "shortHop": 900,
+  "maxFall": 420,
+  "climbSpeed": 78,
+  "throwSpeed": 360,
+  "throwTime": 0.34,
+  "stoneGravity": 260,
+  "coyoteTime": 0.09,
+  "jumpBuffer": 0.12,
+  "safeTime": 1.2,
+  "shrinks": true,
+  "burning": true
+}

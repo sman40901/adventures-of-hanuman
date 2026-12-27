@@ -17,22 +17,24 @@ namespace Hanuman.Core
         readonly List<Spark> sparks = new List<Spark>();
         public static readonly int[] Dust = { 0xb98a58, 0x80543f, 0xefd09a }, Fire = { 0xffd040, 0xff8a1c, 0xfffbd0 }, Stone = { 0x8b909e, 0x565b70, 0xcdd0cc }, Blood = { 0xb5341f, 0xff5a50 };
 
-        public GameContext(ContentDb content, int seed = 1) { Content = content; Rng = new Random(seed); Panel = Registry.Panels.Make(content.PanelName); NewGame(); }
+        public GameContext(ContentDb content, int seed = 1) { Content = content; Hero = content.Hero; Rng = new Random(seed); Panel = Registry.Panels.Make(content.PanelName); NewGame(); }
         /// <summary>The status panel in use. Levels keep clear of the part of the screen it covers.</summary>
         public readonly Panel Panel; public int PlayHeight => Frame.Height - Panel.Height;
+        /// <summary>How Hanuman is in this part of the story: the child, the grown one, with or without his strength.</summary>
+        public HeroData Hero;
         /// <summary>What the player's name unlocked, or the plain rules.</summary>
         public PowerData Power = new PowerData();
         /// <summary>How hard a blow of Hanuman's lands.</summary>
-        public int HeroDamage => Scaled(Content.Hero.damage, Power.damageDealt);
+        public int HeroDamage => Scaled(Hero.damage, Power.damageDealt);
         /// <summary>Takes strength from Hanuman. False if the blow did nothing, so that he does not flinch either.</summary>
         public bool Harm(int damage) { int n = Scaled(damage, Power.damageTaken); Strength = Math.Max(0, Strength - n); return n > 0; }
         // Whole numbers, and anything above nothing counts for at least one.
         static int Scaled(int n, float times) => n <= 0 || times <= 0 ? 0 : Math.Max(1, MathX.Round(n * times));
-        public void NewGame() { Strength = Content.Hero.strength; Gems = Food = 0; PlayTime = 0; Bag.Clear(); sparks.Clear(); Message = ""; }
+        public void NewGame() { Strength = Hero.strength; Gems = Food = 0; PlayTime = 0; Bag.Clear(); sparks.Clear(); Message = ""; }
         public float Random(float a = 0, float b = 1) => a + (float)Rng.NextDouble() * (b - a);
         public void Say(string t) { if (Message == t || string.IsNullOrEmpty(t)) return; Message = t; MessageTime = Time; }
         public void Play(string sound) => Sounds.Add(sound);
-        public void Heal(int n) => Strength = Math.Min(Content.Hero.strength, Strength + n);
+        public void Heal(int n) => Strength = Math.Min(Hero.strength, Strength + n);
         public void Burst(float x, float y, int n, int[] colors, float speed = 120, float gravity = 300) { for (int i = 0; i < n; i++) { float a = Random(0, MathX.Tau), v = speed * Random(.25f); sparks.Add(new Spark { X = x, Y = y, Vx = MathX.Cos(a) * v, Vy = MathX.Sin(a) * v, Life = Random(.3f, .8f), Color = colors[i % colors.Length], Gravity = gravity, Size = Random() < .4f ? 2 : 1 }); } }
         public void ClearSparks() => sparks.Clear();
         public void Step(float dt)

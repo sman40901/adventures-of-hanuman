@@ -1,0 +1,30 @@
+{
+  "id": "dhumraksha",
+  "sheet": "kinkara",
+  "behaviour": "champion",
+  "damage": 1,
+  "boss": true,
+  "sight": 900,
+  "projectile": "arrow",
+  "warnSound": "roar",
+  "hp": 11,
+  "treasure": 8,
+  "walkSpeed": 54,
+  "attackSpeed": 260,
+  "warnTime": 0.8,
+  "attackTime": 0.8,
+  "restTime": 1.4,
+  "centerY": -50,
+  "hitW": 40,
+  "hitH": 54,
+  "touchW": 34,
+  "touchH": 38,
+  "attackClip": "attack",
+  "leaps": true,
+  "size": 1.22,
+  "tint": [
+    0.75,
+    0.75,
+    0.85
+  ]
+}

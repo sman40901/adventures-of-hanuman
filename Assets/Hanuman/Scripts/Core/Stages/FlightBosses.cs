@@ -9,6 +9,8 @@ namespace Hanuman.Core
         public abstract int Full { get; }
         /// <summary>Beaten and leaving. Harmless: touching it does nothing. Lunging: it can be struck by spinning.</summary>
         public virtual bool Fleeing => Strength <= 0; public virtual bool Harmless => Fleeing; public virtual bool Lunging => false;
+        /// <summary>Grows: holding a button makes Hanuman larger instead of spinning. PullX, PullY: how hard it drags him, in pixels a second.</summary>
+        public virtual bool Grows => false; public float PullX, PullY;
         public virtual void Enter(FlightStage s, GameContext g) => Strength = Full;
         /// <summary>Moves and attacks. Call s.Add for shots, s.Hurt to hurt the player and s.Finish when it is over.</summary>
         public abstract void Step(FlightStage s, GameContext g, float dt);

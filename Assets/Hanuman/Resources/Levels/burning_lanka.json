@@ -1,0 +1,155 @@
+{
+  "id": "burning_lanka",
+  "title": "The burning city",
+  "tileset": "shrine_tiles",
+  "spawnX": 2,
+  "spawnY": 19,
+  "tint": [
+    1.16,
+    0.94,
+    0.72
+  ],
+  "intro": [
+    "They set his tail alight. But Sita prayed, and the fire is cool to him.",
+    "He made himself small, slipped out of the ropes, and was free.",
+    "HANUMAN: You gave me fire, Ravana. Let me give it back."
+  ],
+  "spikeText": "Broken beams, and glowing.",
+  "light": {
+    "ambient": [
+      0.42,
+      0.32,
+      0.42
+    ],
+    "key": [
+      0.7,
+      0.36,
+      0.22
+    ],
+    "ambientInside": [
+      0.42,
+      0.32,
+      0.42
+    ],
+    "keyInside": [
+      0.7,
+      0.36,
+      0.22
+    ]
+  },
+  "backdrop": {
+    "sky": "sky_night",
+    "sun": false,
+    "layers": [
+      {
+        "image": "mountains_far",
+        "depth": 0.05,
+        "y": 150,
+        "drift": 0
+      },
+      {
+        "image": "lanka_far",
+        "depth": 0.13,
+        "y": 60,
+        "drift": 0
+      }
+    ]
+  },
+  "effects": [
+    "embers",
+    "dust"
+  ],
+  "tiles": [
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                          ==      =====        ################ ===             =====           ",
+    "                      == ################                   == ################                                 ",
+    "                         ################                      ################                                 ",
+    "#####################    ################    ##############    ################     ############################",
+    "#####################    ################    ##############    ################     ############################",
+    "#####################    ################    ##############    ################     ############################",
+    "#####################^^^^################^^^^##############^^^^################^^^^^############################",
+    "################################################################################################################",
+    "################################################################################################################"
+  ],
+  "back": [
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                ",
+    "                                                                                                                "
+  ],
+  "entities": [
+    {"type":"house","x":9,"y":19,"text":"The house of Prahasta takes fire.","id":"lanka_burns","sprite":"lanka_house/lanka_house","after":"All Lanka is burning, from the lords' houses to Ravana's own. To the wall!"},
+    {"type":"house","x":16.5,"y":19,"text":"And the next!","id":"lanka_burns","sprite":"lanka_house/lanka_house","after":"All Lanka is burning, from the lords' houses to Ravana's own. To the wall!"},
+    {"type":"house","x":30,"y":17,"text":"The house of Mahaparshva.","id":"lanka_burns","sprite":"lanka_house/lanka_house","after":"All Lanka is burning, from the lords' houses to Ravana's own. To the wall!"},
+    {"type":"house","x":37,"y":17,"text":"Sparks fly from roof to roof.","id":"lanka_burns","sprite":"lanka_house/lanka_house","after":"All Lanka is burning, from the lords' houses to Ravana's own. To the wall!"},
+    {"type":"house","x":49,"y":19,"text":"Gold melts and runs down the street.","id":"lanka_burns","sprite":"lanka_house/lanka_house","after":"All Lanka is burning, from the lords' houses to Ravana's own. To the wall!"},
+    {"type":"house","x":67,"y":16,"text":"The house of Kumbhakarna, who sleeps through it.","id":"lanka_burns","sprite":"lanka_house/lanka_house","after":"All Lanka is burning, from the lords' houses to Ravana's own. To the wall!"},
+    {"type":"house","x":74.5,"y":16,"text":"The house of Indrajit himself.","id":"lanka_burns","sprite":"lanka_house/lanka_house","after":"All Lanka is burning, from the lords' houses to Ravana's own. To the wall!"},
+    {"type":"house","x":97,"y":19,"text":"The wind, his father, blows into the flames.","id":"lanka_burns","sprite":"lanka_house/lanka_house","after":"All Lanka is burning, from the lords' houses to Ravana's own. To the wall!"},
+    {"type":"house","x":55.5,"y":19,"a":1,"sprite":"lanka_house/lanka_house","text":"Vibhishana spoke for him in the hall. This house he leaves alone."},
+    {"type":"rakshasa_guard","x":14,"y":19,"a":8,"b":20},
+    {"type":"rakshasa_guard","x":34,"y":17,"a":27,"b":40},
+    {"type":"rakshasa_guard","x":54,"y":19,"a":47,"b":58},
+    {"type":"rakshasa_guard","x":72,"y":16,"a":65,"b":78},
+    {"type":"rakshasa_guard","x":92,"y":19,"a":86,"b":95},
+    {"type":"rakshasa_archer","x":98,"y":16,"a":96,"b":100},
+    {"type":"rakshasa_archer","x":52,"y":16,"a":50,"b":54},
+    {"type":"kinkara","x":104,"y":19,"a":99,"b":109},
+    {"type":"sign","x":4,"y":19,"text":"Run past the houses. His tail does the rest."},
+    {"type":"gem","x":22.5,"y":16},
+    {"type":"gem","x":42.5,"y":16},
+    {"type":"gem","x":60.5,"y":16},
+    {"type":"gem","x":81,"y":16},
+    {"type":"gem","x":51,"y":15.4},
+    {"type":"gem","x":53,"y":15.4},
+    {"type":"gem","x":97,"y":15.4},
+    {"type":"gem","x":99,"y":15.4},
+    {"type":"mango","x":19,"y":18},
+    {"type":"mango","x":88,"y":18},
+    {"type":"mango","x":27,"y":16},
+    {"type":"mango","x":64,"y":15},
+    {"type":"checkpoint","x":25.5,"y":17},
+    {"type":"checkpoint","x":45.5,"y":19},
+    {"type":"checkpoint","x":63.5,"y":16},
+    {"type":"checkpoint","x":85,"y":19},
+    {"type":"exit","x":110,"y":19,"needs":"lanka_burns","text":"A house behind him is still whole. Not Vibhishana's. Another."}
+  ]
+}

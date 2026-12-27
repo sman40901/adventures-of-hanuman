@@ -1,0 +1,121 @@
+{
+  "id": "ravana_field",
+  "title": "Ravana comes out himself",
+  "tileset": "shrine_tiles",
+  "spawnX": 5,
+  "spawnY": 15,
+  "tint": [
+    0.95,
+    0.8,
+    0.74
+  ],
+  "intro": [
+    "Ravana comes. Even Lakshmana falls, and Hanuman carries him from the field.",
+    "HANUMAN: He fights from a chariot, and you on foot. Climb on my shoulders, Rama!",
+    "Hanuman runs and jumps. Rama shoots."
+  ],
+  "light": {
+    "ambient": [
+      0.5,
+      0.4,
+      0.48
+    ],
+    "key": [
+      0.82,
+      0.46,
+      0.32
+    ],
+    "ambientInside": [
+      0.5,
+      0.4,
+      0.48
+    ],
+    "keyInside": [
+      0.82,
+      0.46,
+      0.32
+    ]
+  },
+  "backdrop": {
+    "sky": "sky_war",
+    "sun": false,
+    "layers": [
+      {
+        "image": "clouds_far",
+        "depth": 0.05,
+        "y": 130,
+        "drift": 3
+      },
+      {
+        "image": "lanka_far",
+        "depth": 0.1,
+        "y": 110,
+        "drift": 0
+      }
+    ]
+  },
+  "effects": [
+    "embers",
+    "dust"
+  ],
+  "tiles": [
+    "#                                                    #",
+    "#                                                    #",
+    "#                                                    #",
+    "#                                                    #",
+    "#                                                    #",
+    "#                                                    #",
+    "#                                                    #",
+    "#                                                    #",
+    "#                                                    #",
+    "#                                                    #",
+    "#                                                    #",
+    "#                                                    #",
+    "#                     ==========                     #",
+    "#        =======                      =======        #",
+    "#                                                    #",
+    "#                                                    #",
+    "######################################################",
+    "######################################################",
+    "######################################################",
+    "######################################################",
+    "######################################################",
+    "######################################################"
+  ],
+  "back": [
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      ",
+    "                                                      "
+  ],
+  "entities": [
+    {"type":"decor","x":3.5,"y":13.7,"sprite":"props/banner"},
+    {"type":"decor","x":18.5,"y":13.7,"sprite":"props/banner"},
+    {"type":"decor","x":33.5,"y":13.7,"sprite":"props/banner"},
+    {"type":"decor","x":48.5,"y":13.7,"sprite":"props/banner"},
+    {"type":"mango","x":12,"y":11},
+    {"type":"mango","x":41,"y":11},
+    {"type":"mango","x":26.5,"y":10},
+    {"type":"checkpoint","x":6,"y":15},
+    {"type":"ravana","x":38,"y":15,"a":6,"b":50,"id":"ravana","text":"RAVANA: So this is the man, riding on a monkey.","after":"RAMA: You are tired and your crown is broken. Go home. Rest. Come back tomorrow."},
+    {"type":"exit","x":50,"y":15,"needs":"ravana","text":"Not while Ravana stands."}
+  ]
+}

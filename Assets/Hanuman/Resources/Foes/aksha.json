@@ -1,0 +1,32 @@
+{
+  "id": "aksha",
+  "sheet": "rakshasa_archer",
+  "behaviour": "champion",
+  "damage": 1,
+  "boss": true,
+  "sight": 900,
+  "projectile": "arrow",
+  "warnSound": "roar",
+  "hp": 13,
+  "treasure": 12,
+  "walkSpeed": 84,
+  "attackSpeed": 310,
+  "warnTime": 0.65,
+  "attackTime": 0.7,
+  "restTime": 1.15,
+  "shots": 3,
+  "projectileSpeed": 250,
+  "centerY": -46,
+  "hitW": 32,
+  "hitH": 50,
+  "touchW": 28,
+  "touchH": 36,
+  "attackClip": "attack",
+  "leaps": true,
+  "size": 1.2,
+  "tint": [
+    1.25,
+    1.1,
+    0.7
+  ]
+}

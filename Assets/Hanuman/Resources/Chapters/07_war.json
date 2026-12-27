@@ -1,0 +1,827 @@
+{
+  "id": "war",
+  "title": "The war and after",
+  "hero": "adult",
+  "stages": [
+    {
+      "type": "scene",
+      "title": "The bridge",
+      "music": "wonder",
+      "sky": "sky_day",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 110,
+          "drift": 5
+        },
+        {
+          "image": "sea_far",
+          "depth": 0,
+          "y": 190,
+          "drift": 14
+        }
+      ],
+      "ground": "forest_tiles",
+      "ambient": [
+        0.6,
+        0.58,
+        0.6
+      ],
+      "key": [
+        0.82,
+        0.6,
+        0.4
+      ],
+      "lines": [
+        "The monkeys carry rocks and trees. In five days a bridge stands over the sea.",
+        "VIBHISHANA: My brother would not listen, so I came to you. I will show you Lanka.",
+        "RAMA: Whoever asks me for shelter is safe with me.",
+        "Behind them stands an army as wide as the beach. Before them, Lanka."
+      ],
+      "actors": [
+        {
+          "sheet": "rama",
+          "image": "stand",
+          "x": 340,
+          "y": 268
+        },
+        {
+          "sheet": "lakshmana",
+          "image": "stand",
+          "x": 270,
+          "y": 268
+        },
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 200,
+          "y": 268
+        },
+        {
+          "sheet": "jambavan",
+          "image": "stand",
+          "x": 120,
+          "y": 268
+        },
+        {
+          "sheet": "vanara",
+          "image": "walk",
+          "x": -40,
+          "y": 268,
+          "toX": 60,
+          "time": 2.5
+        },
+        {
+          "sheet": "rakshasa_guard",
+          "image": "walk_0",
+          "x": 440,
+          "y": 268,
+          "flip": true,
+          "tint": [
+            0.8,
+            0.9,
+            1.2
+          ],
+          "from": 1
+        },
+        {
+          "sheet": "vanara",
+          "image": "walk",
+          "x": 640,
+          "y": 268,
+          "toX": 540,
+          "time": 3,
+          "flip": true
+        },
+        {
+          "sheet": "props",
+          "image": "banner",
+          "x": 590,
+          "y": 270
+        }
+      ],
+      "cues": [
+        {
+          "line": 0,
+          "sound": "thud"
+        },
+        {
+          "line": 3,
+          "sound": "roar",
+          "music": "battle"
+        }
+      ]
+    },
+    {
+      "type": "platform",
+      "level": "war_field",
+      "music": "battle",
+      "title": "Before the gates of Lanka"
+    },
+    {
+      "type": "platform",
+      "level": "ravana_field",
+      "music": "battle",
+      "hero": "adult_rama",
+      "title": "Ravana comes out himself"
+    },
+    {
+      "type": "scene",
+      "title": "The night of the arrows",
+      "music": "shrine",
+      "sky": "sky_night",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 120,
+          "drift": 4
+        },
+        {
+          "image": "lanka_far",
+          "depth": 0,
+          "y": 130,
+          "drift": 0
+        }
+      ],
+      "ground": "shrine_tiles",
+      "ambient": [
+        0.36,
+        0.36,
+        0.54
+      ],
+      "key": [
+        0.3,
+        0.3,
+        0.46
+      ],
+      "effects": [
+        "mist"
+      ],
+      "lines": [
+        "Indrajit comes back, and nobody can see him. His arrows fall like rain.",
+        "Rama lies still. Lakshmana lies still. The whole army lies still.",
+        "JAMBAVAN: Is Hanuman alive? Then there is hope for all of us.",
+        "JAMBAVAN: Fly north! Between Rishabha and Kailasa stands the mountain of herbs.",
+        "JAMBAVAN: Four herbs that shine in the dark. Be back before sunrise!"
+      ],
+      "actors": [
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 240,
+          "y": 268
+        },
+        {
+          "sheet": "jambavan",
+          "image": "stand",
+          "x": 350,
+          "y": 268,
+          "flip": true
+        },
+        {
+          "sheet": "props",
+          "image": "banner",
+          "x": 540,
+          "y": 270,
+          "tint": [
+            0.6,
+            0.6,
+            0.7
+          ]
+        }
+      ],
+      "cues": [
+        {
+          "line": 0,
+          "sound": "dart"
+        },
+        {
+          "line": 2,
+          "sound": "air"
+        },
+        {
+          "line": 4,
+          "sound": "wind",
+          "music": "flight"
+        }
+      ]
+    },
+    {
+      "type": "flight",
+      "title": "To the Himalaya",
+      "music": "flight",
+      "sun": false,
+      "sky": "sky_night",
+      "length": 38,
+      "difficulty": 1.15,
+      "hazards": [
+        "storm",
+        "spark",
+        "storm",
+        "spark"
+      ],
+      "boss": "none",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 150,
+          "drift": 30
+        },
+        {
+          "image": "mountains_far",
+          "depth": 0,
+          "y": 150,
+          "drift": 46
+        },
+        {
+          "image": "clouds_near",
+          "depth": 0,
+          "y": 246,
+          "drift": 90
+        }
+      ],
+      "ambient": [
+        0.42,
+        0.44,
+        0.64
+      ],
+      "key": [
+        0.44,
+        0.48,
+        0.7
+      ],
+      "text": "Over the sea, over the forests, over all of India, in one night."
+    },
+    {
+      "type": "scene",
+      "title": "The mountain of herbs",
+      "music": "wonder",
+      "sky": "sky_night",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 150,
+          "drift": 6
+        },
+        {
+          "image": "mountains_far",
+          "depth": 0,
+          "y": 92,
+          "drift": 0
+        }
+      ],
+      "ground": "forest_tiles",
+      "ambient": [
+        0.44,
+        0.46,
+        0.64
+      ],
+      "key": [
+        0.4,
+        0.46,
+        0.62
+      ],
+      "effects": [
+        "mist",
+        "dust"
+      ],
+      "lines": [
+        "There it stands, and it glows from a thousand leaves.",
+        "HANUMAN: Which four are they? They hide from me! The light is going out!",
+        "HANUMAN: You will not help Rama? Then you all come with me.",
+        "He takes hold of the whole mountain peak, and lifts."
+      ],
+      "actors": [
+        {
+          "sheet": "herb_mountain",
+          "image": "herb_mountain",
+          "x": 430,
+          "y": 270,
+          "until": 2,
+          "glow": "70f0b0"
+        },
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 220,
+          "y": 268,
+          "until": 2
+        },
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 400,
+          "y": 268,
+          "from": 3
+        },
+        {
+          "sheet": "herb_mountain",
+          "image": "herb_mountain",
+          "x": 430,
+          "y": 270,
+          "toX": 406,
+          "toY": 190,
+          "time": 2.5,
+          "glow": "70f0b0",
+          "from": 3
+        },
+        {
+          "sheet": "props",
+          "image": "herb",
+          "x": 120,
+          "y": 270,
+          "glow": "60e0a0",
+          "until": 0
+        },
+        {
+          "sheet": "props",
+          "image": "herb",
+          "x": 560,
+          "y": 270,
+          "glow": "60e0a0",
+          "until": 0
+        }
+      ],
+      "cues": [
+        {
+          "line": 1,
+          "sound": "air"
+        },
+        {
+          "line": 3,
+          "sound": "gate",
+          "shake": 1,
+          "flash": 0.3
+        }
+      ]
+    },
+    {
+      "type": "flight",
+      "title": "The flight with the mountain",
+      "music": "battle",
+      "sun": false,
+      "sky": "sky_night",
+      "length": 44,
+      "difficulty": 1,
+      "hazards": [
+        "arrow",
+        "spark",
+        "arrow",
+        "storm"
+      ],
+      "boss": "none",
+      "carry": "herb_mountain/herb_mountain",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 150,
+          "drift": 34
+        },
+        {
+          "image": "sea_far",
+          "depth": 0,
+          "y": 220,
+          "drift": 70
+        },
+        {
+          "image": "sea_near",
+          "depth": 0,
+          "y": 268,
+          "drift": 140
+        }
+      ],
+      "ambient": [
+        0.5,
+        0.5,
+        0.68
+      ],
+      "key": [
+        0.5,
+        0.5,
+        0.66
+      ],
+      "text": "The mountain is heavy and wide. Keep it out of the storm clouds."
+    },
+    {
+      "type": "scene",
+      "title": "They wake",
+      "music": "wonder",
+      "sky": "sky_dawn",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 120,
+          "drift": 4
+        },
+        {
+          "image": "lanka_far",
+          "depth": 0,
+          "y": 130,
+          "drift": 0
+        }
+      ],
+      "ground": "shrine_tiles",
+      "ambient": [
+        0.6,
+        0.5,
+        0.56
+      ],
+      "key": [
+        0.9,
+        0.6,
+        0.36
+      ],
+      "effects": [
+        "dust"
+      ],
+      "lines": [
+        "The scent of the herbs drifts over the field, just before sunrise.",
+        "RAMA: I dreamt that a mountain came flying.",
+        "One after the other the monkeys sit up and rub their eyes.",
+        "HANUMAN: And now I have to take it back.",
+        "So he does. And he is back again before breakfast."
+      ],
+      "actors": [
+        {
+          "sheet": "herb_mountain",
+          "image": "herb_mountain",
+          "x": 520,
+          "y": 270,
+          "until": 3,
+          "glow": "70f0b0"
+        },
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 400,
+          "y": 268,
+          "until": 3
+        },
+        {
+          "sheet": "hero",
+          "image": "fly",
+          "x": 400,
+          "y": 200,
+          "toX": 660,
+          "toY": 40,
+          "time": 2.5,
+          "from": 4
+        },
+        {
+          "sheet": "herb_mountain",
+          "image": "herb_mountain",
+          "x": 410,
+          "y": 170,
+          "toX": 670,
+          "toY": 10,
+          "time": 2.5,
+          "glow": "70f0b0",
+          "from": 4
+        },
+        {
+          "sheet": "rama",
+          "image": "stand",
+          "x": 250,
+          "y": 268,
+          "from": 1
+        },
+        {
+          "sheet": "lakshmana",
+          "image": "stand",
+          "x": 180,
+          "y": 268,
+          "from": 1
+        },
+        {
+          "sheet": "vanara",
+          "image": "stand",
+          "x": 110,
+          "y": 268,
+          "from": 2
+        },
+        {
+          "sheet": "jambavan",
+          "image": "stand",
+          "x": 50,
+          "y": 268,
+          "from": 2
+        }
+      ],
+      "cues": [
+        {
+          "line": 1,
+          "sound": "fruit",
+          "flash": 0.4
+        },
+        {
+          "line": 4,
+          "sound": "leap"
+        }
+      ]
+    },
+    {
+      "type": "platform",
+      "level": "last_battle",
+      "music": "battle",
+      "title": "The last battle"
+    },
+    {
+      "type": "scene",
+      "title": "Rama's arrow",
+      "music": "battle",
+      "sky": "sky_war",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 130,
+          "drift": 5
+        },
+        {
+          "image": "lanka_far",
+          "depth": 0,
+          "y": 110,
+          "drift": 0
+        }
+      ],
+      "ground": "shrine_tiles",
+      "ambient": [
+        0.52,
+        0.42,
+        0.5
+      ],
+      "key": [
+        0.86,
+        0.46,
+        0.3
+      ],
+      "effects": [
+        "embers"
+      ],
+      "lines": [
+        "Indrajit falls to Lakshmana. Now only Ravana is left, and he comes.",
+        "They fight for days, and neither of them tires.",
+        "RAMA: This arrow is Brahma's.",
+        "Ravana falls. And suddenly it is very quiet in Lanka."
+      ],
+      "actors": [
+        {
+          "sheet": "rama",
+          "image": "stand",
+          "x": 180,
+          "y": 268
+        },
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 90,
+          "y": 268
+        },
+        {
+          "sheet": "ravana",
+          "image": "idle",
+          "x": 470,
+          "y": 268,
+          "flip": true,
+          "until": 2,
+          "glow": "ff6030"
+        },
+        {
+          "sheet": "ravana",
+          "image": "hurt",
+          "x": 470,
+          "y": 268,
+          "flip": true,
+          "toY": 300,
+          "time": 2.5,
+          "from": 3
+        },
+        {
+          "sheet": "",
+          "image": "",
+          "x": 330,
+          "y": 190,
+          "glow": "fff0a0",
+          "from": 2,
+          "until": 2
+        }
+      ],
+      "cues": [
+        {
+          "line": 2,
+          "sound": "dart",
+          "flash": 0.5
+        },
+        {
+          "line": 3,
+          "sound": "thunder",
+          "flash": 1,
+          "shake": 1,
+          "music": "wonder"
+        }
+      ]
+    },
+    {
+      "type": "scene",
+      "title": "The news for Sita",
+      "music": "wonder",
+      "sky": "sky_dawn",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 120,
+          "drift": 3
+        },
+        {
+          "image": "forest_near",
+          "depth": 0,
+          "y": 110,
+          "drift": 0
+        }
+      ],
+      "ground": "forest_tiles",
+      "ambient": [
+        0.62,
+        0.54,
+        0.58
+      ],
+      "key": [
+        0.88,
+        0.6,
+        0.38
+      ],
+      "effects": [
+        "leaves",
+        "beams"
+      ],
+      "lines": [
+        "HANUMAN: It is over. Rama has won. You can go home.",
+        "SITA: I looked for words, and I have none. What can I give you for such news?",
+        "HANUMAN: You are smiling. That is enough."
+      ],
+      "actors": [
+        {
+          "sheet": "forest_trees",
+          "image": "great_tree",
+          "x": 430,
+          "y": 272,
+          "size": 0.62
+        },
+        {
+          "sheet": "sita",
+          "image": "sit",
+          "x": 430,
+          "y": 268
+        },
+        {
+          "sheet": "hero",
+          "image": "kneel",
+          "x": 300,
+          "y": 268
+        }
+      ]
+    },
+    {
+      "type": "scene",
+      "title": "Ayodhya",
+      "music": "shrine",
+      "sky": "sky_day",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 110,
+          "drift": 4
+        },
+        {
+          "image": "mountains_far",
+          "depth": 0,
+          "y": 110,
+          "drift": 0
+        }
+      ],
+      "ground": "shrine_tiles",
+      "ambient": [
+        0.68,
+        0.62,
+        0.62
+      ],
+      "key": [
+        0.9,
+        0.7,
+        0.46
+      ],
+      "effects": [
+        "dust"
+      ],
+      "lines": [
+        "Ayodhya, after fourteen years. Rama is king, and every lamp in the city is lit.",
+        "RAMA: Sita, give these pearls to the one who has courage, wisdom and a modest heart.",
+        "She does not have to think about it for long.",
+        "HANUMAN: One wish, Rama. Let me live as long as people tell your story.",
+        "RAMA: So be it. As long as it is told, you will be there, listening.",
+        "And whenever someone tells it, they say, he is sitting somewhere at the back."
+      ],
+      "actors": [
+        {
+          "sheet": "rama",
+          "image": "stand",
+          "x": 400,
+          "y": 268,
+          "flip": true,
+          "glow": "ffe0a0"
+        },
+        {
+          "sheet": "sita",
+          "image": "sit",
+          "x": 460,
+          "y": 268
+        },
+        {
+          "sheet": "lakshmana",
+          "image": "stand",
+          "x": 540,
+          "y": 268,
+          "flip": true
+        },
+        {
+          "sheet": "jambavan",
+          "image": "stand",
+          "x": 90,
+          "y": 268
+        },
+        {
+          "sheet": "vanara",
+          "image": "stand",
+          "x": 150,
+          "y": 268
+        },
+        {
+          "sheet": "hero",
+          "image": "kneel",
+          "x": 270,
+          "y": 268
+        },
+        {
+          "sheet": "props",
+          "image": "banner",
+          "x": 30,
+          "y": 270
+        },
+        {
+          "sheet": "props",
+          "image": "banner",
+          "x": 600,
+          "y": 270
+        },
+        {
+          "sheet": "props",
+          "image": "pearls",
+          "x": 335,
+          "y": 215,
+          "sway": 3,
+          "glow": "fff0e0",
+          "from": 1,
+          "until": 1
+        },
+        {
+          "sheet": "props",
+          "image": "pearls",
+          "x": 282,
+          "y": 222,
+          "from": 2
+        }
+      ],
+      "cues": [
+        {
+          "line": 2,
+          "sound": "fruit",
+          "flash": 0.4
+        },
+        {
+          "line": 5,
+          "sound": "wind"
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "music": "shrine",
+      "sky": "sky_day",
+      "lines": [
+        "AS LONG AS THE STORY IS TOLD, HANUMAN LIVES",
+        "STILL HUNGRY: A LITTLE"
+      ],
+      "effects": [
+        "dust"
+      ]
+    }
+  ]
+}

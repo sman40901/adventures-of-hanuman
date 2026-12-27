@@ -68,6 +68,10 @@ Things you can place, each at a cell `x, y` counted from the top left:
 | `swooper` | hovers, dives and flies home; `"steals": true` makes it take treasure |
 | `striker` | slides slowly, rises when he is near, then darts forward |
 | `thrower` | walks and throws; `projectile` names a clip in the `fx` sheet |
+| `archer` | walks and shoots straight at Hanuman, on either side; `shots` and `fan` make a spread of arrows |
+| `champion` | a great fighter: rushes, shoots if `shots` is more than 0, and leaps if `leaps` is true, resting after each |
+
+`"boss": true` shows its strength in the panel. `"overlooks": true` means it does not notice Hanuman while he is small. `size` and `tint` make a new enemy out of a sheet that is already there. With `downClip` it stays lying where it fell.
 
 ## Art
 
@@ -96,9 +100,26 @@ A chapter is a list of stages, played in order. Chapters play in file name order
 ] }
 ```
 
-Stage types: `title`, `story`, `platform`, `leap`, `flight`, `sun`, `thunderbolt`, `fall`, `stillness`, `cave`, `end`. Stages without a level can also set `sky`, `layers` and `effects`, and a `flight` can set `boss`.
+Stage types: `title`, `story`, `platform`, `leap`, `flight`, `sun`, `thunderbolt`, `fall`, `stillness`, `cave`, `scene`, `gifts`, `lesson`, `end`. Stages without a level can also set `sky`, `layers` and `effects`, and a `flight` can set `boss`.
 
 `02_thunderbolt.json` shows the newer ones. All its words are in `lines` and `text`, so they can be changed there. A `flight` with `"sun": false` goes through a storm without heat, and `"ahead": "rahu/jaw_2"` names a picture that flees in front of him. `length` is the time of a `flight` or `fall` in seconds, `difficulty` how fast hazards come, `damage` what a hit costs, and `goal` how many breaths a `stillness` stage asks for. In `end`, the second line is the orange one.
+
+**A story scene** (`scene`) needs no code. `lines` are said one after the other. `actors` stand in it: `sheet` (or `"hero"`), `image` (a clip or a picture), `x`, `y`, `from` and `until` (the lines between which he is there), and `toX`, `toY`, `time` to make him walk. `cues` play a sound or music, or flash or shake, when a line begins. `ground` names a tileset. `06_lanka.json` has many examples.
+
+**The gifts** (`gifts`): each entry has the god's `text`, what is said `after`, the `hazard` that rains down and its `colour`. **The lesson** (`lesson`): `goal` is the number of verses.
+
+**A flight** can also set `hazards` (`fire`, `spark`, `storm`, `orb`, `arrow`), `carry` (a picture he carries, such as the mountain of herbs) and `"boss": "none"`.
+
+## Several Hanumans
+
+`Config/hero.json` is the child. Every file in `Heroes` is another Hanuman with his own sheet, strength, speed and damage. A chapter or a single stage chooses one with `"hero": "adult"`. `shrinks` lets DOWN make him small, `burning` sets his tail alight, and `rider` puts someone on his shoulders.
+
+## More for levels
+
+- `waves`: groups of enemies that come one after the other, once Hanuman has passed column `waveFrom`. When all are beaten the signal `waves` is given.
+- `exit` with `needs`: stays shut until that signal is given, by a lever, an enemy with that `id`, a group, or `waves`; `text` is said until then.
+- `breakable` and `house`: things that count together by their `id`. `friend`: someone who stands there and speaks. `lamp`: a light without a torch.
+- `tint` colours the tileset, so that one tileset serves several places. `heroLight` gives Hanuman a light of his own in dark levels.
 
 ## New rules, in code
 

@@ -1,0 +1,121 @@
+{
+  "id": "indrajit_field",
+  "title": "Indrajit",
+  "tileset": "shrine_tiles",
+  "spawnX": 5,
+  "spawnY": 15,
+  "tint": [
+    1.1,
+    0.92,
+    0.76
+  ],
+  "intro": [
+    "Ravana has one son left who has never lost. He once bound Indra himself.",
+    "INDRAJIT: My brother lies there because of you. Look at me, monkey.",
+    "Four tigers draw his chariot. The ground shakes."
+  ],
+  "light": {
+    "ambient": [
+      0.5,
+      0.42,
+      0.52
+    ],
+    "key": [
+      0.8,
+      0.44,
+      0.3
+    ],
+    "ambientInside": [
+      0.5,
+      0.42,
+      0.52
+    ],
+    "keyInside": [
+      0.8,
+      0.44,
+      0.3
+    ]
+  },
+  "backdrop": {
+    "sky": "sky_war",
+    "sun": false,
+    "layers": [
+      {
+        "image": "clouds_far",
+        "depth": 0.05,
+        "y": 130,
+        "drift": 3
+      },
+      {
+        "image": "lanka_far",
+        "depth": 0.1,
+        "y": 110,
+        "drift": 0
+      }
+    ]
+  },
+  "effects": [
+    "embers",
+    "dust"
+  ],
+  "tiles": [
+    "#                                                #",
+    "#                                                #",
+    "#                                                #",
+    "#                                                #",
+    "#                                                #",
+    "#                                                #",
+    "#                                                #",
+    "#                                                #",
+    "#                                                #",
+    "#                                                #",
+    "#                                                #",
+    "#                                                #",
+    "#                    ========                    #",
+    "#        ======                    ======        #",
+    "#                                                #",
+    "#                                                #",
+    "##################################################",
+    "##################################################",
+    "##################################################",
+    "##################################################",
+    "##################################################",
+    "##################################################"
+  ],
+  "back": [
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  ",
+    "                                                  "
+  ],
+  "entities": [
+    {"type":"decor","x":4,"y":12,"sprite":"column_4"},
+    {"type":"decor","x":17,"y":12,"sprite":"column_4"},
+    {"type":"decor","x":32,"y":12,"sprite":"column_4"},
+    {"type":"decor","x":45,"y":12,"sprite":"column_4"},
+    {"type":"mango","x":11,"y":11},
+    {"type":"mango","x":38,"y":11},
+    {"type":"mango","x":24.5,"y":10},
+    {"type":"checkpoint","x":6,"y":15},
+    {"type":"indrajit","x":36,"y":15,"a":5,"b":46,"id":"indrajit","text":"Get up high when the tigers run. His arrows come in fans.","after":"The chariot breaks. Indrajit falls and lies still."},
+    {"type":"exit","x":46,"y":15,"needs":"indrajit","text":"Not while Indrajit stands."}
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "curse",
+  "title": "The curse",
+  "hero": "child_mighty",
+  "stages": [
+    {
+      "type": "platform",
+      "level": "hermitage",
+      "music": "forest",
+      "title": "The hermitage of the sages"
+    },
+    {
+      "type": "scene",
+      "title": "The curse",
+      "music": "shrine",
+      "ground": "forest_tiles",
+      "sky": "sky_dawn",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 120,
+          "drift": 3
+        },
+        {
+          "image": "forest_far",
+          "depth": 0,
+          "y": 90,
+          "drift": 0
+        },
+        {
+          "image": "forest_near",
+          "depth": 0,
+          "y": 110,
+          "drift": 0
+        }
+      ],
+      "ambient": [
+        0.52,
+        0.46,
+        0.56
+      ],
+      "key": [
+        0.7,
+        0.44,
+        0.3
+      ],
+      "effects": [
+        "leaves",
+        "dust"
+      ],
+      "lines": [
+        "The sages are gentle people. But there is nothing left to pray with.",
+        "SAGE: Child, you have strength without sense. That is no gift.",
+        "SAGE: You will forget your strength. For a long, long time.",
+        "SAGE: Until the day someone reminds you who you are. Then it will all come back.",
+        "HANUMAN: What strength? ... Why is everyone looking at me?"
+      ],
+      "actors": [
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 220,
+          "y": 268
+        },
+        {
+          "sheet": "sage",
+          "image": "stand",
+          "x": 430,
+          "y": 268,
+          "flip": true
+        },
+        {
+          "sheet": "sage",
+          "image": "stand",
+          "x": 500,
+          "y": 268,
+          "flip": true,
+          "tint": [
+            0.9,
+            0.95,
+            1.1
+          ]
+        },
+        {
+          "sheet": "sage",
+          "image": "walk",
+          "x": 640,
+          "y": 268,
+          "toX": 360,
+          "flip": true,
+          "time": 2.2,
+          "until": 1
+        },
+        {
+          "sheet": "sage",
+          "image": "stand",
+          "x": 360,
+          "y": 268,
+          "flip": true,
+          "from": 2
+        },
+        {
+          "sheet": "props",
+          "image": "jar_broken",
+          "x": 290,
+          "y": 270
+        },
+        {
+          "sheet": "props",
+          "image": "robe_broken",
+          "x": 560,
+          "y": 270
+        },
+        {
+          "sheet": "props",
+          "image": "altar_broken",
+          "x": 150,
+          "y": 270
+        },
+        {
+          "sheet": "",
+          "image": "",
+          "x": 220,
+          "y": 250,
+          "glow": "8050ff",
+          "from": 2,
+          "until": 3
+        }
+      ],
+      "cues": [
+        {
+          "line": 2,
+          "sound": "wind",
+          "flash": 0.4,
+          "music": "wonder"
+        },
+        {
+          "line": 3,
+          "sound": "air"
+        }
+      ]
+    },
+    {
+      "type": "platform",
+      "level": "way_home",
+      "music": "wonder",
+      "hero": "child_cursed",
+      "title": "The long way home"
+    },
+    {
+      "type": "end",
+      "music": "shrine",
+      "lines": [
+        "NEXT: THE SUN HAS A STUDENT",
+        "REMEMBERS HIS STRENGTH: NO"
+      ],
+      "effects": [
+        "mist"
+      ],
+      "hero": "child_cursed"
+    }
+  ]
+}

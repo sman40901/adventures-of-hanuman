@@ -1,0 +1,21 @@
+{
+  "id": "kinkara",
+  "sheet": "kinkara",
+  "behaviour": "charger",
+  "hp": 5,
+  "damage": 1,
+  "treasure": 3,
+  "walkSpeed": 30,
+  "attackSpeed": 150,
+  "sight": 230,
+  "warnTime": 0.7,
+  "attackTime": 1.4,
+  "centerY": -42,
+  "hitW": 34,
+  "hitH": 46,
+  "touchW": 30,
+  "touchH": 36,
+  "attackClip": "attack",
+  "warnSound": "snort",
+  "overlooks": true
+}

@@ -59,7 +59,7 @@ namespace Hanuman.Core
                 case "gust": for (int i = 0; i < 40; i++) { float a = i * .32f + t * 7 + o.Seed, r = 6 + i * .65f; f.Rect(o.X + MathX.Cos(a) * r, o.Y + MathX.Sin(a) * r * .7f, 3, 1, i % 3 == 0 ? 0xffffff : 0x8fe8f8); } f.Glow(o.X, o.Y, 34, 0x60d0e8, .5f); f.Light(o.X, o.Y, 90, .4f, 1, 1.1f); break;
                 default: if (o.Wait > 0) { for (int y = 0; y < 316; y += 12) f.Rect(o.X - 1, y + (int)(t * 60) % 12, 3, 4, 0x9ad0ff, .3f + (1 - o.Wait) * .6f); f.Glow(o.X, 0, 40, 0x80c0ff, 1 - o.Wait); } else { Lightning.Draw(f, o.X, -10, o.X, 326, (int)(t * 30), 3); f.Light(o.X, 150, 260, 1.4f, 1.9f, 3, 50); } break;
             }
-            var h = G.Content.Sheet(G.Content.Hero.sheet); if (Landing) { Land(f, h, t, down); return; }
+            var h = G.Content.Sheet(G.Hero.sheet); if (Landing) { Land(f, h, t, down); return; }
             Hold(f, X, Y, t, .35f + Wind * .65f); if (Safe <= 0 || MathX.Mod((int)(Safe * 16), 2) == 0) f.Sprite(h, h.Step("spin", (int)turn), X, Y + 32); G.DrawSparks(f);
         }
         /// <summary>Vayu's arms: wind turning round the child.</summary>

@@ -5,7 +5,7 @@ namespace Hanuman.Core
 {
     /// <summary>
     /// The player is Vayu, the wind, carrying his hurt child. He takes back his breath from every living thing he passes, and the world grows still.
-    /// "goal" says how many breaths, "lines" is said a quarter, half and all the way through. Storm clouds still hurt the child.
+    /// With "wake": true he gives it back, and the world moves again. "goal" says how many breaths, "lines" is said a quarter, half and all the way through. Storm clouds still hurt the child.
     /// </summary>
     [Named("stillness")]
     public sealed class StillnessStage : Stage
@@ -38,7 +38,7 @@ namespace Hanuman.Core
         }
         void StepLife(Life o, float dt)
         {
-            o.X -= (Speed + (o.Storm ? 65 : o.Still ? 0 : 24)) * dt; if (o.X < -90) o.Gone = true; float dx = X - o.X, dy = Y - o.Y + (o.Storm || o.Flies ? 0 : 18);
+            o.X -= (Speed + (o.Storm ? 65 : o.Still != Data.wake ? 0 : 24)) * dt; if (o.X < -90) o.Gone = true; float dx = X - o.X, dy = Y - o.Y + (o.Storm || o.Flies ? 0 : 18);
             if (o.Storm) { if (MathX.Abs(dx) < 58 && MathX.Abs(dy) < 30 && Safe <= 0 && G.Harm(Data.damage)) { Safe = 1.2f; G.Shake = .3f; G.Play("hurt"); } return; }
             if (o.Still || MathX.Len(dx, dy) > Reach) return; o.Breath -= dt * 3.2f; if (G.Random() < dt * 40) G.Burst(o.X + G.Random(-14, 14), o.Y - 16, 1, new[] { 0xe8ffff }, 40, -160);
             if (o.Breath > 0) return; o.Still = true; Taken++; if (Taken % 5 == 0) G.Heal(1); G.Play("air"); G.Burst(o.X, o.Y - 16, 14, new[] { 0xe8ffff, 0x7fd8e8 }, 110, -60);
@@ -47,17 +47,17 @@ namespace Hanuman.Core
 
         public override void Draw(Frame f)
         {
-            float t = G.Time, c = Leaving ? 1 : Calm; f.Ambient = Vec3.Lerp(new Vec3(.8f, .74f, .76f), new Vec3(.42f, .46f, .6f), c); f.Key = Vec3.Lerp(new Vec3(.7f, .5f, .34f), new Vec3(.2f, .24f, .36f), c); f.KeyDir = new Vec3(.7f, -.4f, .55f);
+            float t = G.Time, c = Leaving ? 1 : Calm; if (Data.wake) c = 1 - c; f.Ambient = Vec3.Lerp(new Vec3(.8f, .74f, .76f), new Vec3(.42f, .46f, .6f), c); f.Key = Vec3.Lerp(new Vec3(.7f, .5f, .34f), new Vec3(.2f, .24f, .36f), c); f.KeyDir = new Vec3(.7f, -.4f, .55f);
             f.Sky(Sky("sky_dawn")); if (!Layers(f)) { f.Layer("clouds_far", Travel * .05f, 130); f.Layer("mountains_far", Travel * .12f, 92); f.Layer("forest_far", Travel * .3f, 60); f.Layer("forest_near", Travel * .55f, 60); } EffectsBehind(f);
             int first = MathX.Floor(Travel / 32); for (int i = first; i < first + 22; i++) f.Sprite("forest_tiles", "floor_" + MathX.Mod(i, 4) + "0", i * 32 - Travel, Ground);
             foreach (var o in Lives) if (!o.Storm)
             {
-                var s = G.Content.Sheet(o.Sheet); if (!o.Flies) f.Shadow(o.X, o.Y, 60); f.Sprite(s, s.At(o.Clip, o.Still ? o.Seed : t + o.Seed), o.X, o.Y, true); if (o.Still) f.Dye(new Vec3(.5f, .58f, .72f));
-                else { float a = t * 3 + o.Seed; f.Glow(o.X, o.Y - 18, 34, 0xa8f0ff, .22f + .12f * MathX.Sin(a)); if (o.Breath < 1) for (int i = 0; i < 12; i++) { float k = (i / 12f + t * 2) % 1; f.Rect(MathX.Lerp(o.X, X, k), MathX.Lerp(o.Y - 18, Y, k) + MathX.Sin(k * 9 + t * 8) * 6, 3, 2, 0xe8ffff); } }
+                var s = G.Content.Sheet(o.Sheet); if (!o.Flies) f.Shadow(o.X, o.Y, 60); f.Sprite(s, s.At(o.Clip, o.Still != Data.wake ? o.Seed : t + o.Seed), o.X, o.Y, true); if (o.Still && !Data.wake) f.Dye(new Vec3(.5f, .58f, .72f));
+                if (Data.wake && !o.Still) f.Dye(new Vec3(.5f, .58f, .72f)); if (!o.Still) { float a = t * 3 + o.Seed; f.Glow(o.X, o.Y - 18, 34, 0xa8f0ff, .22f + .12f * MathX.Sin(a)); if (o.Breath < 1) for (int i = 0; i < 12; i++) { float k = (i / 12f + t * 2) % 1; f.Rect(MathX.Lerp(o.X, X, k), MathX.Lerp(o.Y - 18, Y, k) + MathX.Sin(k * 9 + t * 8) * 6, 3, 2, 0xe8ffff); } }
             }
             foreach (var o in Lives) if (o.Storm) { f.Sprite("clouds", "storm_" + o.Look, o.X, o.Y); if (MathX.Sin(t * 5 + o.Seed) > .6f) { Lightning.Draw(f, o.X - 10, o.Y + 14, o.X + 4, o.Y + 46, (int)(t * 14)); f.Light(o.X, o.Y + 10, 100, .8f, 1.1f, 2); } }
             for (int j = -3; j <= 3; j++) for (int i = 0; i < 26; i++) { if (MathX.Mod(i + j * 3 + (int)(t * 16), 9) > 5 - Math.Abs(j)) continue; f.Rect(X - 30 - i * 5, Y + 6 + MathX.Sin(i * .22f - t * 6) * 9 + j * 6, 5, Math.Abs(j) < 2 ? 2 : 1, j % 2 != 0 ? 0x7fd8e8 : 0xe8ffff, 1 - i / 28f); }
-            FallStage.Hold(f, X, Y, t, 1); if (Safe <= 0 || MathX.Mod((int)(Safe * 16), 2) == 0) { f.Sprite("hanuman_asleep", "lie", X, Y + 14 + MathX.Sin(t * 2.2f) * 3); }
+            FallStage.Hold(f, X, Y, t, 1); if (Safe <= 0 || MathX.Mod((int)(Safe * 16), 2) == 0) { if (Data.wake) f.Clip(G.Hero.sheet, "fly", t, X, Y + 32); else f.Sprite("hanuman_asleep", "lie", X, Y + 14 + MathX.Sin(t * 2.2f) * 3); }
             G.DrawSparks(f); f.Tint = Vec3.Lerp(Vec3.One, new Vec3(.8f, .88f, 1.02f), c); f.Fade = MathX.Clamp((leave - 4.2f) * 1.4f);
         }
     }

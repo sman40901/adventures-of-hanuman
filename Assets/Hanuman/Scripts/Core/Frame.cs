@@ -38,6 +38,13 @@ namespace Hanuman.Core
         public void Clip(string sheet, string clip, float time, float x, float y, bool flip = false) { var s = db.Sheet(sheet); Sprite(s, s.At(clip, time), x, y, flip); }
         /// <summary>Colours the picture added last. Below 1 darkens.</summary>
         public void Dye(Vec3 c, float alpha = 1) { if (Sprites.Count == 0) return; var s = Sprites[Sprites.Count - 1]; s.R *= c.X; s.G *= c.Y; s.B *= c.Z; s.A *= alpha; Sprites[Sprites.Count - 1] = s; }
+        /// <summary>Makes the picture added last larger or smaller around a point.</summary>
+        public void Scale(float k, float x, float y) { if (Sprites.Count == 0 || k == 1) return; var s = Sprites[Sprites.Count - 1]; s.X = Snap(x + (s.X - x) * k); s.Y = Snap(y + (s.Y - y) * k); s.W *= k; s.H *= k; Sprites[Sprites.Count - 1] = s; }
+        /// <summary>An arrow in flight, pointing where it goes.</summary>
+        public void Arrow(float x, float y, float vx, float vy, int rgb = 0xffe0a0)
+        {
+            float l = MathX.Len(vx, vy); if (l < 1) return; vx /= l; vy /= l; Glow(x, y, 12, rgb, .4f); for (int i = 0; i < 15; i++) Rect(x - vx * i * 2, y - vy * i * 2, 2, 2, i < 3 ? 0xffffff : i > 11 ? 0xb03020 : rgb);
+        }
         public void Rect(float x, float y, float w, float h, int rgb, float alpha = 1)
         {
             Stretch("pixel", MathX.Round(x), MathX.Round(y), MathX.Round(w), MathX.Round(h), rgb, alpha, false);

@@ -1,0 +1,150 @@
+{
+  "id": "student",
+  "title": "The Sun's student",
+  "stages": [
+    {
+      "type": "scene",
+      "title": "A teacher for Hanuman",
+      "music": "shrine",
+      "ground": "forest_tiles",
+      "sky": "sky_day",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 120,
+          "drift": 4
+        },
+        {
+          "image": "mountains_far",
+          "depth": 0,
+          "y": 92,
+          "drift": 0
+        }
+      ],
+      "ambient": [
+        0.6,
+        0.58,
+        0.6
+      ],
+      "key": [
+        0.8,
+        0.6,
+        0.4
+      ],
+      "effects": [
+        "dust"
+      ],
+      "lines": [
+        "Years pass. The child who broke things now asks questions.",
+        "ANJANA: The Sun sees everything there is. He promised to teach you, once.",
+        "HANUMAN: But he never stands still!",
+        "ANJANA: Then neither will you."
+      ],
+      "actors": [
+        {
+          "sheet": "hero",
+          "image": "idle",
+          "x": 270,
+          "y": 268
+        },
+        {
+          "sheet": "anjana",
+          "image": "walk_0",
+          "x": 370,
+          "y": 268,
+          "flip": true
+        }
+      ]
+    },
+    {
+      "type": "lesson",
+      "title": "The Sun's lesson",
+      "music": "flight",
+      "goal": 8,
+      "difficulty": 1,
+      "text": "SURYA: I cannot stop for you. Fly before me, face me, and say after me.",
+      "lines": [
+        "The mountain of sunrise is far behind them now.",
+        "SURYA: Grammar, at noon. You do not even blink.",
+        "SURYA: No one has ever asked me so many good questions.",
+        "SURYA: That was the last verse. There is nothing more I can teach you."
+      ]
+    },
+    {
+      "type": "scene",
+      "title": "The gift for the teacher",
+      "music": "wonder",
+      "sky": "sky_high",
+      "layers": [
+        {
+          "image": "clouds_far",
+          "depth": 0,
+          "y": 190,
+          "drift": 8
+        },
+        {
+          "image": "mountains_far",
+          "depth": 0,
+          "y": 170,
+          "drift": 0
+        },
+        {
+          "image": "clouds_near",
+          "depth": 0,
+          "y": 250,
+          "drift": 14
+        }
+      ],
+      "ambient": [
+        0.6,
+        0.44,
+        0.5
+      ],
+      "key": [
+        1,
+        0.6,
+        0.34
+      ],
+      "hero": "adult",
+      "effects": [
+        "embers"
+      ],
+      "lines": [
+        "The sun goes down behind the mountain of sunset. The boy has grown.",
+        "HANUMAN: What can I give you, teacher?",
+        "SURYA: Go to my son Sugriva. He has lost his kingdom. Be a friend to him.",
+        "HANUMAN: Then I will be his friend."
+      ],
+      "actors": [
+        {
+          "sheet": "surya",
+          "image": "stand",
+          "x": 450,
+          "y": 230,
+          "sway": 4,
+          "glow": "ffb040"
+        },
+        {
+          "sheet": "hero",
+          "image": "fly",
+          "x": 190,
+          "y": 200,
+          "sway": 5
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "music": "shrine",
+      "lines": [
+        "NEXT: RAMA, AND THE LEAP TO LANKA",
+        "STILL ASKING QUESTIONS: YES"
+      ],
+      "effects": [
+        "mist"
+      ],
+      "hero": "adult"
+    }
+  ]
+}

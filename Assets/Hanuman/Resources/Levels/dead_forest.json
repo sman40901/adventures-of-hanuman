@@ -1,0 +1,167 @@
+{
+  "id": "dead_forest",
+  "title": "The dead forest",
+  "tileset": "forest_tiles",
+  "spawnX": 2,
+  "spawnY": 17,
+  "tint": [
+    0.84,
+    0.6,
+    0.5
+  ],
+  "intro": [
+    "They have one month. Angada, Jambavan and Hanuman lead the search in the south.",
+    "Here nothing lives. A sage lost his son in this wood, and cursed it.",
+    "ANGADA: No fruit, no water, no birds. Stay close, all of you."
+  ],
+  "spikeText": "Dry thorns, as hard as iron.",
+  "light": {
+    "ambient": [
+      0.46,
+      0.46,
+      0.56
+    ],
+    "key": [
+      0.5,
+      0.44,
+      0.46
+    ],
+    "ambientInside": [
+      0.46,
+      0.46,
+      0.56
+    ],
+    "keyInside": [
+      0.5,
+      0.44,
+      0.46
+    ]
+  },
+  "backdrop": {
+    "sky": "sky_high",
+    "sun": false,
+    "layers": [
+      {
+        "image": "clouds_far",
+        "depth": 0.04,
+        "y": 120,
+        "drift": 2
+      },
+      {
+        "image": "mountains_far",
+        "depth": 0.06,
+        "y": 100,
+        "drift": 0
+      },
+      {
+        "image": "forest_far",
+        "depth": 0.12,
+        "y": 90,
+        "drift": 0
+      },
+      {
+        "image": "forest_near",
+        "depth": 0.2,
+        "y": 110,
+        "drift": 0
+      }
+    ]
+  },
+  "effects": [
+    "mist",
+    "dust"
+  ],
+  "tiles": [
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                        =====                                                               ",
+    "                                            =====                       =====     =====     ",
+    "                                                     ###                                    ",
+    "                     ##############  ==              ###   ########                         ",
+    "##################   ##############      ###############   #################################",
+    "##################   ##############      ###############   #################################",
+    "##################^^^##############^^^^^^###############^^^#################################",
+    "############################################################################################",
+    "############################################################################################",
+    "############################################################################################"
+  ],
+  "back": [
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            ",
+    "                                                                                            "
+  ],
+  "entities": [
+    {"type":"decor","x":7,"y":18,"sprite":"forest_trees/sal"},
+    {"type":"decor","x":26,"y":17,"sprite":"forest_trees/banyan"},
+    {"type":"decor","x":46,"y":18,"sprite":"forest_trees/sal"},
+    {"type":"decor","x":62,"y":17,"sprite":"forest_trees/sal"},
+    {"type":"decor","x":70,"y":18,"sprite":"forest_trees/banyan"},
+    {"type":"decor","x":88,"y":18,"sprite":"forest_trees/sal"},
+    {"type":"decor","x":4,"y":18,"sprite":"stump"},
+    {"type":"decor","x":12,"y":18,"sprite":"boulder"},
+    {"type":"decor","x":23,"y":17,"sprite":"log"},
+    {"type":"decor","x":33,"y":17,"sprite":"stump"},
+    {"type":"decor","x":50,"y":18,"sprite":"termite_mound"},
+    {"type":"decor","x":60,"y":17,"sprite":"boulder"},
+    {"type":"decor","x":79,"y":18,"sprite":"stump"},
+    {"type":"friend","x":9,"y":17,"sprite":"jambavan/stand","text":"JAMBAVAN: My old bones say something is waiting here."},
+    {"type":"sign","x":22,"y":16,"text":"Hold DOWN to be as small as a cat. Let go to be yourself again."},
+    {"type":"sign","x":42,"y":17,"text":"Footprints. Each one as long as a man."},
+    {"type":"friend","x":68,"y":17,"sprite":"vanara/stand","text":"ANGADA: There! Big as a hill! Is that Ravana himself?"},
+    {"type":"cobra","x":30,"y":16,"a":26,"b":33},
+    {"type":"cobra","x":49,"y":17,"a":45,"b":51},
+    {"type":"vulture","x":38,"y":11},
+    {"type":"vulture","x":57,"y":11},
+    {"type":"gem","x":25,"y":12.4},
+    {"type":"gem","x":27,"y":12.4},
+    {"type":"gem","x":45,"y":13.4},
+    {"type":"gem","x":47,"y":13.4},
+    {"type":"gem","x":37.5,"y":15},
+    {"type":"mango","x":14,"y":16},
+    {"type":"mango","x":64,"y":15.4},
+    {"type":"mango","x":84,"y":13.4},
+    {"type":"ruby","x":46,"y":13},
+    {"type":"gem","x":43,"y":16},
+    {"type":"gem","x":44,"y":16},
+    {"type":"gem","x":61,"y":16},
+    {"type":"checkpoint","x":22,"y":16},
+    {"type":"checkpoint","x":60,"y":16},
+    {"type":"checkpoint","x":42,"y":17},
+    {"type":"checkpoint","x":67.5,"y":17},
+    {"type":"forest_demon","x":82,"y":17,"a":73,"b":90,"id":"demon","text":"A demon, big as a hill! Jump away as he rushes, then strike while he rests.","after":"It was not Ravana. Only a hungry demon in a dead wood. The search goes on."},
+    {"type":"exit","x":90,"y":17,"needs":"demon","text":"The demon bars the way."}
+  ]
+}

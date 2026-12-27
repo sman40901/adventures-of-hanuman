@@ -14,12 +14,15 @@ namespace Hanuman.Core
         public readonly HashSet<string> Signals = new HashSet<string>(); public readonly Dictionary<string, string> Items = new Dictionary<string, string>();
         public EntityData Checkpoint; public string LeverHint; public float CamX, CamY;
         protected override List<string> EffectNames => Data.effects.Count > 0 ? Data.effects : Level.effects; public override float ViewX => CamX; public override float ViewY => CamY;
+        /// <summary>The wave being fought, or -1 before the first.</summary>
+        public int Wave { get; private set; } = -1; bool WavesOver => Level.waves.Count == 0 || Signals.Contains("waves"); float waveWait; readonly List<Foe> wave = new List<Foe>();
+        public override float Meter(out int dark, out int light) { dark = 0x7a1420; light = 0xff5a40; foreach (var e in Entities) if (e is Foe b && b.Stats.boss && !b.Defeated && !b.Beaten && MathX.Abs(b.X - Hero.X) < 420 && MathX.Abs(b.Y - Hero.Y) < 260) return b.Health; return -1; }
         TileSkin skin; float inside, introTime; int line;
 
         protected override void Enter()
         {
             Level = G.Content.Level(Data.level); Map = new TileMap(Level); Skin = G.Content.Sheet(Level.tileset); skin = new TileSkin(Map, Skin, Level.entities.Where(e => e.type == "decor"), G.Content.Picture);
-            Signals.Clear(); Items.Clear(); G.Bag.Clear(); Entities.Clear(); Checkpoint = null; LeverHint = null; foreach (var d in Level.entities) Add(d); line = 0; introTime = 0; Place(Level.spawnX, Level.spawnY); if (Level.intro.Count > 0) G.Say(Level.intro[0]);
+            beaten.Clear(); Signals.Clear(); Items.Clear(); G.Bag.Clear(); Entities.Clear(); skin.Tint = Level.tint != null && Level.tint.Length > 2 ? Rgb(Level.tint) : Vec3.One; Checkpoint = null; LeverHint = null; Wave = -1; waveWait = 0; wave.Clear(); foreach (var d in Level.entities) Add(d); line = 0; introTime = 0; Place(Level.spawnX, Level.spawnY); if (Level.intro.Count > 0) G.Say(Level.intro[0]);
         }
         /// <summary>Puts a new thing in the level while it runs.</summary>
         public Entity Add(EntityData d)
@@ -27,7 +30,7 @@ namespace Hanuman.Core
             Entity e = G.Content.Foes.TryGetValue(d.type ?? "", out var foe) ? new Foe(foe, G.Content) : Registry.Entities.Make(d.type); e.Data = d; e.Spawn(this); if (!e.Gone) Entities.Add(e); return e;
         }
         void Place(float x, float y) => Stand(x * Tile.Size + 16, (y + 1) * Tile.Size);
-        void Stand(float x, float y) { Hero = new Hero(G.Content.Hero, G.Content.Sheet(G.Content.Hero.sheet), x, y); Shots.Clear(); Bolts.Clear(); Follow(1000); inside = Map.Back(TileMap.Cell(Hero.X), TileMap.Cell(Hero.Y - 30)) != Tile.Empty ? 1 : 0; }
+        void Stand(float x, float y) { Hero = new Hero(G.Hero, G.Content.Sheet(G.Hero.sheet), x, y); Shots.Clear(); Bolts.Clear(); Follow(1000); inside = Map.Back(TileMap.Cell(Hero.X), TileMap.Cell(Hero.Y - 30)) != Tile.Empty ? 1 : 0; }
         // Doors opened and things collected stay so; creatures come back, except right beside him.
         public override void Retry()
         {
@@ -35,8 +38,8 @@ namespace Hanuman.Core
         }
         void Wake()
         {
-            Entities.RemoveAll(e => e is Foe);
-            foreach (var d in Level.entities) if (G.Content.Foes.ContainsKey(d.type ?? "")) { var e = Add(d); if (MathX.Abs(e.X - Hero.X) < 130 && MathX.Abs(e.Y - Hero.Y) < 100) Entities.Remove(e); }
+            Entities.RemoveAll(e => e is Foe); wave.Clear(); if (Wave >= 0 && !WavesOver) { Wave--; waveWait = 1.6f; } var over = beaten;
+            foreach (var d in Level.entities) if (G.Content.Foes.ContainsKey(d.type ?? "") && !(d.id != null && over.Contains(d.id))) { var e = Add(d); if (MathX.Abs(e.X - Hero.X) < 130 && MathX.Abs(e.Y - Hero.Y) < 100) Entities.Remove(e); }
         }
 
         // A save names things by kind and cell, so it still fits after other things were added to the level.
@@ -45,14 +48,23 @@ namespace Hanuman.Core
         {
             if (Talking) return; s.used = true; s.x = Hero.FirmX; s.y = Hero.FirmY; s.dir = Hero.Dir; s.checkpoint = Checkpoint != null ? Key(Checkpoint) : ""; s.leverHint = LeverHint ?? "";
             var here = new HashSet<string>(Entities.Select(e => Key(e.Data))); s.gone.AddRange(Level.entities.Where(d => d.type != "decor" && !G.Content.Foes.ContainsKey(d.type ?? "")).Select(Key).Where(k => !here.Contains(k)));
-            s.on.AddRange(Entities.Where(e => e.On).Select(e => Key(e.Data))); s.signals.AddRange(Signals); s.bag.AddRange(G.Bag); foreach (var i in Items) s.items.Add(new ItemSave { id = i.Key, picture = i.Value });
+            s.on.AddRange(Entities.Where(e => e.On).Select(e => Key(e.Data))); s.signals.AddRange(Signals); s.progress = WavesOver ? 0 : Wave + 1; s.bag.AddRange(G.Bag); foreach (var i in Items) s.items.Add(new ItemSave { id = i.Key, picture = i.Value });
         }
         public override void Restore(StageSave s)
         {
             line = Level.intro.Count; Entities.RemoveAll(e => s.gone.Contains(Key(e.Data))); foreach (var e in Entities) if (s.on.Contains(Key(e.Data))) e.On = true;
-            Signals.UnionWith(s.signals); foreach (var i in s.items) Items[i.id] = i.picture; G.Bag.AddRange(s.bag); Checkpoint = Level.entities.Find(d => Key(d) == s.checkpoint); LeverHint = s.leverHint.Length > 0 ? s.leverHint : null;
+            Signals.UnionWith(s.signals); beaten.UnionWith(s.signals); Wave = MathX.Clamp((int)s.progress - 1, -1, Level.waves.Count - 1); foreach (var i in s.items) Items[i.id] = i.picture; G.Bag.AddRange(s.bag); Checkpoint = Level.entities.Find(d => Key(d) == s.checkpoint); LeverHint = s.leverHint.Length > 0 ? s.leverHint : null;
             // If the level was rebuilt since and he would stand in stone or in the air, the checkpoint will do.
             if (Map.SolidPixel(s.x, s.y + 2) && !Map.SolidPixel(s.x, s.y - 4) && !Map.SolidPixel(s.x, s.y - 40)) Stand(s.x, s.y); else Place(Checkpoint?.x ?? Level.spawnX, Checkpoint?.y ?? Level.spawnY); Hero.Dir = s.dir < 0 ? -1 : 1; Follow(1000); Wake(); G.Say(Level.title);
+        }
+        readonly HashSet<string> beaten = new HashSet<string>();
+        /// <summary>Called when an enemy is beaten. One with an id gives a signal and does not come back.</summary>
+        public void Beaten(Foe e) { if (!string.IsNullOrEmpty(e.Data?.id)) { Signals.Add(e.Data.id); beaten.Add(e.Data.id); } G.Say(e.Data?.after); if (e.Stats.boss) { G.Shake = .6f; G.Flash = .4f; G.Play("roar"); } }
+        void StepWaves(float dt)
+        {
+            if (WavesOver || Hero.X < Level.waveFrom * Tile.Size && Wave < 0) return; if (Wave >= 0 && wave.Any(e => !e.Gone && !e.Defeated && !e.Beaten)) return;
+            if (Wave >= 0 && wave.Count > 0) { wave.Clear(); waveWait = 1.8f; if (Wave + 1 >= Level.waves.Count) { Signals.Add("waves"); G.Heal(2); G.Play("gate"); return; } G.Heal(1); }
+            waveWait -= dt; if (waveWait > 0) return; Wave++; var next = Level.waves[Wave]; if (!string.IsNullOrEmpty(next.music)) G.Music = next.music; G.Say(next.text); foreach (var d in next.foes) if (Add(d) is Foe f) { wave.Add(f); G.Burst(f.X, f.CenterY, 14, GameContext.Dust, 120); }
         }
         public void Finish() => Done = true;
         public bool Blocked(float x, float y) { foreach (var e in Entities) if (e.Blocks(x, y)) return true; return false; }
@@ -60,12 +72,12 @@ namespace Hanuman.Core
 
         public override void Step(Intent input, float dt)
         {
-            if (Talking) { introTime += dt; foreach (var e in Entities) e.Age += dt; if (input.Any && introTime > .3f) { introTime = 0; line++; if (Talking) G.Say(Level.intro[line]); else G.Say(G.Touch ? "Stick to run and climb. JUMP. HIT throws stones." : "Arrows run and climb. SPACE jumps. X throws stones."); } return; }
+            if (Talking) { introTime += dt; foreach (var e in Entities) e.Age += dt; if (input.Any && introTime > .3f) { introTime = 0; line++; if (Talking) G.Say(Level.intro[line]); else G.Say(G.Touch ? "Stick to run and climb. JUMP. HIT throws stones." : G.Hero.shrinks ? "SPACE jumps, X throws. Hold DOWN to be as small as a cat." : "Arrows run and climb. SPACE jumps. X throws stones."); } return; }
             G.PlayTime += dt; Hero.Step(this, input, dt);
             for (int i = 0; i < Entities.Count; i++) { var e = Entities[i]; e.Age += dt; e.Step(this, dt); }
             foreach (var s in Shots) { Fly(s, dt, GameContext.Stone, "chip"); if (!s.Gone) foreach (var b in Bolts) if (!b.Gone && MathX.Len(b.X - s.X, b.Y - s.Y) < 14) { b.Gone = s.Gone = true; G.Burst(b.X, b.Y, 10, GameContext.Fire, 110, 0); } if (!s.Gone) foreach (var e in Entities) if (e.Struck(this, s)) { s.Gone = true; break; } }
-            foreach (var b in Bolts) { Fly(b, dt, GameContext.Fire, null); if (!b.Gone && MathX.Abs(b.X - Hero.X) < 13 && b.Y > Hero.Y - 54 && b.Y < Hero.Y) { if (Hero.Safe <= 0) b.Gone = true; Hero.Hurt(this, MathX.Sign(b.Vx), b.Damage); } }
-            Entities.RemoveAll(e => e.Gone); Shots.RemoveAll(s => s.Gone); Bolts.RemoveAll(s => s.Gone); Follow(dt);
+            foreach (var b in Bolts) { Fly(b, dt, GameContext.Fire, null); if (!b.Gone && MathX.Abs(b.X - Hero.X) < 13 && b.Y > Hero.Top && b.Y < Hero.Y) { if (Hero.Safe <= 0) b.Gone = true; Hero.Hurt(this, MathX.Sign(b.Vx), b.Damage); } }
+            StepWaves(dt); Entities.RemoveAll(e => e.Gone); Shots.RemoveAll(s => s.Gone); Bolts.RemoveAll(s => s.Gone); Follow(dt);
         }
         void Fly(Shot s, float dt, int[] sparks, string sound)
         {
@@ -88,12 +100,12 @@ namespace Hanuman.Core
             skin.DrawBack(f, cx, cy); foreach (var e in Entities) if (e.Behind && Visible(e, cx, cy)) e.Draw(f, this, e.X - cx, e.Y - cy);
             EffectsBehind(f); skin.DrawFront(f, cx, cy); foreach (var e in Entities) if (!e.Behind && Visible(e, cx, cy)) e.Draw(f, this, e.X - cx, e.Y - cy);
             DrawHero(f, cx, cy); var stone = G.Content.Sheet("items");
-            foreach (var s in Shots) f.Sprite(stone, stone.At(s.Clip, s.Spin), s.X - cx, s.Y - cy);
-            foreach (var s in Bolts) { f.Glow(s.X - cx, s.Y - cy, 30, 0xff6a18, .55f); f.Clip("fx", s.Clip, s.Spin, s.X - cx, s.Y - cy, s.Vx > 0); f.Light(s.X - cx, s.Y - cy, 90, 1.5f, .7f, .25f); }
+            foreach (var s in Shots) if (s.Clip == "arrow") f.Arrow(s.X - cx, s.Y - cy, s.Vx, s.Vy); else f.Sprite(stone, stone.At(s.Clip, s.Spin), s.X - cx, s.Y - cy);
+            foreach (var s in Bolts) if (s.Clip == "arrow") f.Arrow(s.X - cx, s.Y - cy, s.Vx, s.Vy, 0xff9a50); else { f.Glow(s.X - cx, s.Y - cy, 30, 0xff6a18, .55f); f.Clip("fx", s.Clip, s.Spin, s.X - cx, s.Y - cy, s.Vx > 0); f.Light(s.X - cx, s.Y - cy, 90, 1.5f, .7f, .25f); }
             G.DrawSparks(f, cx, cy); if (Talking && introTime > 1 && G.Time % 1 < .7f) f.Text(G.Touch ? "TAP" : "SPACE", 628, 298, 0xffffff, 1);
         }
         static Vec3 Rgb(float[] c) => new Vec3(c[0], c[1], c[2]);
-        protected virtual void DrawHero(Frame f, int cx, int cy) => Hero.Draw(f, Hero.X - cx, Hero.Y - cy, G.Time);
+        protected virtual void DrawHero(Frame f, int cx, int cy) { Hero.Draw(f, Hero.X - cx, Hero.Y - cy, G.Time, G.Content.Picture(G.Hero.rider)); if (Level.heroLight > 0) f.Light(Hero.X - cx, Hero.Middle - cy, Level.heroLight, .95f, .8f, .6f, 40); }
         static bool Visible(Entity e, int cx, int cy) => e.X > cx - 130 && e.X < cx + Frame.Width + 130 && e.Y > cy - 160 && e.Y < cy + Frame.Height + 130;
     }
 }

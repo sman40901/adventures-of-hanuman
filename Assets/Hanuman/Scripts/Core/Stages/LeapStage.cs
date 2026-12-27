@@ -20,6 +20,6 @@ namespace Hanuman.Core
             if (leapt) { Hero.X += 200 * dt; Hero.Y -= (150 + (Time - 6.2f) * 260) * dt; } Done = Time > 7.9f;
         }
         public override void Draw(Frame f) { base.Draw(f); f.Fade = MathX.Clamp((Time - 7.2f) * 2); }
-        protected override void DrawHero(Frame f, int cx, int cy) { if (leapt) f.Clip(G.Content.Hero.sheet, "fly", G.Time, Hero.X - cx, Hero.Y - cy); else base.DrawHero(f, cx, cy); }
+        protected override void DrawHero(Frame f, int cx, int cy) { if (leapt) f.Clip(G.Hero.sheet, "fly", G.Time, Hero.X - cx, Hero.Y - cy); else base.DrawHero(f, cx, cy); }
     }
 }

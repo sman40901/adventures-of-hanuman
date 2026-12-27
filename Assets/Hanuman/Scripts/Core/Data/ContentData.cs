@@ -53,11 +53,19 @@ namespace Hanuman.Core
         public List<string> effects = new List<string>();
         /// <summary>The daylight of this level.</summary>
         public LightData light = new LightData();
+        /// <summary>Colours the stone, the ground and the plants of the tileset, so that one tileset serves several places. Can be left out.</summary>
+        public float[] tint;
         /// <summary>Said when Hanuman lands on spikes.</summary>
         public string spikeText = "The old spikes are still sharp.";
         /// <summary>Strength lost to spikes and fire mouths.</summary>
         public int hazardDamage = 1;
+        /// <summary>How far Hanuman himself lights a dark level. 0 is not at all.</summary>
+        public float heroLight;
+        /// <summary>Groups of enemies that come one after another once he passes column "waveFrom". When the last one is beaten the signal "waves" is given, for a barrier or an exit that "needs" it.</summary>
+        public List<WaveData> waves = new List<WaveData>(); public float waveFrom;
     }
+    /// <summary>One group of enemies. "text" is said as it comes.</summary>
+    [Serializable] public class WaveData { public string text, music; public List<EntityData> foes = new List<EntityData>(); }
     /// <summary>Daylight as red, green, blue from 0 to about 1. ambient comes from everywhere, key from the low sun. The second pair is for places with a back wall.</summary>
     [Serializable] public class LightData { public float[] ambient = { .62f, .52f, .62f }, key = { .72f, .46f, .3f }, ambientInside = { .36f, .35f, .5f }, keyInside = { .1f, .07f, .1f }; }
     [Serializable] public class BackdropData
@@ -74,6 +82,8 @@ namespace Hanuman.Core
     [Serializable] public class EntityData
     {
         public string type, id, sprite, needs, text;
+        /// <summary>Said when it is over: a boss beaten, the last thing of a group broken or lit.</summary>
+        public string after;
         public float x, y, a, b; public int w, h;
     }
 
@@ -88,21 +98,29 @@ namespace Hanuman.Core
         public float centerY = -18, hitW = 24, hitH = 24, touchW = 24, touchH = 32;
         public string walkClip = "walk", attackClip = "walk", warnSound = "snort", projectile = "fire";
         public float projectileSpeed = 150;
+        /// <summary>For champions: arrows in one volley (0 throws none), how far apart they fan out, and whether it leaps.</summary>
+        public int shots; public float fan = .22f; public bool leaps;
+        /// <summary>boss: shows its strength in the panel. overlooks: does not notice Hanuman while he is small. downClip: a picture it keeps when beaten, instead of falling away.</summary>
+        public bool boss, overlooks; public string downClip;
+        /// <summary>Drawn larger or smaller, and coloured, so that one sheet serves several enemies.</summary>
+        public float size = 1; public float[] tint = { 1, 1, 1 };
     }
 
-    /// <summary>Config/hero.json: how Hanuman moves and throws, in pixels and seconds.</summary>
+    /// <summary>Config/hero.json and Heroes/*.json: how Hanuman moves and throws, in pixels and seconds. A chapter or a stage names the one it wants under "hero"; without a name it is Config/hero.json.</summary>
     [Serializable] public class HeroData
     {
         public string sheet = "hero"; public int strength = 6, damage = 1, maxStones = 3;
         public float runSpeed = 112, groundAccel = 900, airAccel = 420, jumpSpeed = 345, gravity = 800, shortHop = 900, maxFall = 420, climbSpeed = 78;
         public float throwSpeed = 290, throwTime = .34f, stoneGravity = 260, coyoteTime = .09f, jumpBuffer = .12f, safeTime = 1.2f;
+        /// <summary>shrinks: DOWN makes him as small as a cat. rider: a picture, written sheet/name, that sits on his shoulders and shoots for him. shot: "stone" or "arrow". burning: his tail is on fire.</summary>
+        public bool shrinks, burning; public string rider, shot = "stone"; public float riderX, riderY = -46;
     }
 
     /// <summary>Chapters/*.json: the running order. Files play in name order.</summary>
-    [Serializable] public class ChapterData { public string id, title; public List<StageData> stages = new List<StageData>(); }
+    [Serializable] public class ChapterData { public string id, title, hero; public List<StageData> stages = new List<StageData>(); }
     [Serializable] public class StageData
     {
-        public string type, id, music, level, text;
+        public string type, id, music, level, text, hero;
         public List<string> lines = new List<string>(), effects = new List<string>();
         /// <summary>For stages without a level: another sky and other backdrop layers than the stage's own. For flights: who waits at the end.</summary>
         public string sky, boss = "rahu"; public List<ParallaxData> layers = new List<ParallaxData>();
@@ -113,7 +131,21 @@ namespace Hanuman.Core
         public int goal = 16;
         /// <summary>Strength lost to anything that hits him in a flight, and the name shown for a saved game.</summary>
         public int damage = 1; public string title;
+        /// <summary>For flights. hazards: what comes at him ("fire", "spark", "storm", "arrow", "orb"); empty is the usual mix. carry: a picture he holds over his head. night: moonlight.</summary>
+        public List<string> hazards = new List<string>(); public string carry; public bool night;
+        /// <summary>For "stillness": true gives the breath back instead of taking it.</summary>
+        public bool wake;
+        /// <summary>For "scene": who stands where, what happens at which line, and the ground and light.</summary>
+        public List<ActorData> actors = new List<ActorData>(); public List<CueData> cues = new List<CueData>(); public string ground; public float groundY = 268; public float[] ambient, key;
+        /// <summary>For "gifts": the gods in order.</summary>
+        public List<GiftData> gifts = new List<GiftData>();
     }
+    /// <summary>Someone or something in a scene. sheet "hero" is Hanuman as he is now. It is there from line "from" to line "until" (-1 is to the end) and walks from x, y to toX, toY if they are given.</summary>
+    [Serializable] public class ActorData { public string sheet, image, glow; public float x, y = 268, toX = -1, toY = -1, size = 1, time = 1.6f, sway; public int from, until = -1; public bool flip; public float[] tint; }
+    /// <summary>What happens as a line of a scene begins.</summary>
+    [Serializable] public class CueData { public int line; public string sound, music; public float flash, shake; }
+    /// <summary>A god's gift: his power rains down until the child has the gift, then it cannot hurt him any more.</summary>
+    [Serializable] public class GiftData { public string text, after, hazard = "spark", colour = "ffd040"; public float time = 7; }
 
     /// <summary>Config/game.json: which looks exist, which one is on, and what is swapped for what.</summary>
     [Serializable] public class GameData
@@ -141,7 +173,10 @@ namespace Hanuman.Core
         public readonly Dictionary<string, LevelData> Levels = new Dictionary<string, LevelData>();
         public readonly Dictionary<string, FoeData> Foes = new Dictionary<string, FoeData>();
         public readonly List<ChapterData> Chapters = new List<ChapterData>();
-        public HeroData Hero = new HeroData(); public GameData Game = new GameData(); public LookData Look = new LookData(); public MenuData Menu = new MenuData(); public PowersData Powers = new PowersData();
+        public HeroData Hero = new HeroData(); public readonly Dictionary<string, HeroData> Heroes = new Dictionary<string, HeroData>();
+        /// <summary>Hanuman as a chapter or stage names him, or the usual one.</summary>
+        public HeroData HeroOf(string id) => string.IsNullOrEmpty(id) ? Hero : Heroes.TryGetValue(id, out var h) ? h : throw new ContentException($"No hero called '{id}'. Put {id}.json in Resources/Heroes.");
+        public GameData Game = new GameData(); public LookData Look = new LookData(); public MenuData Menu = new MenuData(); public PowersData Powers = new PowersData();
         /// <summary>Which file each name leads to after packs and swaps. Whoever draws and plays sound looks files up here.</summary>
         public readonly Dictionary<string, string> Pictures = new Dictionary<string, string>(), Normals = new Dictionary<string, string>(), Sfx = new Dictionary<string, string>(), Music = new Dictionary<string, string>();
         /// <summary>Mistakes found while putting packs and swaps together.</summary>

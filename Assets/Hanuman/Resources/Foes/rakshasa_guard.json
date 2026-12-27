@@ -1,0 +1,21 @@
+{
+  "id": "rakshasa_guard",
+  "sheet": "rakshasa_guard",
+  "behaviour": "charger",
+  "hp": 3,
+  "damage": 1,
+  "treasure": 2,
+  "walkSpeed": 34,
+  "attackSpeed": 175,
+  "sight": 200,
+  "warnTime": 0.6,
+  "attackTime": 1.1,
+  "centerY": -38,
+  "hitW": 26,
+  "hitH": 42,
+  "touchW": 24,
+  "touchH": 34,
+  "attackClip": "attack",
+  "warnSound": "growl",
+  "overlooks": true
+}

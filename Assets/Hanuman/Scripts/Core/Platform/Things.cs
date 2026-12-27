@@ -82,8 +82,11 @@ namespace Hanuman.Core
 
     /// <summary>Where Hanuman wakes after resting. Invisible.</summary>
     [Named("checkpoint")] public sealed class Checkpoint : Entity { public override void Step(PlatformStage w, float dt) { if (HeroNear(w, 40, 6)) w.Checkpoint = Data; } }
-    /// <summary>Ends the level when Hanuman stands here.</summary>
-    [Named("exit")] public sealed class Exit : Entity { public override void Step(PlatformStage w, float dt) { if (HeroNear(w, 24, 40) && w.Hero.Grounded) w.Finish(); } }
+    /// <summary>Ends the level when Hanuman stands here. With "needs" it waits for that signal and says "text" until then.</summary>
+    [Named("exit")] public sealed class Exit : Entity
+    {
+        public override void Step(PlatformStage w, float dt) { if (!HeroNear(w, 24, 40) || !w.Hero.Grounded) return; if (string.IsNullOrEmpty(Data.needs) || w.Signals.Contains(Data.needs)) w.Finish(); else w.G.Say(Data.text); }
+    }
     /// <summary>Shows "text" when Hanuman comes near.</summary>
     [Named("sign")] public sealed class Sign : Entity { public override void Step(PlatformStage w, float dt) { if (HeroNear(w, 40, 40)) { w.G.Say(Data.text); Gone = true; } } }
     /// <summary>A picture from the tileset, built into the back wall: columns, windows and so on. x, y is its top left cell.</summary>
@@ -95,5 +98,57 @@ namespace Hanuman.Core
         public override void Step(PlatformStage w, float dt) { X += 46 * dt; if (X > w.CamX + Frame.Width + 60) Gone = true; Moving = true; }
         public bool Moving;
         public override void Draw(Frame f, PlatformStage w, float x, float y) => f.Clip(Data.sprite, "walk", Moving ? Age : 0, x, y, !Moving && w.Hero.X < X);
+    }
+
+    /// <summary>Something that belongs with others of the same "id". When the last of them is done, the signal with that id is given and "after" is said.</summary>
+    public abstract class OneOfMany : Entity
+    {
+        bool done; public override bool On { get => done; set => done = value; }
+        protected void Finish(PlatformStage w)
+        {
+            done = true; if (string.IsNullOrEmpty(Data.id)) return; int left = 0; foreach (var e in w.Entities) if (e is OneOfMany o && !o.done && o.Data.id == Data.id && o.Counts) left++;
+            if (left == 0) { w.Signals.Add(Data.id); w.G.Say(string.IsNullOrEmpty(Data.after) ? Data.text : Data.after); w.G.Play("gate"); } else w.G.Say(Data.text);
+        }
+        /// <summary>Whether the others wait for this one.</summary>
+        public virtual bool Counts => true;
+    }
+
+    /// <summary>A thing that a stone or a passing child knocks over. "sprite" is its picture as sheet/name; with "_broken" added it is the picture left behind.</summary>
+    [Named("breakable")] public sealed class Breakable : OneOfMany
+    {
+        public override void Step(PlatformStage w, float dt) { if (!On && MathX.Abs(w.Hero.X - X) < 20 && MathX.Abs(w.Hero.Y - Y) < 26 && (MathX.Abs(w.Hero.Vx) > 60 || !w.Hero.Grounded)) Break(w); }
+        public override bool Struck(PlatformStage w, Shot s) { if (On || MathX.Abs(s.X - X) > 20 || s.Y < Y - 44 || s.Y > Y) return false; Break(w); return true; }
+        void Break(PlatformStage w) { w.G.Gems++; w.G.Play("chip"); w.G.Play("thud"); w.G.Shake = .15f; w.G.Burst(X, Y - 14, 18, GameContext.Dust, 170); Finish(w); }
+        public override void Draw(Frame f, PlatformStage w, float x, float y) { var p = w.G.Content.Picture(On ? Data.sprite + "_broken" : Data.sprite); if (!On) f.Shadow(x, y, 30); if (p != null) f.Sprite(p.Home(null), p, x, y); }
+    }
+
+    /// <summary>A house in Lanka that Hanuman sets alight with his burning tail as he passes. With a = 1 it is spared.</summary>
+    [Named("house")] public sealed class House : OneOfMany
+    {
+        float fire; public override bool Behind => true; public override bool Counts => Data.a != 1;
+        public override void Step(PlatformStage w, float dt)
+        {
+            if (On) { fire = MathX.Clamp(fire + dt * .5f); return; } if (!HeroNear(w, 46, 150)) return; if (!Counts) { On = true; w.G.Say(Data.text); return; }
+            w.G.Play("dart"); w.G.Burst(X, Y - 60, 24, GameContext.Fire, 170, -60); Finish(w);
+        }
+        public override void Draw(Frame f, PlatformStage w, float x, float y)
+        {
+            var p = w.G.Content.Picture(Data.sprite); if (p != null) f.Sprite(p.Home(null), p, x, y); if (!On || !Counts) return; f.Dye(new Vec3(1 - fire * .35f, 1 - fire * .5f, 1 - fire * .6f)); f.Glow(x, y - 60, 120 * fire, 0xff6a18, .55f); f.Light(x, y - 60, 230, 1.7f * fire, .8f * fire, .3f * fire);
+            for (int i = 0; i < 9; i++) { float fx = x - 64 + i * 16, fy = y - 18 - MathX.Mod(i * 37, 74); f.Clip("fx", "flame", Age + i * .31f, fx, fy + 8); f.Scale(.6f + fire * 1.3f, fx, fy + 8); }
+        }
+    }
+
+    /// <summary>Someone who stays: "sprite" is a picture as sheet/name. Says "text" when Hanuman comes near. a = 1 looks left.</summary>
+    [Named("friend")] public sealed class Friend : Entity
+    {
+        bool said; public override bool Behind => true;
+        public override void Step(PlatformStage w, float dt) { if (!said && HeroNear(w, 70, 70)) { said = true; w.G.Say(Data.text); if (Data.b > 0) { w.G.Heal((int)Data.b); w.G.Play("fruit"); } } }
+        public override void Draw(Frame f, PlatformStage w, float x, float y) { var p = w.G.Content.Picture(Data.sprite); if (p == null) return; f.Shadow(x, y, 44); f.Sprite(p.Home(null), p, x, y, Data.a == 1); f.Light(x, y - 40, 110, .5f, .42f, .3f); }
+    }
+
+    /// <summary>A light without a torch, for dark places. a is how far it reaches, sprite an optional picture.</summary>
+    [Named("lamp")] public sealed class Lamp : Entity
+    {
+        public override void Draw(Frame f, PlatformStage w, float x, float y) { float r = Data.a > 0 ? Data.a : 120, k = .85f + MathX.Sin(Age * 2 + X) * .15f; f.Glow(x, y - 16, r * .3f, 0xffc060, .5f * k); f.Light(x, y - 16, r, 1.3f * k, .95f * k, .45f * k); var p = w.G.Content.Picture(Data.sprite); if (p != null) f.Sprite(p.Home(null), p, x, y); }
     }
 }

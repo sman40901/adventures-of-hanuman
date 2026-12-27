@@ -1,0 +1,22 @@
+{
+  "id": "rakshasa_archer",
+  "sheet": "rakshasa_archer",
+  "behaviour": "archer",
+  "hp": 2,
+  "damage": 1,
+  "treasure": 2,
+  "walkSpeed": 28,
+  "sight": 330,
+  "warnTime": 0.75,
+  "restTime": 1.9,
+  "shots": 1,
+  "projectile": "arrow",
+  "projectileSpeed": 215,
+  "centerY": -38,
+  "hitW": 26,
+  "hitH": 42,
+  "touchW": 22,
+  "touchH": 34,
+  "attackClip": "attack",
+  "overlooks": true
+}

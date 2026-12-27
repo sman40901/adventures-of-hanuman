@@ -1,0 +1,30 @@
+{
+  "id": "general",
+  "sheet": "kinkara",
+  "behaviour": "champion",
+  "damage": 1,
+  "boss": false,
+  "sight": 900,
+  "projectile": "arrow",
+  "warnSound": "roar",
+  "hp": 6,
+  "treasure": 5,
+  "walkSpeed": 50,
+  "attackSpeed": 230,
+  "warnTime": 0.75,
+  "attackTime": 0.7,
+  "restTime": 1.4,
+  "centerY": -44,
+  "hitW": 36,
+  "hitH": 48,
+  "touchW": 30,
+  "touchH": 36,
+  "attackClip": "attack",
+  "leaps": true,
+  "size": 1.08,
+  "tint": [
+    1.1,
+    0.8,
+    0.75
+  ]
+}

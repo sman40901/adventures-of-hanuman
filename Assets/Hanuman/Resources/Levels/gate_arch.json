@@ -1,0 +1,220 @@
+{
+  "id": "gate_arch",
+  "title": "One against Lanka",
+  "tileset": "shrine_tiles",
+  "spawnX": 4,
+  "spawnY": 15,
+  "waveFrom": 12,
+  "tint": [
+    1.18,
+    1,
+    0.74
+  ],
+  "intro": [
+    "He stands on the arch of the gate and roars, so that all Lanka hears it.",
+    "HANUMAN: I am the servant of Rama! Not a thousand Ravanas can stop me!",
+    "The seven sons of the minister are the first to come."
+  ],
+  "light": {
+    "ambient": [
+      0.56,
+      0.5,
+      0.56
+    ],
+    "key": [
+      0.8,
+      0.56,
+      0.36
+    ],
+    "ambientInside": [
+      0.56,
+      0.5,
+      0.56
+    ],
+    "keyInside": [
+      0.8,
+      0.56,
+      0.36
+    ]
+  },
+  "backdrop": {
+    "sky": "sky_day",
+    "sun": false,
+    "layers": [
+      {
+        "image": "clouds_far",
+        "depth": 0.04,
+        "y": 110,
+        "drift": 3
+      },
+      {
+        "image": "lanka_far",
+        "depth": 0.12,
+        "y": 70,
+        "drift": 0
+      }
+    ]
+  },
+  "effects": [
+    "dust",
+    "embers"
+  ],
+  "waves": [
+    {
+      "text": "Seven brothers, seven bows. Three of them come first.",
+      "music": "battle",
+      "foes": [
+        {
+          "type": "rakshasa_archer",
+          "x": 42,
+          "y": 15,
+          "a": 14,
+          "b": 54
+        },
+        {
+          "type": "rakshasa_archer",
+          "x": 50,
+          "y": 15,
+          "a": 14,
+          "b": 54
+        },
+        {
+          "type": "rakshasa_archer",
+          "x": 14,
+          "y": 11,
+          "a": 12,
+          "b": 17
+        }
+      ]
+    },
+    {
+      "text": "The other four, all at once.",
+      "foes": [
+        {
+          "type": "rakshasa_archer",
+          "x": 46,
+          "y": 15,
+          "a": 14,
+          "b": 54
+        },
+        {
+          "type": "rakshasa_archer",
+          "x": 12,
+          "y": 15,
+          "a": 6,
+          "b": 44
+        },
+        {
+          "type": "rakshasa_archer",
+          "x": 28,
+          "y": 10,
+          "a": 26,
+          "b": 33
+        },
+        {
+          "type": "rakshasa_archer",
+          "x": 44,
+          "y": 11,
+          "a": 42,
+          "b": 47
+        }
+      ]
+    },
+    {
+      "text": "VIRUPAKSHA and YUPAKSHA, two of the five generals, leap with their clubs.",
+      "foes": [
+        {
+          "type": "general",
+          "x": 46,
+          "y": 15,
+          "a": 8,
+          "b": 54
+        },
+        {
+          "type": "general",
+          "x": 14,
+          "y": 15,
+          "a": 6,
+          "b": 50
+        }
+      ]
+    },
+    {
+      "text": "AKSHA: I am Ravana's son. Tell me your name, monkey, before you fall.",
+      "foes": [
+        {
+          "type": "aksha",
+          "x": 48,
+          "y": 15,
+          "after": "So young, and so brave. Hanuman almost wished to spare him.",
+          "a": 8,
+          "b": 54
+        }
+      ]
+    }
+  ],
+  "tiles": [
+    "#                                                          #",
+    "#                                                          #",
+    "#                                                          #",
+    "#                                                          #",
+    "#                                                          #",
+    "#                                                          #",
+    "#                                                          #",
+    "#                                                          #",
+    "#                                                          #",
+    "#                                                          #",
+    "#                                                          #",
+    "#                         ========                         #",
+    "#           ======                        ======            ",
+    "#                                                           ",
+    "#                   ===              ===                    ",
+    "#                                                           ",
+    "############################################################",
+    "############################################################",
+    "############################################################",
+    "############################################################",
+    "############################################################",
+    "############################################################"
+  ],
+  "back": [
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            ",
+    "                                                            "
+  ],
+  "entities": [
+    {"type":"decor","x":3,"y":12,"sprite":"column_4"},
+    {"type":"decor","x":22,"y":12,"sprite":"column_4"},
+    {"type":"decor","x":36,"y":12,"sprite":"column_4"},
+    {"type":"decor","x":55,"y":12,"sprite":"column_4"},
+    {"type":"torch","x":8,"y":11},
+    {"type":"torch","x":24,"y":11},
+    {"type":"torch","x":35,"y":11},
+    {"type":"torch","x":51,"y":11},
+    {"type":"mango","x":14,"y":10},
+    {"type":"mango","x":45,"y":10},
+    {"type":"mango","x":29.5,"y":9},
+    {"type":"checkpoint","x":10,"y":15},
+    {"type":"checkpoint","x":29,"y":15},
+    {"type":"exit","x":57,"y":15,"needs":"waves","text":"They are not finished with him yet."}
+  ]
+}

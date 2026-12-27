@@ -1,0 +1,163 @@
+{
+  "id": "golden_wall",
+  "title": "The golden wall of Lanka",
+  "tileset": "shrine_tiles",
+  "spawnX": 2,
+  "spawnY": 19,
+  "intro": [
+    "Lanka shines like a city in the sky. Hanuman waits until the sun is gone.",
+    "HANUMAN: An army could not get in here. But a cat could.",
+    "Guards do not notice him while he is small. Hold DOWN."
+  ],
+  "spikeText": "Iron stakes in the lotus moat.",
+  "light": {
+    "ambient": [
+      0.4,
+      0.4,
+      0.6
+    ],
+    "key": [
+      0.42,
+      0.44,
+      0.62
+    ],
+    "ambientInside": [
+      0.34,
+      0.32,
+      0.46
+    ],
+    "keyInside": [
+      0.14,
+      0.1,
+      0.1
+    ]
+  },
+  "tint": [
+    1.2,
+    1,
+    0.72
+  ],
+  "backdrop": {
+    "sky": "sky_night",
+    "sun": false,
+    "layers": [
+      {
+        "image": "mountains_far",
+        "depth": 0.05,
+        "y": 150,
+        "drift": 0
+      },
+      {
+        "image": "lanka_far",
+        "depth": 0.13,
+        "y": 60,
+        "drift": 0
+      }
+    ]
+  },
+  "effects": [
+    "mist",
+    "dust"
+  ],
+  "tiles": [
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                 ######################                                 ",
+    "                                                 ######################                                 ",
+    "                                                 ############       ###                                 ",
+    "                                                 ############       ###                                 ",
+    "                                                 ############       ###                                 ",
+    "                                                 ############       ###                                 ",
+    "                                                 ############       ###                                 ",
+    "                                              ===############       ###                                 ",
+    "                          =====                  ############ ===   ###   =====     ======     =====    ",
+    "                                                 ############       ###                                 ",
+    "                                       ==                                                               ",
+    "                 ==  ################      #############################################################",
+    "###############      ################      #############################################################",
+    "###############      ################      #############################################################",
+    "###############      ################      #############################################################",
+    "###############^^^^^^################^^^^^^#############################################################",
+    "########################################################################################################",
+    "########################################################################################################"
+  ],
+  "back": [
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                             1111111                                    ",
+    "                                                             1111111                                    ",
+    "                                                             1111111                                    ",
+    "                                                             1111111                                    ",
+    "                                                             1111111                                    ",
+    "                                                             1111111                                    ",
+    "                                                             1111111                                    ",
+    "                                                             1111111                                    ",
+    "                                                 1111111111111111111111                                 ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        ",
+    "                                                                                                        "
+  ],
+  "entities": [
+    {"type":"decor","x":4,"y":20,"sprite":"forest_trees/sal_far"},
+    {"type":"decor","x":25,"y":19,"sprite":"forest_trees/sal_far"},
+    {"type":"torch","x":51.5,"y":13},
+    {"type":"torch","x":56.5,"y":13},
+    {"type":"torch","x":44,"y":14},
+    {"type":"torch","x":65,"y":14},
+    {"type":"torch","x":73,"y":14},
+    {"type":"torch","x":81,"y":14},
+    {"type":"torch","x":91,"y":14},
+    {"type":"torch","x":101,"y":14},
+    {"type":"rakshasa_guard","x":27,"y":18,"a":23,"b":34},
+    {"type":"rakshasa_guard","x":33,"y":18,"a":24,"b":35},
+    {"type":"rakshasa_guard","x":46,"y":18,"a":44,"b":48},
+    {"type":"rakshasa_guard","x":64,"y":18,"a":62,"b":67},
+    {"type":"rakshasa_guard","x":76,"y":18,"a":72,"b":80},
+    {"type":"rakshasa_archer","x":28,"y":15,"a":26,"b":30},
+    {"type":"rakshasa_archer","x":52,"y":7,"a":50,"b":59},
+    {"type":"sign","x":5,"y":19,"text":"A golden wall, a moat of lotuses, guards with spears. Go softly."},
+    {"type":"sign","x":47,"y":18,"text":"A drain under the wall. No guard would fit. A cat would."},
+    {"type":"sign","x":82,"y":18,"text":"Someone is watching. It feels as if the city itself were watching."},
+    {"type":"gem","x":17.5,"y":17},
+    {"type":"gem","x":39.5,"y":17},
+    {"type":"gem","x":27,"y":14.4},
+    {"type":"gem","x":29,"y":14.4},
+    {"type":"gem","x":75,"y":14.4},
+    {"type":"gem","x":77,"y":14.4},
+    {"type":"gem","x":51,"y":17.6},
+    {"type":"gem","x":53,"y":17.6},
+    {"type":"gem","x":55,"y":17.6},
+    {"type":"gem","x":57,"y":17.6},
+    {"type":"gem","x":59,"y":17.6},
+    {"type":"mango","x":22,"y":17},
+    {"type":"mango","x":62,"y":17},
+    {"type":"mango","x":82,"y":17},
+    {"type":"ruby","x":63,"y":14.4},
+    {"type":"mango","x":97,"y":14.4},
+    {"type":"checkpoint","x":22,"y":18},
+    {"type":"checkpoint","x":43.5,"y":18},
+    {"type":"checkpoint","x":61.5,"y":18},
+    {"type":"checkpoint","x":71.5,"y":18},
+    {"type":"checkpoint","x":82,"y":18},
+    {"type":"lanka_spirit","x":94,"y":18,"a":84,"b":102,"id":"lanka","text":"LANKA: I am this city! Who creeps in here, little forest beast?","after":"LANKA: Brahma said: when a monkey beats me, the demons' end has come. Enter."},
+    {"type":"exit","x":102,"y":18,"needs":"lanka","text":"The spirit of the city bars the gate."}
+  ]
+}

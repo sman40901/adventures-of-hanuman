@@ -22,7 +22,7 @@ namespace Hanuman.Core
             f.Sky(Sky("sky_high")); if (!Layers(f)) f.Layer("clouds_far", t * 10, 190); EffectsBehind(f);
             f.Sprite("clouds", "storm_0", ix + 40, iy + 76); f.Sprite("indra", "indra", ix, iy); f.Sprite("clouds", "storm_1", ix - 24, iy + 90); f.Glow(hx, hy, 30 + raise * 70, 0x80c0ff, .6f + raise * .4f); f.Light(hx, hy, 220 + raise * 260, .9f + raise, 1.3f + raise, 2.2f + raise * 1.5f, 60);
             if (raise > 0 || (int)(t * 9) % 4 == 0) for (int i = 0; i < 1 + raise * 5; i++) { float a = i * 1.3f + (int)(t * 12); Lightning.Draw(f, hx, hy, hx + MathX.Cos(a) * (30 + raise * 50), hy + MathX.Sin(a) * (30 + raise * 50), (int)(t * 13) + i); }
-            var h = G.Content.Sheet(G.Content.Hero.sheet); float x = 200, y = 180 + MathX.Sin(t * 2) * 5;
+            var h = G.Content.Sheet(G.Hero.sheet); float x = 200, y = 180 + MathX.Sin(t * 2) * 5;
             if (!Struck) f.Sprite(h, h.At("fly", t), x, y); else if (hit < .5f) f.Sprite(h, h.At("hurt", 0), x - hit * 40, y + 20); else { float k = hit - .5f; f.Sprite(h, h.Step("spin", -(int)(k * 9)), x - 20 - k * 26, y + 20 + k * 30 + k * k * 120); }
             if (Struck && hit < .55f) { Lightning.Draw(f, hx, hy, x + 14, y - 34, (int)(t * 30), 4); Lightning.Draw(f, hx, hy, x + 14, y - 34, (int)(t * 30) + 7, 2); f.Glow(x + 14, y - 34, 90, 0xbfe0ff, 1); f.Light(x, y - 30, 300, 2, 2.6f, 4, 60); }
             G.DrawSparks(f); f.Tint = Vec3.Lerp(Vec3.One, new Vec3(.72f, .74f, .95f), d); f.Fade = MathX.Clamp((hit - 5.4f) * 1.6f); if (!Struck && line < Talk && shown > 1 && t % 1 < .7f) f.Text(G.Touch ? "TAP" : "SPACE", 628, 298, 0xffffff, 1);

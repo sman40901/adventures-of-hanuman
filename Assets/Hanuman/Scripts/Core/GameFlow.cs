@@ -20,8 +20,9 @@ namespace Hanuman.Core
         {
             var all = G.Content.Chapters; if (all.Count == 0) throw new ContentException("There is no chapter to play");
             if (chapter >= all.Count) chapter = 0; if (index >= all[chapter].stages.Count) { chapter = (chapter + 1) % all.Count; index = 0; }
-            if (chapter != Chapter && index == 0) G.Strength = G.Content.Hero.strength; // a new chapter begins rested
-            Chapter = chapter; Index = index; rest = 0; G.MoreToCome = chapter + 1 < all.Count; G.ClearSparks(); var d = all[chapter].stages[index];
+            var d = all[chapter].stages[index]; int full = G.Hero.strength; G.Hero = G.Content.HeroOf(!string.IsNullOrEmpty(d.hero) ? d.hero : all[chapter].hero); if (G.Hero.strength != full) G.Strength = Math.Max(1, MathX.Round(G.Strength * G.Hero.strength / (float)full));
+            if (chapter != Chapter && index == 0) G.Strength = G.Hero.strength; // a new chapter begins rested
+            Chapter = chapter; Index = index; rest = 0; G.MoreToCome = chapter + 1 < all.Count; G.ClearSparks();
             Stage = Registry.Stages.Make(d.type); if (!string.IsNullOrEmpty(d.music)) G.Music = d.music; Stage.Begin(G, d); G.Say(d.text);
         }
 
@@ -32,7 +33,7 @@ namespace Hanuman.Core
         public SaveData Save()
         {
             var c = G.Content.Chapters[Chapter]; var d = c.stages[Index]; string level = !string.IsNullOrEmpty(d.level) && G.Content.Levels.TryGetValue(d.level, out var l) ? l.title : "";
-            var s = new SaveData { chapter = c.id ?? "", stage = Index, stageType = d.type ?? "", level = d.level ?? "", place = !string.IsNullOrEmpty(d.title) ? d.title : !string.IsNullOrEmpty(level) ? level : c.title ?? "", strength = G.Strength > 0 ? G.Strength : G.Content.Hero.strength, gems = G.Gems, food = G.Food, playTime = G.PlayTime };
+            var s = new SaveData { chapter = c.id ?? "", stage = Index, stageType = d.type ?? "", level = d.level ?? "", place = !string.IsNullOrEmpty(d.title) ? d.title : !string.IsNullOrEmpty(level) ? level : c.title ?? "", strength = G.Strength > 0 ? G.Strength : G.Hero.strength, gems = G.Gems, food = G.Food, playTime = G.PlayTime };
             Stage.Remember(s.state); return s;
         }
         /// <summary>Goes on from a save. If the stage was moved since, it is looked for; if it is gone, its chapter starts over.</summary>
@@ -40,13 +41,13 @@ namespace Hanuman.Core
         {
             var all = G.Content.Chapters; int c = Math.Max(0, all.FindIndex(x => x.id == s.chapter)); var stages = all[c].stages; bool Same(StageData d) => (d.type ?? "") == s.stageType && (d.level ?? "") == s.level;
             int i = s.stage >= 0 && s.stage < stages.Count && Same(stages[s.stage]) ? s.stage : stages.FindIndex(Same); bool found = i >= 0; G.NewGame(); GoTo(c, found ? i : 0); if (Stage.IsFront) GoTo(c, Index + 1);
-            G.Strength = MathX.Clamp(s.strength, 1, G.Content.Hero.strength); G.Gems = s.gems; G.Food = s.food; G.PlayTime = s.playTime; if (found && s.state != null && s.state.used) Stage.Restore(s.state);
+            G.Strength = MathX.Clamp(s.strength, 1, G.Hero.strength); G.Gems = s.gems; G.Food = s.food; G.PlayTime = s.playTime; if (found && s.state != null && s.state.used) Stage.Restore(s.state);
         }
 
         public void Step(Intent input)
         {
             if (Paused) return; G.Step(Dt);
-            if (rest > 0) { rest -= Dt; if (rest <= 0) { G.Strength = G.Content.Hero.strength; G.ClearSparks(); Stage.Retry(); } return; }
+            if (rest > 0) { rest -= Dt; if (rest <= 0) { G.Strength = G.Hero.strength; G.ClearSparks(); Stage.Retry(); } return; }
             Stage.Time += Dt; Stage.Step(input, Dt); Stage.StepEffects(Dt);
             if (G.Strength <= 0) rest = 2.2f; else if (Stage.Done) GoTo(Chapter, Index + 1);
         }

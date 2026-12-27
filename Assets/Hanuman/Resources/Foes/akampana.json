@@ -1,0 +1,32 @@
+{
+  "id": "akampana",
+  "sheet": "kinkara",
+  "behaviour": "champion",
+  "damage": 1,
+  "boss": true,
+  "sight": 900,
+  "projectile": "arrow",
+  "warnSound": "roar",
+  "hp": 13,
+  "treasure": 10,
+  "walkSpeed": 60,
+  "attackSpeed": 280,
+  "warnTime": 0.7,
+  "attackTime": 0.8,
+  "restTime": 1.25,
+  "shots": 3,
+  "projectileSpeed": 230,
+  "centerY": -52,
+  "hitW": 42,
+  "hitH": 56,
+  "touchW": 36,
+  "touchH": 38,
+  "attackClip": "attack",
+  "leaps": true,
+  "size": 1.28,
+  "tint": [
+    1.05,
+    0.72,
+    0.55
+  ]
+}
