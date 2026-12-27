@@ -222,6 +222,7 @@ class Surasa(Creature):      # she looks to the left, towards Hanuman who flies 
     string=staticmethod(lambda x,y,z:z<-.25 or (y>.075 and z>.19))      # her coils stay under water; the tail behind the hood is a fault of the model
     def jaw(x,y,z): a=np.degrees(np.arctan2(-(z-.20),-(y+.235))); return ramp(13,21,a)*ramp(82,56,a)*ramp(-.238,-.275,y)*ramp(.13,.10,np.abs(x))
     bones=[('head','body',(0,-.10,.10),lambda x,y,z:ramp(-.05,.16,z)),('jaw','head',piv,jaw)]
+    def after(self,c,i,col): return col*.82      # the light over the sea is strong
     def pose(self,c,i): q=i/3; return {'head':[('X',5-7*q)],'jaw':[('X',-43+47*q)]}
 class Simhika(Creature):      # she rises from the sea to the waist and leans towards Hanuman, who comes from the left
     file='sea/simhika.glb'; turn=54; size=280; canvas=(1240,1060,720,430); ground=.12
@@ -235,7 +236,7 @@ class Still(Creature):      # figures and things that only stand there
     def pose(self,c,i): return {}
 class Mainaka(Still):      # its back is the most golden side
     file='scenery/mainaka.glb'; turn=176; size=204; canvas=(920,760,460,700); ground=-.4
-    def after(self,c,i,col): return np.clip(col*np.array([1.12,1.08,.95])+.01,0,1)
+    def after(self,c,i,col): return np.clip(col*np.array([.80,.76,.68]),0,1)
 class LankaHouse(Still): file='scenery/lanka_house.glb'; turn=0; size=152; canvas=(760,620,380,560); ground=-.43
 class HerbMountain(Still): file='scenery/herb_mountain.glb'; turn=164; size=154; canvas=(720,540,360,500); ground=-.375      # its back shows the most herbs
 class Rama(Still):
@@ -246,7 +247,9 @@ class Sita(Still):
     file='people/sita.glb'; turn=-40; size=54; canvas=(480,360,240,270); ground=-.472
     def after(self,c,i,col): return np.clip(col*np.array([.93,.87,1.05]),0,1)      # a worn robe
 class Brahma(Still): file='heaven/brahma.glb'; turn=-34; size=100; canvas=(640,560,320,450); ground=-.5
-class Surya(Still): file='heaven/surya.glb'; turn=-64; size=139; canvas=(900,720,450,560); ground=-.428
+class Surya(Still):
+    file='heaven/surya.glb'; turn=-64; size=139; canvas=(900,720,450,560); ground=-.428
+    def after(self,c,i,col): return col*.74      # he stands in front of the burning sun
 class Vanara(Biped):
     file='people/vanara.glb'; turn=-56; size=73; canvas=(560,460,300,380); R=((-.115,.20),(-.212,.05),(-.25,-.15)); L=((.115,.20),(.212,.05),(.25,-.15)); grip=.04; fat=.06
     hip,knee,hem,neck,ankle=-.03,-.29,-.12,.25,-.455; feet=(.09,.09); hy=-.13; place=(0,.14,0); skirt=.04; headx=.14
