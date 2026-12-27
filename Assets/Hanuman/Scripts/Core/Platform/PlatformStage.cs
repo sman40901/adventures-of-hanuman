@@ -96,7 +96,7 @@ namespace Hanuman.Core
             inside += ((Map.Back(TileMap.Cell(Hero.X), TileMap.Cell(Hero.Y - 30)) != Tile.Empty ? 1 : 0) - inside) * .06f;
             var day = Level.light; f.Ambient = Vec3.Lerp(Rgb(day.ambient), Rgb(day.ambientInside), inside); f.Key = Vec3.Lerp(Rgb(day.key), Rgb(day.keyInside), inside); f.KeyDir = new Vec3(.75f, -.3f, .55f);
             f.Sky(b.sky); if (b.sun) f.Sun(MathX.Lerp(b.sunX0, b.sunX1, along), MathX.Lerp(b.sunY0, b.sunY1, MathX.Ease(along)), MathX.Lerp(b.sunR0, b.sunR1, along));
-            foreach (var p in b.layers) f.Layer(p.image, cx * p.depth + G.Time * p.drift, p.y - cy * p.depth);
+            foreach (var p in b.layers) f.Layer(p.image, cx * p.depth + G.Time * p.drift, p.y - cy * p.depth, p.dark);
             skin.DrawBack(f, cx, cy); foreach (var e in Entities) if (e.Behind && Visible(e, cx, cy)) e.Draw(f, this, e.X - cx, e.Y - cy);
             EffectsBehind(f); skin.DrawFront(f, cx, cy); foreach (var e in Entities) if (!e.Behind && Visible(e, cx, cy)) e.Draw(f, this, e.X - cx, e.Y - cy);
             DrawHero(f, cx, cy); var stone = G.Content.Sheet("items");

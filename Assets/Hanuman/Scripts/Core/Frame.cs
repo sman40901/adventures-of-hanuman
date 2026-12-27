@@ -61,7 +61,7 @@ namespace Hanuman.Core
         public void Shadow(float x, float y, float width) => Stretch("glow", x - width / 2, y - 4, width, 8, 0x080410, .75f, false);
         public void Sky(string image) { var s = db.Sheet("@" + image); Sprites.Add(new SpriteCmd { Sheet = s, Image = s.frames[0], W = Width, H = Height, Paint = Paint.Sky, R = 1, G = 1, B = 1, A = 1 }); }
         /// <summary>A backdrop that repeats sideways. scroll is how far it has moved.</summary>
-        public void Layer(string image, float scroll, float y) { var s = db.Sheet("@" + image); var f = s.frames[0]; float w = f.w / (float)s.scale; for (float x = -(scroll - (float)System.Math.Floor(scroll / w) * w); x < Width; x += w) Sprite(s, f, x, y); }
+        public void Layer(string image, float scroll, float y, float dark = 0) { var s = db.Sheet("@" + image); var f = s.frames[0]; float w = f.w / (float)s.scale; for (float x = -(scroll - (float)System.Math.Floor(scroll / w) * w); x < Width; x += w) { int n = Sprites.Count; Sprite(s, f, x, y); if (dark > 0 && Sprites.Count > n) Dye(new Vec3(1 - dark, 1 - dark, 1 - dark)); } }
         public void Light(float x, float y, float radius, float r, float g, float b, float z = 26) { if (Lights.Count < MaxLights && x > -radius && x < Width + radius && y > -radius && y < Height + radius) Lights.Add(new LightCmd { X = x, Y = y, Radius = radius, Z = z, R = r, G = g, B = b }); }
         public void Sun(float x, float y, float r) { SunX = x; SunY = y; SunR = r; SunPower = 1; }
 

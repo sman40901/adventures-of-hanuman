@@ -87,7 +87,7 @@ namespace Hanuman.Core
         /// <summary>The sky named in the chapter file, or the stage's own.</summary>
         protected string Sky(string own) => string.IsNullOrEmpty(Data.sky) ? own : Data.sky;
         /// <summary>Draws the backdrop layers from the chapter file. False if it has none and the stage should draw its own.</summary>
-        protected bool Layers(Frame f) { foreach (var p in Data.layers) f.Layer(p.image, G.Time * p.drift + ViewX * p.depth, p.y); return Data.layers.Count > 0; }
+        protected bool Layers(Frame f) { foreach (var p in Data.layers) f.Layer(p.image, G.Time * p.drift + ViewX * p.depth, p.y, p.dark); return Data.layers.Count > 0; }
         protected virtual void Enter() { }
         public abstract void Step(Intent input, float dt);
         public abstract void Draw(Frame f);

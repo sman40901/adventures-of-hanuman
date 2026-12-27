@@ -404,6 +404,7 @@
       "layers": [
         {
           "image": "lanka_far",
+          "dark": 0.42,
           "depth": 0,
           "y": 110,
           "drift": 0
@@ -534,6 +535,7 @@
         },
         {
           "image": "lanka_far",
+          "dark": 0.42,
           "depth": 0,
           "y": 110,
           "drift": 0
@@ -666,6 +668,7 @@
       "layers": [
         {
           "image": "lanka_far",
+          "dark": 0.42,
           "depth": 0,
           "y": 60,
           "drift": 0

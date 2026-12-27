@@ -120,6 +120,7 @@ Stage types: `title`, `story`, `platform`, `leap`, `flight`, `sun`, `thunderbolt
 - `exit` with `needs`: stays shut until that signal is given, by a lever, an enemy with that `id`, a group, or `waves`; `text` is said until then.
 - `breakable` and `house`: things that count together by their `id`. `friend`: someone who stands there and speaks. `lamp`: a light without a torch.
 - `tint` colours the tileset, so that one tileset serves several places. `heroLight` gives Hanuman a light of his own in dark levels.
+- A backdrop layer can set `dark`, from 0 to 1, to stay behind the people.
 
 ## New rules, in code
 

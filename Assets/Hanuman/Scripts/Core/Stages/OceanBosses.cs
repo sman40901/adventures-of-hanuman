@@ -12,10 +12,10 @@ namespace Hanuman.Core
         {
             age += dt; s.Safe = Math.Max(s.Safe, .1f); X = MathX.Follow(X, met > 1.2f ? -260 : 430, met > 1.2f ? .8f : 1.2f, dt); rise = MathX.Follow(rise, met > 1.2f ? 0 : 1, 1.5f, dt); Y = 330;
             if (age > 2.6f && age - dt <= 2.6f) g.Say(s.Line(1)); if (met > 0) { met += dt; if (met > 5) s.Finish(); return; }
-            if (age > 1.5f && MathX.Abs(s.X - X) < 110 && s.Y > 170 || age > 14) { met = dt; g.Strength = g.Hero.strength; g.Play("fruit"); g.Flash = .3f; g.Burst(s.X, s.Y + 20, 40, GameContext.Fire, 170, 0); g.Say(s.Line(2)); }
+            if (age > 3.6f && MathX.Abs(s.X - X) < 110 && s.Y > 170 || age > 14) { met = dt; g.Strength = g.Hero.strength; g.Play("fruit"); g.Flash = .3f; g.Burst(s.X, s.Y + 20, 40, GameContext.Fire, 170, 0); g.Say(s.Line(2)); }
         }
         public override void Hit(FlightStage s, GameContext g) { }
-        public override void Draw(Frame f, float t) { f.Glow(X, 230, 190, 0xffb030, .4f * rise); f.Light(X, 190, 320, 1.1f, .76f, .3f, 60); f.Sprite("mainaka", "mainaka", X, Y + (1 - rise) * 160); }
+        public override void Draw(Frame f, float t) { f.Glow(X, 230, 190, 0xffb030, .4f * rise); f.Light(X, 190, 320, .5f, .34f, .12f, 60); f.Sprite("mainaka", "mainaka", X, Y + (1 - rise) * 160); }
     }
 
     /// <summary>

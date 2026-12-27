@@ -77,7 +77,7 @@ namespace Hanuman.Core
     }
     /// <summary>Backdrops/*.json, only needed for fine art: how many picture pixels make one game pixel. The name sky@2.png says the same.</summary>
     [Serializable] public class BackdropFile { public int scale = 1; }
-    [Serializable] public class ParallaxData { public string image; public float depth, y, drift; }
+    [Serializable] public class ParallaxData { public string image; public float depth, y, drift; /* 0 as painted, up to 1 black: keeps a bright backdrop behind the people */ public float dark; }
     /// <summary>A thing in a level. x, y is the map cell it stands in; the other fields mean what its type says they mean.</summary>
     [Serializable] public class EntityData
     {

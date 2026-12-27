@@ -49,6 +49,7 @@
       },
       {
         "image": "lanka_far",
+        "dark": 0.42,
         "depth": 0.1,
         "y": 110,
         "drift": 0
