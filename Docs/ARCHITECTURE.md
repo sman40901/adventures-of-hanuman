@@ -79,6 +79,7 @@ Assets/Hanuman/
   Tests/
 Tools/ChildModel/     the film-style child Hanuman: bones, poses, drawing (Python, Blender)
 Tools/CreatureModels/ the film-style enemies and Anjana: how they move, drawing (Python, Blender)
+Tools/SceneryModels/ trees, rocks and earth of the forest: drawing and laying out (Python, Blender)
 Tools/HeroModel/      the comic and soft child Hanuman and his poses, drawn into sprites (Python, Blender)
 Tools/ArtGenerator/   makes the rest of the current art and sound (Node.js)
 Tools/HeadlessTests/  runs the tests without Unity: dotnet test Tools/HeadlessTests

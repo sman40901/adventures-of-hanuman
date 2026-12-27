@@ -1,0 +1,22 @@
+{
+  "id": "cobra",
+  "sheet": "cobra",
+  "behaviour": "striker",
+  "hp": 1,
+  "treasure": 1,
+  "steals": false,
+  "walkSpeed": 16,
+  "attackSpeed": 170,
+  "sight": 105,
+  "warnTime": 0.55,
+  "attackTime": 0.24,
+  "restTime": 1.1,
+  "centerY": -22,
+  "hitW": 20,
+  "hitH": 26,
+  "touchW": 20,
+  "touchH": 34,
+  "walkClip": "walk",
+  "attackClip": "strike",
+  "warnSound": "rattle"
+}

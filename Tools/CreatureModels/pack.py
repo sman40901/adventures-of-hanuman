@@ -1,6 +1,6 @@
 """python pack.py drawings outfolder [creature...]: trims the drawings and lays them out in the sheets of the look."""
 import json,sys; from pathlib import Path; import numpy as np; from PIL import Image
-CLIPS=dict(boar=dict(walk=(8,True,8),charge=(20,True,8)),vulture=dict(fly=(12,True,8)),rahu=dict(jaw=(6,False,4)),indra={},anjana=dict(walk=(9,True,8)))
+CLIPS=dict(boar=dict(walk=(8,True,8),charge=(20,True,8)),vulture=dict(fly=(12,True,8)),rahu=dict(jaw=(6,False,4)),indra={},anjana=dict(walk=(9,True,8)),leopard=dict(walk=(10,True,8),run=(18,True,8)),cobra=dict(walk=(7,True,8),strike=(16,False,4)))
 SINGLE=dict(rahu=['hurt'],indra=['indra'])
 def box(c): ys,xs=np.where(c[...,3]>0); return int(xs.min()),int(ys.min()),int(xs.max())+1,int(ys.max())+1
 def anchors(who,F):

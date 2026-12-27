@@ -2,7 +2,13 @@
   "look": "film",
   "panel": "stone",
   "looks": [
-    { "name": "film", "packs": ["film"], "pixels": 4, "colours": 128, "rim": 1, "panel": "", "swaps": [] },
+    { "name": "film", "packs": ["film"], "pixels": 4, "colours": 128, "rim": 1, "panel": "", "swaps": [
+        { "kind": "picture", "from": "items/door", "to": "shrine_props/door" },
+        { "kind": "picture", "from": "items/lever_off", "to": "shrine_props/lever_off" },
+        { "kind": "picture", "from": "items/lever_on", "to": "shrine_props/lever_on" },
+        { "kind": "picture", "from": "items/makara_shut", "to": "shrine_props/makara_shut" },
+        { "kind": "picture", "from": "items/makara_open", "to": "shrine_props/makara_open" },
+        { "kind": "picture", "from": "items/key", "to": "shrine_props/key" } ] },
     { "name": "new", "packs": [], "pixels": 2, "colours": 48, "rim": 1, "panel": "", "swaps": [] },
     { "name": "soft", "packs": ["soft"], "pixels": 2, "colours": 48, "rim": 1, "panel": "", "swaps": [] },
     { "name": "strong", "packs": ["strong"], "pixels": 2, "colours": 48, "rim": 1, "panel": "", "swaps": [] },

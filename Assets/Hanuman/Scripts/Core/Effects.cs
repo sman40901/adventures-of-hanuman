@@ -66,6 +66,30 @@ namespace Hanuman.Core
         }
     }
 
+    /// <summary>Broad beams of early light falling through a forest roof.</summary>
+    [Named("beams")] public sealed class BeamEffect : Effect
+    {
+        public override void Behind(Frame f)
+        {
+            const float gap = 190, depth = .8f; float shift = Stage.ViewX * depth; int first = MathX.Floor(shift / gap) - 1;
+            for (int i = first; i < first + 6; i++) { if (Rnd(i * 5 + 2) < .35f) continue; float x = i * gap + Rnd(i * 5) * 90 - shift, w = 110 + Rnd(i * 5 + 1) * 90; f.Stretch("shaft", x, -30, w, 340, 0xffd890, .38f + MathX.Sin(Time * .4f + i * 2) * .12f); }
+        }
+    }
+
+    /// <summary>Leaves that come loose and sail down.</summary>
+    [Named("leaves")] public sealed class LeafEffect : Effect
+    {
+        static readonly int[] Colours = { 0x8fae3a, 0xc9a23a, 0x6b8f34, 0xb8702c };
+        public override void InFront(Frame f)
+        {
+            for (int i = 0; i < 16; i++)
+            {
+                float depth = .8f + Rnd(i * 6) * .5f, sway = MathX.Sin(Time * (.9f + Rnd(i * 6 + 1)) + i * 2), x = Wrap(Rnd(i * 6 + 2) * 700 + sway * 20 - Time * 9 - Stage.ViewX * depth, 700) - 30, y = Wrap(Rnd(i * 6 + 3) * 380 + Time * (15 + Rnd(i * 6 + 4) * 14) - Stage.ViewY * depth, 380) - 20;
+                f.Stretch("pixel", x, y, 1.5f + MathX.Abs(sway) * 2.5f, 1.5f, Colours[i % 4], .9f);
+            }
+        }
+    }
+
     /// <summary>Dark leaves and vines close to the eye, moving faster than the level.</summary>
     [Named("foreground")] public sealed class ForegroundEffect : Effect
     {

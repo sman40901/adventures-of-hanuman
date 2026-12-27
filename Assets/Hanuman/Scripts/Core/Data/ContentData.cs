@@ -51,7 +51,13 @@ namespace Hanuman.Core
         public List<EntityData> entities = new List<EntityData>();
         /// <summary>Air and light: names of Effect classes such as dust, mist, shafts, foreground.</summary>
         public List<string> effects = new List<string>();
+        /// <summary>The daylight of this level.</summary>
+        public LightData light = new LightData();
+        /// <summary>Said when Hanuman lands on spikes.</summary>
+        public string spikeText = "The old spikes are still sharp.";
     }
+    /// <summary>Daylight as red, green, blue from 0 to about 1. ambient comes from everywhere, key from the low sun. The second pair is for places with a back wall.</summary>
+    [Serializable] public class LightData { public float[] ambient = { .62f, .52f, .62f }, key = { .72f, .46f, .3f }, ambientInside = { .36f, .35f, .5f }, keyInside = { .1f, .07f, .1f }; }
     [Serializable] public class BackdropData
     {
         public string sky = "sky_dawn"; public bool sun = true;
@@ -135,6 +141,8 @@ namespace Hanuman.Core
 
         public SheetData Sheet(string id) => Sheets.TryGetValue(id ?? "", out var s) ? s : throw new ContentException($"No sheet called '{id}'. Put {id}.png and {id}.json in Resources/Sheets.");
         public LevelData Level(string id) => Levels.TryGetValue(id ?? "", out var s) ? s : throw new ContentException($"No level called '{id}'. Put {id}.json in Resources/Levels.");
+        /// <summary>A picture written as sheet/name, or null.</summary>
+        public FrameData Picture(string path) { int cut = path == null ? -1 : path.IndexOf('/'); return cut > 0 && Sheets.TryGetValue(path.Substring(0, cut), out var s) ? s.Frame(path.Substring(cut + 1)) : null; }
         /// <summary>A backdrop is a sheet with a single picture, registered as "@name".</summary>
         public void AddBackdrop(string name, int w, int h, bool lit, int scale = 1) => Sheets["@" + name] = new SheetData { name = "@" + name, lit = lit, width = w, height = h, scale = scale, frames = { new FrameData { name = "all", w = w, h = h } } };
     }

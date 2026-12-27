@@ -70,7 +70,7 @@ namespace Hanuman.Tests
         }
         [Test] public void EveryPanelAndEffectDraws()
         {
-            foreach (var panel in Registry.Panels.All) { var db = TestContent.Load(); db.Look.panel = panel; foreach (var s in db.Chapters[0].stages) { s.effects.Clear(); s.effects.AddRange(Registry.Effects.All); } var g = new GameFlow(db); var f = new Frame(db); for (int s = 0; s < 6; s++) { g.GoTo(0, s); for (int i = 0; i < 60; i++) g.Step(default); g.Draw(f); Assert.That(f.Sprites.Count, Is.GreaterThan(20)); } }
+            foreach (var panel in Registry.Panels.All) { var db = TestContent.Load(); db.Look.panel = panel; foreach (var s in db.Chapters[0].stages) { s.effects.Clear(); s.effects.AddRange(Registry.Effects.All); } var g = new GameFlow(db); var f = new Frame(db); for (int s = 0; s < db.Chapters[0].stages.Count; s++) { g.GoTo(0, s); for (int i = 0; i < 60; i++) g.Step(default); g.Draw(f); Assert.That(f.Sprites.Count, Is.GreaterThan(20)); } }
         }
     }
 
@@ -100,8 +100,8 @@ namespace Hanuman.Tests
 
         [Test] public void TheWholeFirstChapterCanBeFinished([Values(1, 2, 3)] int seed)
         {
-            var g = new GameFlow(TestContent.Load(), seed); var robot = new Robot(Robot.SumeruShrine); int last = g.G.Content.Chapters[0].stages.Count - 1;
-            for (int i = 0; i < 60 * 420 && !(g.Chapter == 0 && g.Index == last); i++) { g.Step(robot.Think(g)); Assert.That(robot.Stuck, Is.LessThan(60 * 30), $"stuck on the way to stop {robot.Next}"); }
+            var g = new GameFlow(TestContent.Load(), seed); var robot = new Robot(); int last = g.G.Content.Chapters[0].stages.Count - 1;
+            for (int i = 0; i < 60 * 600 && !(g.Chapter == 0 && g.Index == last); i++) { g.Step(robot.Think(g)); Assert.That(robot.Stuck, Is.LessThan(60 * 30), $"stuck on the way to stop {robot.Next}"); }
             Assert.That(g.Index, Is.EqualTo(last), "never reached the end");
         }
     }

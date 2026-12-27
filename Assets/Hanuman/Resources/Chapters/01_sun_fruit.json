@@ -16,11 +16,16 @@
       "music": "shrine"
     },
     {
+      "type": "platform",
+      "level": "kadali_forest",
+      "music": "forest"
+    },
+    {
       "type": "leap",
-      "level": "sumeru_shrine",
+      "level": "kadali_forest",
       "music": "wonder",
       "lines": [
-        "All those mangoes, and he is still hungry. Then he looks up.",
+        "He still cannot see his mother. But then he looks up.",
         "HANUMAN: The biggest, ripest fruit in the WHOLE WORLD!"
       ]
     },

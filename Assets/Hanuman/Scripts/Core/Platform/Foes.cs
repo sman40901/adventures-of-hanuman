@@ -67,6 +67,23 @@ namespace Hanuman.Core
         public override void Hit(Foe e, PlatformStage w) { e.Dir = w.Hero.X < e.X ? -1 : 1; Run(e, e.Stats.attackTime - .2f); }
     }
 
+    /// <summary>Slides to and fro slowly. When Hanuman comes close it rises, waits, then darts forward and draws back.</summary>
+    [Named("striker")] public sealed class Striker : FoeBehaviour
+    {
+        enum Mode { Slide, Warn, Dart, Back } Mode mode; float from;
+        public override void Step(Foe e, PlatformStage w, float dt)
+        {
+            float dx = w.Hero.X - e.X; bool near = MathX.Abs(dx) < e.Stats.sight && MathX.Abs(w.Hero.Y - e.Y) < 50; e.Alert = mode == Mode.Warn;
+            switch (mode)
+            {
+                case Mode.Slide: Patrol(e, dt); if (near && e.Wait <= 0) { mode = Mode.Warn; e.Wait = e.Stats.warnTime; e.Dir = dx < 0 ? -1 : 1; w.G.Play(e.Stats.warnSound); } break;
+                case Mode.Warn: if (e.Wait <= 0) { mode = Mode.Dart; e.Wait = e.Stats.attackTime; e.Clip = e.Stats.attackClip; e.Age = 0; from = e.X; } break;
+                case Mode.Dart: e.X += e.Dir * e.Stats.attackSpeed * dt; if (e.Wait <= 0) mode = Mode.Back; break;
+                default: e.X -= e.Dir * e.Stats.attackSpeed * .4f * dt; if ((e.X - from) * e.Dir <= 0) { e.X = from; mode = Mode.Slide; e.Wait = e.Stats.restTime; } break;
+            }
+        }
+    }
+
     /// <summary>Hovers, dives at Hanuman and flies home. With "steals" it takes treasure instead of hurting him.</summary>
     [Named("swooper")] public sealed class Swooper : FoeBehaviour
     {

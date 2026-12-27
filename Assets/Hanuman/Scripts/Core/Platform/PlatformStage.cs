@@ -18,7 +18,7 @@ namespace Hanuman.Core
 
         protected override void Enter()
         {
-            Level = G.Content.Level(Data.level); Map = new TileMap(Level); Skin = G.Content.Sheet(Level.tileset); skin = new TileSkin(Map, Skin, Level.entities.Where(e => e.type == "decor"));
+            Level = G.Content.Level(Data.level); Map = new TileMap(Level); Skin = G.Content.Sheet(Level.tileset); skin = new TileSkin(Map, Skin, Level.entities.Where(e => e.type == "decor"), G.Content.Picture);
             Signals.Clear(); Items.Clear(); G.Bag.Clear(); Entities.Clear(); Checkpoint = null; LeverHint = null; foreach (var d in Level.entities) Add(d); line = 0; introTime = 0; Place(Level.spawnX, Level.spawnY); if (Level.intro.Count > 0) G.Say(Level.intro[0]);
         }
         /// <summary>Puts a new thing in the level while it runs.</summary>
@@ -61,7 +61,7 @@ namespace Hanuman.Core
         {
             int cx = MathX.Round(CamX), cy = MathX.Round(CamY); float along = cx / System.Math.Max(1f, Map.W * Tile.Size - Frame.Width); var b = Level.backdrop;
             inside += ((Map.Back(TileMap.Cell(Hero.X), TileMap.Cell(Hero.Y - 30)) != Tile.Empty ? 1 : 0) - inside) * .06f;
-            f.Ambient = Vec3.Lerp(new Vec3(.62f, .52f, .62f), new Vec3(.36f, .35f, .5f), inside); f.Key = Vec3.Lerp(new Vec3(.72f, .46f, .3f), new Vec3(.1f, .07f, .1f), inside); f.KeyDir = new Vec3(.75f, -.3f, .55f);
+            var day = Level.light; f.Ambient = Vec3.Lerp(Rgb(day.ambient), Rgb(day.ambientInside), inside); f.Key = Vec3.Lerp(Rgb(day.key), Rgb(day.keyInside), inside); f.KeyDir = new Vec3(.75f, -.3f, .55f);
             f.Sky(b.sky); if (b.sun) f.Sun(MathX.Lerp(b.sunX0, b.sunX1, along), MathX.Lerp(b.sunY0, b.sunY1, MathX.Ease(along)), MathX.Lerp(b.sunR0, b.sunR1, along));
             foreach (var p in b.layers) f.Layer(p.image, cx * p.depth + G.Time * p.drift, p.y - cy * p.depth);
             skin.DrawBack(f, cx, cy); foreach (var e in Entities) if (e.Behind && Visible(e, cx, cy)) e.Draw(f, this, e.X - cx, e.Y - cy);
@@ -71,6 +71,7 @@ namespace Hanuman.Core
             foreach (var s in Bolts) { f.Glow(s.X - cx, s.Y - cy, 30, 0xff6a18, .55f); f.Clip("fx", s.Clip, s.Spin, s.X - cx, s.Y - cy, s.Vx > 0); f.Light(s.X - cx, s.Y - cy, 90, 1.5f, .7f, .25f); }
             G.DrawSparks(f, cx, cy); if (Talking && introTime > 1 && G.Time % 1 < .7f) f.Text(G.Touch ? "TAP" : "SPACE", 628, 298, 0xffffff, 1);
         }
+        static Vec3 Rgb(float[] c) => new Vec3(c[0], c[1], c[2]);
         protected virtual void DrawHero(Frame f, int cx, int cy) => Hero.Draw(f, Hero.X - cx, Hero.Y - cy, G.Time);
         static bool Visible(Entity e, int cx, int cy) => e.X > cx - 130 && e.X < cx + Frame.Width + 130 && e.Y > cy - 160 && e.Y < cy + Frame.Height + 130;
     }

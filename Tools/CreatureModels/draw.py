@@ -10,7 +10,7 @@ OUT,WHO=os.path.abspath(sys.argv[1]),sys.argv[2]; FRAMES=sys.argv[3:]; HERE=os.p
 S,C,PI=math.sin,math.cos,math.pi
 def ramp(a,b,t): q=np.clip((t-a)/(b-a),0,1); return q*q*(3-2*q)
 class Creature:
-    file=''; bones=[]; tint=[]; turn=-62; size=72; canvas=(480,400,240,300); ground=None      # size: game pixels per unit of the model
+    file=''; bones=[]; tint=[]; turn=-62; size=72; canvas=(480,400,240,300); ground=None; spin=0      # size: game pixels per unit of the model; spin: turns a model that does not look towards -y
     def pose(self,clip,i): return {}
     def after(self,clip,i,colour): return colour
 class Boar(Creature):
@@ -64,10 +64,34 @@ class Anjana(Creature):
         t=i/8*2*PI; P={'body':[('X',2),('Z',4*S(t)),('move',(0,0,.007*C(2*t)))],'head':[('X',-2+1.2*S(2*t)),('Z',-3*S(t))],'tail':[('X',5*S(t+.6)),('Z',7*S(t))]}
         for n,k,ph in (('L',1,0),('R',-1,PI)): a=t+ph; P['leg'+n]=[('X',-13*S(a))]; P['foot'+n]=[('X',30*max(0,C(a)))]; P['arm'+n]=[('Y',k*25),('X',17*S(a)-3)]; P['fore'+n]=[('X',-16+7*S(a))]
         return P
-CREATURE=dict(boar=Boar,vulture=Vulture,rahu=Rahu,indra=Indra,anjana=Anjana)
+class Leopard(Creature):
+    file='forest/leopard.glb'; spin=45; turn=-68; size=84; canvas=(560,340,290,280); ground=-.355
+    def after(self,c,i,col): return col*np.array([.80,.78,.80])
+    fore=lambda k:(lambda x,y,z:ramp(.0,-.13,z)*ramp(.17,.11,np.abs(y+.26))*ramp(-.03,.03,k*(x-.05))); shin=lambda x,y,z:ramp(-.17,-.24,z)
+    bones=[('head','body',(.04,-.36,.2),lambda x,y,z:ramp(-.27,-.42,y)*ramp(.0,.12,z)),('tail','body',(.0,.33,.12),lambda x,y,z:ramp(-.005,.015,y-.375-.45*np.maximum(0,-z))*ramp(.17,-.04,z)),
+        ('br','body',(-.10,.13,-.0),lambda x,y,z:ramp(.03,-.12,z)*ramp(.0,.04,y)*ramp(.27,.23,y)*np.maximum(ramp(.0,-.06,x),ramp(-.08,-.14,z))),('bl','body',(.04,.30,.02),lambda x,y,z:ramp(.03,-.12,z)*ramp(.17,.25,y)*np.maximum(ramp(-.05,.0,x),ramp(-.08,-.14,z)*ramp(.23,.27,y))*ramp(.0,.03,.41+.45*np.maximum(0,-z)-y))]
+    bones=[bones[0],bones[1],('tail2','tail',(.0,.45,-.09),lambda x,y,z:ramp(.42,.52,y)*ramp(.0,-.14,z)),('fl','body',(.15,-.25,-.0),fore(1)),('fl2','fl',(.15,-.24,-.20),shin),('fr','body',(-.05,-.27,-.0),fore(-1)),('fr2','fr',(-.05,-.26,-.20),shin),bones[2],('br2','br',(-.10,.19,-.20),shin),bones[3],('bl2','bl',(.04,.41,-.19),shin)]
+    def pose(self,c,i):
+        t=i/8*2*PI; P={}
+        if c=='walk':
+            for n,ph in (('fl',0),('br',.25),('fr',.5),('bl',.75)): a=t+ph*2*PI; P[n]=[('X',-20*S(a))]; P[n+'2']=[('X',(1 if n[0]=='f' else .8)*26*max(0,C(a)))]
+            P['body']=[('move',(0,0,.006*C(2*t)))]; P['head']=[('X',14+3*S(2*t))]; P['tail']=[('X',5*S(t)),('Y',8*S(t))]
+        else:
+            for n,ph in (('fl',.0),('fr',.1),('bl',.5),('br',.6)): a=t+ph*2*PI; P[n]=[('X',-46*S(a)+(-6 if n[0]=='f' else 8))]; P[n+'2']=[('X',52*max(0,C(a)))]
+            P['body']=[('X',7*S(t+.8)),('move',(0,0,.03+.05*max(0,S(t+2.2))))]; P['head']=[('X',16-6*S(t+.8))]; P['tail']=[('X',26+6*S(t))]; P['tail2']=[('X',24+9*S(t-.7))]
+        return P
+class Cobra(Creature):
+    file='forest/cobra.glb'; turn=-62; size=60; canvas=(560,340,250,290); ground=-.5
+    bones=[('b1','body',(0,-.36,-.30),lambda x,y,z:ramp(-.38,-.08,z)),('b2','b1',(0,-.33,.0),lambda x,y,z:ramp(-.16,.16,z)),('b3','b2',(0,-.18,.26),lambda x,y,z:ramp(.16,.36,z)),('head','b3',(0,-.20,.43),lambda x,y,z:ramp(-.18,-.27,y)*ramp(.35,.41,z))]
+    def after(self,c,i,col): return np.clip(col*1.2+.01,0,1)
+    def pose(self,c,i):
+        t=i/8*2*PI
+        if c=='walk': return {'b1':[('X',5*S(t)),('Y',4*C(t))],'b2':[('X',-6*S(t+.5)),('Y',5*C(t-.6))],'b3':[('X',5*S(t)),('Y',-6*C(t-.6))],'head':[('X',-4*S(t+.3)),('Z',6*C(t))]}
+        a=[(-14,-10,6,14),(16,8,0,-14),(34,30,2,-54),(27,22,2,-42)][i]; return {n:[('X',v)] for n,v in zip(('b1','b2','b3','head'),a)}
+CREATURE=dict(leopard=Leopard,cobra=Cobra,boar=Boar,vulture=Vulture,rahu=Rahu,indra=Indra,anjana=Anjana)
 K=CREATURE[WHO]()
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=os.path.join(HERE,'..','..','ArtSource',K.file)); s=bpy.context.scene
-o=[o for o in bpy.data.objects if o.type=='MESH'][0]; w=o.matrix_world.copy(); o.parent=None; o.matrix_world=w; bpy.context.view_layer.objects.active=o; o.select_set(True); bpy.ops.object.transform_apply(); me=o.data
+o=[o for o in bpy.data.objects if o.type=='MESH'][0]; w=o.matrix_world.copy(); o.parent=None; o.matrix_world=w; bpy.context.view_layer.objects.active=o; o.select_set(True); o.matrix_world=Matrix.Rotation(math.radians(K.spin),4,'Z')@o.matrix_world; bpy.ops.object.transform_apply(); me=o.data
 V=np.array([v.co[:] for v in me.vertices]); L=np.empty(len(me.loops),int); me.loops.foreach_get('vertex_index',L); N0=np.empty(len(L)*3,np.float32); me.corner_normals.foreach_get('vector',N0); N0=N0.reshape(-1,3); X,Y,Z=V.T
 W={'body':np.ones(len(V))}; UP={'body':None}; PV={'body':(0,0,0)}
 for n,p,pv,f in K.bones: q=np.clip(f(X,Y,Z),0,1)*np.ones(len(V)); W[n]=W[p]*q; W[p]=W[p]*(1-q); UP[n]=p; PV[n]=pv

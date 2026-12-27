@@ -46,7 +46,7 @@ namespace Hanuman.Core
                 exit |= e.type == "exit"; bool foe = db.Foes.ContainsKey(e.type ?? "");
                 if (!foe && !Registry.Entities.Has(e.type)) bad.Add($"{at}unknown thing '{e.type}'. Known: {Registry.Entities.Names}, {string.Join(", ", db.Foes.Keys)}");
                 if (e.x < 0 || e.x >= w || e.y < -1 || e.y >= l.tiles.Count) bad.Add($"{at}{e.type} at {e.x},{e.y} is off the map");
-                if (e.type == "decor" && skin != null && skin.Frame(e.sprite) == null) bad.Add($"{at}decor uses missing picture '{e.sprite}'");
+                if (e.type == "decor" && skin != null && skin.Frame(e.sprite) == null && db.Picture(e.sprite) == null) bad.Add($"{at}decor uses missing picture '{e.sprite}'");
                 if (e.type == "barrier" && !ids.Contains(e.needs ?? "")) bad.Add($"{at}barrier at {e.x},{e.y} needs '{e.needs}', which nothing in the level gives");
             }
             Effects(at, l.effects, bad); if (!exit) bad.Add(at + "there is no exit");

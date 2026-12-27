@@ -1,0 +1,22 @@
+{
+  "id": "leopard",
+  "sheet": "leopard",
+  "behaviour": "charger",
+  "hp": 2,
+  "treasure": 2,
+  "steals": false,
+  "walkSpeed": 38,
+  "attackSpeed": 196,
+  "sight": 215,
+  "warnTime": 0.55,
+  "attackTime": 1.2,
+  "restTime": 0,
+  "centerY": -20,
+  "hitW": 34,
+  "hitH": 26,
+  "touchW": 32,
+  "touchH": 34,
+  "walkClip": "walk",
+  "attackClip": "run",
+  "warnSound": "growl"
+}

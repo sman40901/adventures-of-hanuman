@@ -1,0 +1,6 @@
+
+  {"name": "forest_trees", "lit": true, "scale": 2, "width": 2048, "height": 2347, "frames": [
+  {"name": "great_tree", "x": 0, "y": 0, "w": 872, "h": 1682, "ox": 436, "oy": 1680}, 
+  {"name": "sal", "x": 876, "y": 0, "w": 436, "h": 841, "ox": 218, "oy": 839}, 
+  {"name": "sal_far", "x": 1316, "y": 0, "w": 436, "h": 841, "ox": 218, "oy": 839}, 
+  {"name": "banyan", "x": 0, "y": 1686, "w": 730, "h": 661, "ox": 365, "oy": 659}], "clips": []}

@@ -13,12 +13,16 @@ namespace Hanuman.Tests
             new Stop(12, 22), new Stop(28.5f, 22), new Stop(28.5f, 17, "up"), new Stop(39.4f, 17), new Stop(41.5f, 17), new Stop(43.5f, 17), new Stop(46, 17), new Stop(60.5f, 17, "lever"), new Stop(58.5f, 17), new Stop(58.5f, 12, "up"),
             new Stop(46.6f, 12), new Stop(44.9f, 10), new Stop(43, 12), new Stop(35.6f, 12), new Stop(34, 11), new Stop(32, 12), new Stop(23.5f, 12), new Stop(25.5f, 12), new Stop(25.5f, 17, "down"), new Stop(28.5f, 17), new Stop(28.5f, 22, "down"),
             new Stop(35.5f, 22), new Stop(38.5f, 20), new Stop(42.5f, 22), new Stop(47.5f, 21), new Stop(49.5f, 20), new Stop(52, 22), new Stop(56, 22), new Stop(64, 22), new Stop(68.5f, 22), new Stop(68.5f, 18, "up"), new Stop(71.5f, 17), new Stop(73, 15), new Stop(74.5f, 15), new Stop(74.5f, 10, "up"), new Stop(82, 10), new Stop(86, 9), new Stop(98.5f, 8) };
-        readonly Stop[] route; public int Next { get; private set; } public int Stuck { get; private set; } int tick;
-        public Robot(Stop[] route) { this.route = route; }
+        public static readonly Stop[] KadaliForest = {
+            new Stop(10, 32), new Stop(20, 31), new Stop(29.5f, 30), new Stop(33, 30), new Stop(35.5f, 29), new Stop(38.5f, 30), new Stop(40.5f, 30), new Stop(40.5f, 26, "up"), new Stop(44.4f, 26), new Stop(46.6f, 24), new Stop(49.4f, 24), new Stop(51.6f, 23), new Stop(55, 24), new Stop(58.8f, 30), new Stop(59.6f, 30), new Stop(66, 30), new Stop(75.3f, 30),
+            new Stop(79, 29), new Stop(82, 28), new Stop(85, 29), new Stop(97.5f, 29), new Stop(97.5f, 20, "up"), new Stop(95, 20), new Stop(93.5f, 20), new Stop(93.5f, 14, "up"), new Stop(97, 14), new Stop(100.5f, 14), new Stop(100.5f, 9, "up"), new Stop(105.8f, 9) };
+        /// <summary>The way through each level, by the level's id.</summary>
+        static readonly System.Collections.Generic.Dictionary<string, Stop[]> Routes = new System.Collections.Generic.Dictionary<string, Stop[]> { { "sumeru_shrine", SumeruShrine }, { "kadali_forest", KadaliForest } };
+        Stop[] route; Stage stage; float start; public int Next { get; private set; } public int Stuck { get; private set; } int tick;
 
         public Intent Think(GameFlow g)
         {
-            tick++; var i = new Intent { JumpHeld = true };
+            tick++; var i = new Intent { JumpHeld = true }; if (stage != g.Stage) { stage = g.Stage; Next = Stuck = 0; start = g.G.PlayTime; if (stage is PlatformStage s) Routes.TryGetValue(s.Level.id, out route); }
             switch (g.Stage)
             {
                 case LeapStage _: return default;
@@ -31,7 +35,7 @@ namespace Hanuman.Tests
 
         void Walk(PlatformStage w, ref Intent i)
         {
-            var k = w.Hero; const int T = Tile.Size; if (w.G.PlayTime == 0) { i.Jump = tick % 30 == 0; return; } if (Next >= route.Length) return;
+            var k = w.Hero; const int T = Tile.Size; if (w.G.PlayTime == start) { i.Jump = tick % 30 == 0; return; } if (Next >= route.Length) return;
             var q = route[Next]; float tx = q.X * T, ty = q.Row * T, dx = tx - k.X; bool there = false; Stuck++;
             if (q.How == "up" || q.How == "down") { if (k.Climbing || Math.Abs(dx) < 8) i.Y = q.How == "up" ? -1 : 1; else i.X = Math.Sign(dx); there = Math.Abs(k.Y - ty) < 3 && !k.Climbing && k.Grounded; }
             else

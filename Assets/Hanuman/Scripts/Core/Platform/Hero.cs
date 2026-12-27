@@ -28,7 +28,7 @@ namespace Hanuman.Core
             X = MathX.Clamp(X, 10, w.Map.W * Tile.Size - 10);
             if (w.Map.AtPixel(X, Y - 6) == Tile.Spikes || Y > w.Map.H * Tile.Size + 80)
             {
-                Safe = 0; Hurt(w, 0); w.G.Burst(X, Y - 20, 12, GameContext.Blood); if (w.G.Strength > 0) { X = solidX; Y = solidY; Vx = Vy = 0; } w.G.Say("The old spikes are still sharp.");
+                Safe = 0; Hurt(w, 0); w.G.Burst(X, Y - 20, 12, GameContext.Blood); if (w.G.Strength > 0) { X = solidX; Y = solidY; Vx = Vy = 0; } w.G.Say(w.Level.spikeText);
             }
         }
 

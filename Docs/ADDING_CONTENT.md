@@ -44,14 +44,14 @@ Things you can place, each at a cell `x, y` counted from the top left:
 | `barrier` | a stone door | `needs`: the id of a lever or key; `text`: shown while shut |
 | `firemouth` | spits fire | `a`: 1 to face right |
 | `torch` | lights the area | |
-| `decor` | a picture from the tileset | `sprite`, such as `window` or `column_4` |
+| `decor` | a picture from the tileset | `sprite`, such as `window` or `column_4`, or from any sheet as `sheet/name`, such as `forest_trees/banyan` |
 | `sign` | shows a message nearby | `text` |
 | `checkpoint` | where he wakes after resting | |
 | `person` | speaks in the intro, then walks off | `sprite`: a sheet with a `walk` clip |
 | `exit` | ends the level | |
 | any enemy name | the enemy | `a`, `b`: the columns it walks between |
 
-**Air and light.** `"effects": ["mist", "shafts", "dust", "foreground"]` adds drifting mist, sunbeams through every window, dust and dark leaves close to the eye. `embers` adds rising sparks.
+**Air and light.** `"effects": ["mist", "shafts", "dust", "foreground"]` adds drifting mist, sunbeams through every window, dust and dark leaves close to the eye. `embers` adds rising sparks. For a forest, `beams` adds broad sunbeams and `leaves` adds falling leaves. `"light"` sets the daylight of a level and `"spikeText"` what is said when he lands on spikes; see `kadali_forest.json`.
 
 ## An enemy
 
@@ -66,6 +66,7 @@ Things you can place, each at a cell `x, y` counted from the top left:
 | `patroller` | walks to and fro |
 | `charger` | sees Hanuman, warns, then charges |
 | `swooper` | hovers, dives and flies home; `"steals": true` makes it take treasure |
+| `striker` | slides slowly, rises when he is near, then darts forward |
 | `thrower` | walks and throws; `projectile` names a clip in the `fx` sheet |
 
 ## Art
@@ -82,7 +83,7 @@ For finer art add how many picture pixels make one game pixel: `wolf@128x96@2.pn
 
 **A new look for levels.** Copy `shrine_tiles.png`, `shrine_tiles_n.png` and `shrine_tiles.json` under a new name, set `name` in the `.json`, repaint, and set `"tileset"` in the level.
 
-**The generated art.** The current art and sounds are made by the scripts in `Tools/ArtGenerator`, except the child Hanuman. He is a 3D model in `Tools/HeroModel`: `child.py` holds his looks, `poses.py` his poses, and `export.py` draws them into the `hero` and `hanuman_closeup` sheets. To give him a new move, add a clip to `poses.py` and run `export.py`. To replace it with hand-made art, use an art pack ([SWAPPING.md](SWAPPING.md)). Running the generator overwrites the base files and the packs `soft`, `strong` and `classic`, but never your own packs. The film-style child, which is the one switched on, comes from `ArtSource/child-hanuman` and `Tools/ChildModel`, and the enemies and Anjana of that look from `Tools/CreatureModels`; see the README in each.
+**The generated art.** The current art and sounds are made by the scripts in `Tools/ArtGenerator`, except the child Hanuman. He is a 3D model in `Tools/HeroModel`: `child.py` holds his looks, `poses.py` his poses, and `export.py` draws them into the `hero` and `hanuman_closeup` sheets. To give him a new move, add a clip to `poses.py` and run `export.py`. To replace it with hand-made art, use an art pack ([SWAPPING.md](SWAPPING.md)). Running the generator overwrites the base files and the packs `soft`, `strong` and `classic`, but never your own packs. The film-style child, which is the one switched on, comes from `ArtSource/child-hanuman` and `Tools/ChildModel`, the enemies and Anjana of that look from `Tools/CreatureModels`, and the forest from `Tools/SceneryModels`; see the README in each.
 
 ## A chapter
 
