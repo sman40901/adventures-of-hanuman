@@ -44,7 +44,7 @@ namespace Hanuman.Tests
         [Test] public void EveryLookIsComplete()
         {
             var game = TestContent.Load().Game; Assert.That(game.looks.Count, Is.GreaterThan(1));
-            foreach (var look in game.looks) { var db = TestContent.Load(look.name); Assert.That(db.Look.name, Is.EqualTo(look.name)); var bad = ContentCheck.Run(db); Assert.That(bad, Is.Empty, string.Join("\n", bad)); var g = new GameFlow(db); var f = new Frame(db); for (int s = 0; s < db.Chapters[0].stages.Count; s++) { g.GoTo(0, s); for (int i = 0; i < 90; i++) g.Step(default); g.Draw(f); Assert.That(f.Sprites, Is.Not.Empty); } }
+            foreach (var look in game.looks) { var db = TestContent.Load(look.name); Assert.That(db.Look.name, Is.EqualTo(look.name)); var bad = ContentCheck.Run(db); Assert.That(bad, Is.Empty, string.Join("\n", bad)); var g = new GameFlow(db); var f = new Frame(db); for (int c = 0; c < db.Chapters.Count; c++) for (int s = 0; s < db.Chapters[c].stages.Count; s++) { g.GoTo(c, s); for (int i = 0; i < 90; i++) g.Step(default); g.Draw(f); Assert.That(f.Sprites, Is.Not.Empty); } }
         }
         [Test] public void LooksDifferInArtButNotInSize()
         {

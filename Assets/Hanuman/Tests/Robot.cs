@@ -29,6 +29,8 @@ namespace Hanuman.Tests
                 case PlatformStage p: Walk(p, ref i); return i;
                 case FlightStage f: Fly(f, ref i); return i;
                 case SunStage _: i.JumpHeld = true; return i;
+                case FallStage f: Fall(f, ref i); return i;
+                case StillnessStage s: Gather(s, ref i); return i;
                 default: i.Jump = tick % 30 == 0; return i;
             }
         }
@@ -51,11 +53,23 @@ namespace Hanuman.Tests
             if (there) { Next++; Stuck = 0; }
         }
 
+        static void Fall(FallStage s, ref Intent i)
+        {
+            float Risk(float x) { float r = Math.Abs(x - s.X) * .002f; foreach (var o in s.Things) { float d = Math.Abs(o.X - x); if (o.Kind == "bolt" && o.Wait > 0 && d < 44) r += 5; if (o.Kind == "storm" && o.Y > s.Y - 40 && o.Y < s.Y + 230 && d < 82) r += 4; if (o.Kind == "gust" && o.Y > s.Y - 20 && d < 30) r -= 1; } return r; }
+            float best = s.X; for (float x = 40; x <= 600; x += 10) if (Risk(x) < Risk(best) - .01f) best = x; i.X = MathX.Clamp((best - s.X) / 20, -1, 1); i.Y = MathX.Clamp((90 - s.Y) / 20, -1, 1);
+        }
+        static void Gather(StillnessStage s, ref Intent i)
+        {
+            var life = s.Lives.Where(o => !o.Storm && !o.Still && o.X > 90).OrderBy(o => o.X).FirstOrDefault(); float tx = 200, ty = 200; if (life != null) { tx = Math.Min(400, life.X); ty = life.Flies ? life.Y : 245; }
+            var cloud = s.Lives.FirstOrDefault(o => o.Storm && o.X > s.X - 80 && o.X < s.X + 190 && Math.Abs(o.Y - s.Y) < 60); if (cloud != null) { ty = cloud.Y > 150 ? cloud.Y - 95 : cloud.Y + 95; tx = s.X - 30; } i.X = MathX.Clamp((tx - s.X) / 20, -1, 1); i.Y = MathX.Clamp((ty - s.Y) / 20, -1, 1);
+        }
+
         static void Fly(FlightStage s, ref Intent i)
         {
             float ty = 175; var wind = s.Things.FirstOrDefault(o => o.Kind == "wind" && o.X < 350 && o.X + 240 > 90); if (wind != null && s.Heat > .2f) ty = wind.Y;
-            var h = s.Things.Where(o => (o.Kind == "fire" || o.Kind == "orb" || o.Kind == "storm") && !o.Back && o.X > s.X - 15 && o.X < s.X + 165 && Math.Abs(o.Y - s.Y) < 42).OrderBy(o => o.X).FirstOrDefault();
+            var h = s.Things.Where(o => (o.Kind == "fire" || o.Kind == "orb" || o.Kind == "spark" || o.Kind == "storm") && !o.Back && o.X > s.X - 15 && o.X < s.X + 165 && Math.Abs(o.Y - s.Y) < 42).OrderBy(o => o.X).FirstOrDefault();
             if (h != null) { if (h.Kind == "storm") ty = h.Y > s.Y ? s.Y - 90 : s.Y + 90; else if (h.X - s.X < 56) i.Action = true; } if (s.Boss != null && s.Boss.Lunging && s.Boss.X - s.X < 130) i.Action = true;
+            if (s.Boss is Airavata a && a.Threat(s.X, s.Y) > 0) ty = s.Y > 160 ? 40 : 280;
             i.Y = MathX.Clamp((ty - s.Y) / 20, -1, 1); i.X = MathX.Clamp((130 - s.X) / 20, -1, 1);
         }
     }

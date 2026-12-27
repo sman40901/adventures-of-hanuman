@@ -10,6 +10,8 @@ namespace Hanuman.Core
         public readonly List<string> Sounds = new List<string>(); public string Music = "";
         public int Strength, Gems, Food; public float Time, PlayTime, Shake, Flash;
         public string Message = ""; public float MessageTime; public bool Touch, ReduceMotion, MenuOpen;
+        /// <summary>Whether another chapter follows the one being played.</summary>
+        public bool MoreToCome;
         public readonly List<string> Bag = new List<string>();   // pictures of carried items, for the status panel
         struct Spark { public float X, Y, Vx, Vy, Life, Gravity; public int Color, Size; }
         readonly List<Spark> sparks = new List<Spark>();

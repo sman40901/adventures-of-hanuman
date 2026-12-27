@@ -21,3 +21,5 @@ This writes the sheets `shrine_tiles` and `shrine_props` and the backdrops `moun
 The swaps of the look `film` in `game.json` bring in the door, levers, water spout and key from `shrine_props`.
 
 `kit.py` holds the helpers that `forest.py` and `shrine.py` share: cutting, tinting, repeating, and laying out sheets and backdrops. Start there for a new place.
+
+- `rocks.py` makes the sheet `rocks`: the mountain top and the cave of chapter 2 (needs numpy, scipy and Pillow).

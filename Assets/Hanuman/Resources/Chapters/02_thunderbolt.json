@@ -1,0 +1,86 @@
+{
+  "id": "thunderbolt",
+  "title": "The thunderbolt",
+  "stages": [
+    {
+      "type": "flight",
+      "title": "The chase after Rahu",
+      "music": "flight",
+      "text": "HANUMAN: That dark one is round as well. A second fruit!",
+      "lines": [
+        "INDRA: Have no fear, Rahu. I will deal with this child.",
+        "HANUMAN: And now a WHITE one, the biggest of all! What a lovely fruit!",
+        "Spin just as his lightning reaches you, and it flies back at him.",
+        "His thunderbolt points at you. Get out of the line!",
+        "Airavata lowers his tusks! Dodge, or spin at the last moment.",
+        "INDRA: Enough. This is no game, little one."
+      ],
+      "length": 40,
+      "difficulty": 1.1,
+      "sun": false,
+      "ahead": "rahu/jaw_2",
+      "boss": "airavata",
+      "layers": [
+        { "image": "clouds_far", "drift": 34, "y": 176 },
+        { "image": "clouds_near", "drift": 80, "y": 246 }
+      ]
+    },
+    {
+      "type": "thunderbolt",
+      "title": "The thunderbolt",
+      "music": "battle",
+      "lines": [
+        "HANUMAN: Come here, fruit!",
+        "Indra is not even angry. He only loosens one finger.",
+        "The thunderbolt breaks the left side of the child's jaw. He falls."
+      ]
+    },
+    {
+      "type": "fall",
+      "title": "The fall",
+      "music": "flight",
+      "text": "VAYU: My son! You are the wind now. Steer him, and gather gusts to hold him.",
+      "lines": [
+        "The storm of the gods is still between them and the earth.",
+        "The mountain! Hold him, hold him!",
+        "He lies on the mountain and does not wake."
+      ],
+      "length": 38,
+      "difficulty": 1
+    },
+    {
+      "type": "stillness",
+      "title": "The day the wind stopped",
+      "music": "wonder",
+      "text": "VAYU: They struck my child! I take back my breath from all that lives.",
+      "lines": [
+        "Where he has passed, nothing moves.",
+        "No leaf stirs. No bird sings.",
+        "Every living thing stands stiff, like wood."
+      ],
+      "goal": 18,
+      "difficulty": 1
+    },
+    {
+      "type": "cave",
+      "title": "The cave of the wind",
+      "music": "shrine",
+      "lines": [
+        "Vayu carries his son into a cave, and there he holds his breath.",
+        "The child shines in the dark like a small sun.",
+        "Outside, gods and people gasp. They run to Brahma, who made the world.",
+        "BRAHMA: The wind is the breath of all. We must go to him, and to the child."
+      ],
+      "effects": [ "dust" ]
+    },
+    {
+      "type": "end",
+      "music": "shrine",
+      "lines": [
+        "NEXT: THE GIFTS OF THE GODS",
+        "THE WORLD: HOLDING ITS BREATH"
+      ],
+      "effects": [ "mist" ]
+    }
+  ]
+}

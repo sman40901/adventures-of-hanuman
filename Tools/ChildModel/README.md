@@ -14,3 +14,5 @@ Make the `drawings` folder first. `pack.py` needs all 37 poses (`idle` 4, `run` 
 - `mouth.py`: opens his mouth for the close-up with the sun.
 - `draw.py`: draws colour, direction and shine. No light is painted in; the game lights him.
 - `pack.py`: trims the drawings and writes the sheets.
+
+`asleep.py` makes the sheet `hanuman_asleep`, the hurt child with closed eyes, from the standing picture of the `hero` sheet. Run it again after changing that picture.

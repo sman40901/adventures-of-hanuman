@@ -96,7 +96,9 @@ A chapter is a list of stages, played in order. Chapters play in file name order
 ] }
 ```
 
-Stage types: `title`, `story`, `platform`, `leap`, `flight`, `sun`, `end`. Stages without a level can also set `sky`, `layers` and `effects`, and a `flight` can set `boss`.
+Stage types: `title`, `story`, `platform`, `leap`, `flight`, `sun`, `thunderbolt`, `fall`, `stillness`, `cave`, `end`. Stages without a level can also set `sky`, `layers` and `effects`, and a `flight` can set `boss`.
+
+`02_thunderbolt.json` shows the newer ones. All its words are in `lines` and `text`, so they can be changed there. A `flight` with `"sun": false` goes through a storm without heat, and `"ahead": "rahu/jaw_2"` names a picture that flees in front of him. `length` is the time of a `flight` or `fall` in seconds, `difficulty` how fast hazards come, `damage` what a hit costs, and `goal` how many breaths a `stillness` stage asks for. In `end`, the second line is the orange one.
 
 ## New rules, in code
 

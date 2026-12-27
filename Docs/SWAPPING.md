@@ -53,11 +53,11 @@ These parts are chosen by a word in a file. To add one, write a class with `[Nam
 |---|---|---|---|
 | Status panel | `Panel` | `panel` in `Config/game.json` | `stone`, `slim` |
 | Air and light | `Effect` | `effects` in a level or stage | `dust`, `embers`, `mist`, `shafts`, `foreground` |
-| Boss of a flight | `FlightBoss` | `boss` in a `flight` stage | `rahu` |
+| Boss of a flight | `FlightBoss` | `boss` in a `flight` stage | `rahu`, `airavata` |
 | Enemy behaviour | `FoeBehaviour` | `behaviour` in an enemy file | `patroller`, `charger`, `swooper`, `thrower` |
 | Thing in a level | `Entity` | `type` in a level | see ADDING_CONTENT.md |
 | Menu line | `MenuAction` | `action` in `Config/menu.json` | see MENUS_AND_SAVES.md |
-| Kind of stage | `Stage` | `type` in a chapter | `title`, `story`, `platform`, `leap`, `flight`, `sun`, `end` |
+| Kind of stage | `Stage` | `type` in a chapter | `title`, `story`, `platform`, `leap`, `flight`, `sun`, `thunderbolt`, `fall`, `stillness`, `cave`, `end` |
 
 ## Graphics, sound and controls
 

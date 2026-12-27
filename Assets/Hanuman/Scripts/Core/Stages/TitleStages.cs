@@ -31,8 +31,8 @@ namespace Hanuman.Core
             for (int i = 0; i < 6; i++) f.Sprite("clouds", "storm_" + i % 3, (i * 130 + 1560 - t * 14 % 780) % 780 - 70, 288 + i % 2 * 22);
             if (t % 3 < .3f) { Lightning.Draw(f, 470, 0, 380, 220, (int)(t * 12), 2); f.Light(430, 100, 500, 1, 1.4f, 2.4f, 90); }
             var title = G.Content.Sheet("title"); f.Sprite("title", "tbc", 320 - title.Frame("tbc").w / title.scale / 2, 34); f.Light(320 + MathX.Sin(t) * 250, 50, 260, 1.4f, 1.2f, .9f, 40);
-            if (Data.lines.Count > 0) f.Text(Data.lines[0], 320, 112, 0xffe9b0, .5f); int s = (int)G.PlayTime; f.Text($"TREASURE {G.Gems}    FRUIT {G.Food}    TIME {s / 60}:{s % 60:00}", 320, 140, 0xffffff, .5f); f.Text("STILL HUNGRY: YES", 320, 158, 0xff8a1c, .5f);
-            if (Time > 1.2f) f.Text(G.Touch ? "TAP TO PLAY AGAIN" : "PRESS SPACE TO PLAY AGAIN", 320, 186, 0xffffff, .5f, 32);
+            if (Data.lines.Count > 0) f.Text(Data.lines[0], 320, 112, 0xffe9b0, .5f); int s = (int)G.PlayTime; f.Text($"TREASURE {G.Gems}    FRUIT {G.Food}    TIME {s / 60}:{s % 60:00}", 320, 140, 0xffffff, .5f); if (Data.lines.Count > 1) f.Text(Data.lines[1], 320, 158, 0xff8a1c, .5f);
+            if (Time > 1.2f) f.Text((G.Touch ? "TAP TO " : "PRESS SPACE TO ") + (G.MoreToCome ? "GO ON" : "PLAY AGAIN"), 320, 186, 0xffffff, .5f, 32);
         }
     }
 

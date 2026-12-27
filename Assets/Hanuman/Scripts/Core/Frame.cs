@@ -36,6 +36,8 @@ namespace Hanuman.Core
         }
         public void Sprite(string sheet, string image, float x, float y, bool flip = false) { var s = db.Sheet(sheet); Sprite(s, s.Frame(image), x, y, flip); }
         public void Clip(string sheet, string clip, float time, float x, float y, bool flip = false) { var s = db.Sheet(sheet); Sprite(s, s.At(clip, time), x, y, flip); }
+        /// <summary>Colours the picture added last. Below 1 darkens.</summary>
+        public void Dye(Vec3 c, float alpha = 1) { if (Sprites.Count == 0) return; var s = Sprites[Sprites.Count - 1]; s.R *= c.X; s.G *= c.Y; s.B *= c.Z; s.A *= alpha; Sprites[Sprites.Count - 1] = s; }
         public void Rect(float x, float y, float w, float h, int rgb, float alpha = 1)
         {
             Stretch("pixel", MathX.Round(x), MathX.Round(y), MathX.Round(w), MathX.Round(h), rgb, alpha, false);

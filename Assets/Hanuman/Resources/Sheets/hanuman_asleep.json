@@ -1,0 +1,19 @@
+{
+ "name": "hanuman_asleep",
+ "lit": true,
+ "scale": 4,
+ "width": 324,
+ "height": 124,
+ "frames": [
+  {
+   "name": "lie",
+   "x": 0,
+   "y": 0,
+   "w": 324,
+   "h": 124,
+   "ox": 162,
+   "oy": 120
+  }
+ ],
+ "clips": []
+}

@@ -1,6 +1,6 @@
 # Hanuman
 
-A 2D action platformer about the whole life of Hanuman, in the spirit of the Bitmap Brothers' Gods. The first chapter, "The sun fruit", is playable from the title screen to the end.
+A 2D action platformer about the whole life of Hanuman, in the spirit of the Bitmap Brothers' Gods. Chapters 1, "The sun fruit", and 2, "The thunderbolt", are playable from the title screen to the end.
 
 ## Open it
 

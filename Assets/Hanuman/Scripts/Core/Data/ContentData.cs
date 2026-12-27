@@ -107,6 +107,10 @@ namespace Hanuman.Core
         /// <summary>For stages without a level: another sky and other backdrop layers than the stage's own. For flights: who waits at the end.</summary>
         public string sky, boss = "rahu"; public List<ParallaxData> layers = new List<ParallaxData>();
         public float length = 50, difficulty = 1;
+        /// <summary>For flights. sun: whether he flies at the sun, with its heat, or through a storm. ahead: a picture, written sheet/name, that flees in front of him.</summary>
+        public bool sun = true; public string ahead;
+        /// <summary>How many things a "stillness" stage asks for before it goes on.</summary>
+        public int goal = 16;
         /// <summary>Strength lost to anything that hits him in a flight, and the name shown for a saved game.</summary>
         public int damage = 1; public string title;
     }

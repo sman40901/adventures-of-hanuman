@@ -26,6 +26,7 @@ namespace Hanuman.Core
                 if (!Registry.Stages.Has(s.type)) bad.Add($"Chapter {c.id}: unknown stage type '{s.type}'. Known: {Registry.Stages.Names}");
                 if (!string.IsNullOrEmpty(s.level) && !db.Levels.ContainsKey(s.level)) bad.Add($"Chapter {c.id}: missing level '{s.level}'");
                 if (!string.IsNullOrEmpty(s.music) && db.Music.Count > 0 && !db.Music.ContainsKey(s.music)) bad.Add($"Chapter {c.id}: missing music '{s.music}'"); if (s.type == "flight" && !Registry.Bosses.Has(s.boss)) bad.Add($"Chapter {c.id}: unknown boss '{s.boss}'. Known: {Registry.Bosses.Names}");
+                if (!string.IsNullOrEmpty(s.ahead) && db.Picture(s.ahead) == null) bad.Add($"Chapter {c.id}: missing picture '{s.ahead}'"); if (s.length <= 0) bad.Add($"Chapter {c.id}: the length of {s.type} must be more than 0");
                 if (!string.IsNullOrEmpty(s.sky) && !db.Sheets.ContainsKey("@" + s.sky)) bad.Add($"Chapter {c.id}: missing sky '{s.sky}'"); foreach (var p in s.layers) if (!db.Sheets.ContainsKey("@" + p.image)) bad.Add($"Chapter {c.id}: missing backdrop '{p.image}'"); Effects($"Chapter {c.id}: ", s.effects, bad);
             }
             if (db.Chapters.Count == 0) bad.Add("There is no chapter to play");

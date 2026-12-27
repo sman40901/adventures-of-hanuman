@@ -20,7 +20,8 @@ namespace Hanuman.Core
         {
             var all = G.Content.Chapters; if (all.Count == 0) throw new ContentException("There is no chapter to play");
             if (chapter >= all.Count) chapter = 0; if (index >= all[chapter].stages.Count) { chapter = (chapter + 1) % all.Count; index = 0; }
-            Chapter = chapter; Index = index; rest = 0; G.ClearSparks(); var d = all[chapter].stages[index];
+            if (chapter != Chapter && index == 0) G.Strength = G.Content.Hero.strength; // a new chapter begins rested
+            Chapter = chapter; Index = index; rest = 0; G.MoreToCome = chapter + 1 < all.Count; G.ClearSparks(); var d = all[chapter].stages[index];
             Stage = Registry.Stages.Make(d.type); if (!string.IsNullOrEmpty(d.music)) G.Music = d.music; Stage.Begin(G, d); G.Say(d.text);
         }
 
