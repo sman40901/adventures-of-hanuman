@@ -233,7 +233,9 @@ class Simhika(Creature):      # she rises from the sea to the waist and leans to
     def after(self,c,i,col): return np.clip(col*1.25+.02,0,1)
 class Still(Creature):      # figures and things that only stand there
     def pose(self,c,i): return {}
-class Mainaka(Still): file='scenery/mainaka.glb'; turn=0; size=200; canvas=(920,860,460,800); ground=-.5
+class Mainaka(Still):      # its back is the most golden side
+    file='scenery/mainaka.glb'; turn=176; size=204; canvas=(920,760,460,700); ground=-.4
+    def after(self,c,i,col): return np.clip(col*np.array([1.12,1.08,.95])+.01,0,1)
 class LankaHouse(Still): file='scenery/lanka_house.glb'; turn=-24; size=160; canvas=(760,680,380,620); ground=-.5
 class HerbMountain(Still): file='scenery/herb_mountain.glb'; turn=164; size=154; canvas=(720,540,360,500); ground=-.375      # its back shows the most herbs
 class Rama(Still):
@@ -245,6 +247,15 @@ class Sita(Still):
     def after(self,c,i,col): return np.clip(col*np.array([.93,.87,1.05]),0,1)      # a worn robe
 class Brahma(Still): file='heaven/brahma.glb'; turn=-34; size=100; canvas=(640,560,320,450); ground=-.5
 class Surya(Still): file='heaven/surya.glb'; turn=-64; size=139; canvas=(900,720,450,560); ground=-.428
+class Vanara(Biped):
+    file='people/vanara.glb'; turn=-56; size=73; canvas=(560,460,300,380); R=((-.115,.20),(-.212,.05),(-.25,-.15)); L=((.115,.20),(.212,.05),(.25,-.15)); grip=.04; fat=.06
+    hip,knee,hem,neck,ankle=-.03,-.29,-.12,.25,-.455; feet=(.09,.09); hy=-.13; place=(0,.14,0); skirt=.04; headx=.14
+    def more(self,U): return [('tail','body',(0,-.05,-.10),lambda x,y,z:np.maximum(ramp(-.075,-.035,y)*ramp(.05,.035,np.abs(x)),ramp(-.01,.02,y)*ramp(.16,.13,np.abs(x)))*ramp(-.04,-.08,z)*ramp(-.45,-.43,z)),('tip','tail',(0,.14,-.29),lambda x,y,z:ramp(.05,.17,y))]
+    def pose(self,c,i):
+        t=i/8*2*PI; A=lambda k,a:{'arm'+k:[('to',(.42,.05+.45*a,-1))],'fore'+k:[('to',(.12,.45+.45*a,-1))]}
+        if c=='stand': return {**A('R',.1),**A('L',-.1),'tail':[('X',14)],'tip':[('X',30)]}
+        return {**self.step(t,24,36,.010),**A('R',S(t)),**A('L',-S(t)),'chest':[('X',5),('Z',5*S(t))],'head':[('X',-3+2*S(2*t))],'tail':[('X',14+7*S(t)),('Z',8*C(t))],'tip':[('X',26+14*S(t-.8))]}
+class Lakshmana(Still): file='people/lakshmana.glb'; turn=-44; size=87.5; canvas=(620,560,310,460); ground=-.5
 class Sage(Biped):
     file='people/sage.glb'; turn=-54; size=79; canvas=(560,520,270,430); R=((-.115,.18),(-.165,.045),(-.243,.06)); L=((.12,.17),(.205,.0),(.256,-.11)); grip=.045; fat=.055
     hip,knee,hem,neck,ankle=-.05,-.3,-.40,.235,-.465; feet=(.10,.10); hy=.03; skirt=.06; headx=.13
@@ -253,7 +264,7 @@ class Sage(Biped):
         t=i/8*2*PI
         if c=='stand': return {'armR':[('to',(.2,.75,-1))],'foreR':[('to',(-.1,1,.12))],'handR':[('to',(0,.14,1))]}
         return {'body':[('move',(0,0,.005*C(2*t)))],'legL':[('X',-15*S(t))],'legR':[('X',15*S(t))],'chest':[('X',5),('Z',3*S(t))],'armR':[('to',(.2,.78+.10*S(t),-1))],'foreR':[('to',(-.1,1,.1))],'handR':[('to',(0,.20+.08*S(t),1))],'armL':[('to',(.45,-.22*S(t),-1))],'foreL':[('to',(.25,.3-.22*S(t),-1))],'head':[('X',2*S(2*t))]}
-CREATURE=dict(simhika=Simhika,mainaka=Mainaka,lanka_house=LankaHouse,herb_mountain=HerbMountain,surasa=Surasa,sita=Sita,brahma=Brahma,jambavan=Jambavan,rama=Rama,surya=Surya,sage=Sage,ravana=Ravana,lanka_spirit=LankaSpirit,indrajit_chariot=IndrajitChariot,indrajit_tiger=IndrajitTiger,indrajit_tiger_far=IndrajitTigerFar,indrajit_prince=IndrajitPrince,rakshasa_archer=Archer,kinkara=Kinkara,rakshasa_guard=Guard,leopard=Leopard,cobra=Cobra,boar=Boar,vulture=Vulture,rahu=Rahu,indra=Indra,anjana=Anjana)
+CREATURE=dict(vanara=Vanara,lakshmana=Lakshmana,simhika=Simhika,mainaka=Mainaka,lanka_house=LankaHouse,herb_mountain=HerbMountain,surasa=Surasa,sita=Sita,brahma=Brahma,jambavan=Jambavan,rama=Rama,surya=Surya,sage=Sage,ravana=Ravana,lanka_spirit=LankaSpirit,indrajit_chariot=IndrajitChariot,indrajit_tiger=IndrajitTiger,indrajit_tiger_far=IndrajitTigerFar,indrajit_prince=IndrajitPrince,rakshasa_archer=Archer,kinkara=Kinkara,rakshasa_guard=Guard,leopard=Leopard,cobra=Cobra,boar=Boar,vulture=Vulture,rahu=Rahu,indra=Indra,anjana=Anjana)
 K=CREATURE[WHO](); K.sole=getattr(K,'sole',None)
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=os.path.join(HERE,'..','..','ArtSource',K.file)); s=bpy.context.scene
 o=[o for o in bpy.data.objects if o.type=='MESH'][0]; w=o.matrix_world.copy(); o.parent=None; o.matrix_world=w; bpy.context.view_layer.objects.active=o; o.select_set(True); o.matrix_world=Matrix.Rotation(math.radians(K.spin),4,'Z')@o.matrix_world; bpy.ops.object.transform_apply(); me=o.data
@@ -264,6 +275,7 @@ W={'body':np.ones(len(V))}; UP={'body':None}; PV={'body':(0,0,0)}
 for n,p,pv,f in K.bones:
     q=np.clip(f(X,Y,Z),0,1)*np.ones(len(V)); UP[n]=p; PV[n]=pv
     if p=='chest' and n[:3]=='arm': W[n]=(W['chest']+W['body'])*q; W['chest']*=1-q; W['body']*=1-q      # a hand may hang below the waist
+    elif n=='tail' and hasattr(K,'hip'): W[n]=sum(W.values())*q; W.update({k:w*(1-q) for k,w in W.items() if k!=n})      # the legs do not pull at a tail
     else: W[n]=W[p]*q; W[p]=W[p]*(1-q)
 def matrices(P):
     M={}
