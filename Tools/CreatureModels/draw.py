@@ -12,7 +12,7 @@ def ramp(a,b,t): q=np.clip((t-a)/(b-a),0,1); return q*q*(3-2*q)
 class Creature:
     file=''; bones=[]; tint=[]; turn=-62; size=72; canvas=(480,400,240,300); ground=None; spin=0      # size: game pixels per unit of the model; spin: turns a model that does not look towards -y
     def pose(self,clip,i): return {}
-    stands=True; lift=0
+    stands=True; lift=0; scale=1; place=(0,0,0); team=None      # scale and place: for the parts of a team, which are drawn alone and joined by their depth
     def after(self,clip,i,colour): return colour
     def prepare(self,V,E): pass
 class Biped(Creature):
@@ -167,7 +167,71 @@ class Archer(Biped):
         if c=='walk': return {**self.step(t),'chest':[('X',3),('Z',4*S(t))],'armR':[('to',(.3,.2+.12*S(t),-1))],'foreR':[('to',(.0,1,-.35))],'handR':[('world',[('Z',58),('X',22+4*S(t))])],'armL':[('to',(.45,-.4*S(t),-1))],'foreL':[('to',(.15,.35-.4*S(t),-1))],'head':[('X',2*S(2*t))]}
         up,fo=[((.15,1,-.25),(-.75,1,.25)),((.8,.55,-.05),(-1,.75,.12)),((1,-.25,.05),(-1,.42,.12)),((1,-.55,.0),(-.55,.35,.5))][i]
         return {**self.stance(22,18),'chest':[('X',[2,0,-3,-1][i]),('Z',30)],'armR':[('to',(.12,1,.04))],'foreR':[('to',(-.02,1,.06))],'handR':[('world',[('Z',58),('X',[4,1,-2,-7][i])])],'armL':[('to',up)],'foreL':[('to',fo)],'head':[('Z',-26),('X',2)]}
-CREATURE=dict(rakshasa_archer=Archer,kinkara=Kinkara,rakshasa_guard=Guard,leopard=Leopard,cobra=Cobra,boar=Boar,vulture=Vulture,rahu=Rahu,indra=Indra,anjana=Anjana)
+class Ravana(Biped):
+    file='lanka/ravana.glb'; turn=-44; size=150; canvas=(1120,920,540,780); hip,knee,hem,neck,ankle=-.05,-.32,-.2,.215,-.43; feet=(.105,.105); hy=.0; headx=.24; skirt=.07
+    def more(self,U):
+        m=lambda k:(lambda x,y,z:ramp(.135,.225,k*x)*(z>-.16)*(1-ramp(.205,.235,z)*ramp(.245 if k<0 else .275,.225 if k<0 else .262,k*x)))
+        return [('armsR','chest',(-.15,.02,.13),m(-1)),('armsL','chest',(.15,.02,.13),m(1))]
+    def after(self,c,i,col): return np.clip(col*(np.array([1.35,1.0,1.0]) if c=='hurt' else np.array([1.08,1.1,1.15]))+.01,0,1)
+    def pose(self,c,i):
+        w=S(i/4*2*PI)
+        if c=='idle': return {'body':[('move',(0,0,.0))],'chest':[('X',1.5*w)],'head':[('X',-1.5*w),('Z',2*C(i/4*2*PI))],'armsR':[('X',4*w),('Y',-3*w)],'armsL':[('X',-5*w),('Y',3*w)],**self.stance(8,8,'L',6)}
+        if c=='hurt': return {**self.stance(16,14,'L',14),'chest':[('X',-17),('Z',-8)],'head':[('X',-10)],'armsR':[('X',-24),('Y',10)],'armsL':[('X',-20),('Y',-10)]}
+        return {**self.stance(*[(14,16),(22,18),(32,26),(24,18)][i]),'chest':[('X',[-10,2,17,9][i]),('Z',[-14,-2,20,10][i])],'head':[('X',[6,-2,-12,-6][i]),('Z',[10,2,-14,-7][i])],'armsR':[('X',[-22,-8,10,4][i])],'armsL':[('X',[-24,4,50,26][i]),('Y',[-4,0,6,3][i])]}
+class LankaSpirit(Biped):
+    file='lanka/lanka_spirit.glb'; turn=-56; size=130; canvas=(860,820,400,700); R=((-.08,.15),(-.147,.027),(-.216,-.085)); L=((.08,.15),(.147,.027),(.216,-.085)); grip=.04; fat=.05
+    hip,knee,hem,neck,ankle=-.04,-.30,-.47,.235,-.475; feet=(.07,.07); hy=.0; headx=.12; skirt=.07
+    def after(self,c,i,col): return np.clip(col*1.06+.012,0,1)
+    def pose(self,c,i):
+        t=i/8*2*PI
+        if c=='walk': return {'body':[('move',(0,0,.006*C(2*t))),('Y',1.5*S(t))],'legL':[('X',-13*S(t))],'legR':[('X',13*S(t))],'chest':[('X',3),('Z',5*S(t))],'armR':[('to',(.45,.45*S(t),-1))],'foreR':[('to',(.25,.45+.45*S(t),-1))],'armL':[('to',(.45,-.45*S(t),-1))],'foreL':[('to',(.25,.45-.45*S(t),-1))],'head':[('X',1.5*S(2*t)),('Z',-3*S(t))]}
+        return {'legL':[('X',[-8,-12,-16,-12][i])],'legR':[('X',[8,12,16,10][i])],'chest':[('X',[-8,2,14,8][i]),('Z',[-24,-4,30,20][i])],'armR':[('to',[(.7,-.75,.45),(1,.45,.0),(.2,1,.05),(-.25,.9,-.3)][i])],'foreR':[('to',[(.3,-.35,1),(.5,1,.15),(.0,1,.05),(-.75,.7,-.15)][i])],'handR':[('roll',[0,-40,-80,-80][i])],
+            'armL':[('to',[(.6,.7,-.6),(.6,.3,-.8),(.7,-.5,-.7),(.6,-.3,-.9)][i])],'foreL':[('to',[(.1,1,.2),(.2,.8,-.4),(.4,.1,-1),(.3,.4,-1)][i])],'head':[('Z',[20,4,-24,-15][i]),('X',[5,-1,-9,-5][i])]}
+# Indrajit rides in a chariot drawn by two tigers. Each part is drawn alone with the same camera; join.py lays them over each other by their depth.
+class Team(Creature): team='indrajit'; size=100; turn=-64; canvas=(1080,760,520,660); ground=0.
+class IndrajitChariot(Team):
+    file='lanka/chariot_dark.glb'; spin=-90; scale=1.25; place=(0,0,.544); tint=[((0,.45,-.095),(.30,.085,.12),(.035,.03,.05),'fill')]
+    bones=[('wheel'+n,'body',(k*.23,.216,-.267),(lambda k:lambda x,y,z:(k*x>.195)*(np.hypot(y-.216,z+.267)<.172))(k)) for n,k in (('L',1),('R',-1))]
+    def pose(self,c,i):
+        if c=='fallen': return {'body':[('X',-7),('Y',-19),('move',(0,.10,-.13))],'wheelR':[('world',[('Y',82),('Z',20)]),('move',(-.16,.16,.055))]}      # broken: the near wheel is off and lies in front
+        return {'body':[('move',(0,0,.004*(i%2)))],'wheelL':[('X',7.5*i)],'wheelR':[('X',7.5*i)]}
+    def cords(self,p,M): return [] if p[0]=='fallen' else [((k*.03,-.02,-.02),(k*.124,-.555,-.13),.003,(.10,.05,.02)) for k in (1,-1)]
+class IndrajitTiger(Team):
+    file='lanka/tiger.glb'; scale=.75; side=-1; phase=0
+    place=(-.155,-.50,.209)
+    leg=lambda k,y0,h:(lambda x,y,z:ramp(-.05,-.15,z)*ramp(-.01,.02,k*x)*ramp(h+.05,h,np.abs(y-y0))); shin=lambda x,y,z:ramp(-.165,-.215,z)
+    bones=[('head','body',(0,-.27,.12),lambda x,y,z:ramp(-.25,-.36,y)*ramp(-.08,.02,z)),('tail','body',(0,.36,.10),lambda x,y,z:ramp(.37,.42,y)*ramp(-.22,-.17,z)*ramp(-.10,-.0,z+(y-.36)*1.2))]
+    for n,k,y0,h in (('fr',-1,-.21,.11),('fl',1,-.19,.11),('br',-1,.25,.12),('bl',1,.25,.12)): bones+=[(n,'body',(k*.08,y0,-.02),leg(k,y0,h)),(n+'2',n,(k*.08,y0+(.0 if y0<0 else .02),-.19),shin)]
+    def pose(self,c,i):
+        t=(i/4+self.phase)*2*PI; P={}
+        for n,ph in (('fl',.0),('fr',.12),('bl',.5),('br',.62)): a=t+ph*2*PI; P[n]=[('X',-36*S(a)+(-4 if n[0]=='f' else 6))]; P[n+'2']=[('X',44*max(0,C(a)))]
+        P['body']=[('X',5*S(t+.8)),('move',(0,0,.02+.045*max(0,S(t+2.2))))]; P['head']=[('X',8-5*S(t+.8))]; P['tail']=[('X',22+7*S(t))]; return P
+class IndrajitTigerFar(IndrajitTiger): place=(.155,-.53,.209); phase=.2
+class IndrajitPrince(Team,Biped):
+    file='lanka/indrajit.glb'; scale=.876; place=(0,.25,.758); R=((-.115,.168),(-.212,.157),(-.316,.153)); L=((.115,.168),(.212,.157),(.32,.155)); grip=.055; fat=.05; hip,knee,hem,neck,ankle=-.02,-.30,-.27,.215,-.43; feet=(.115,.115); hy=.0; headx=.13; nock=(.33,-.02,.15)
+    string=staticmethod(lambda x,y,z:x<-.347 and abs(z-.155)<.03)
+    def cords(self,p,M): return self.bow(M,((-.193,0,.485),(-.190,0,-.205)),(-.318,0,.165),(-.19,0,.15),1 if p[0]=='shoot' else None)
+    def after(self,c,i,col): return np.clip(col*1.15+.012,0,1)
+    def pose(self,c,i):
+        w=S(i/4*2*PI)
+        if c=='fallen': K.stands=False; K.place=(-.42,-.30,.115); return {'body':[('X',-90),('Z',7)],'legL':[('X',-8)],'shinL':[('X',14)],'armR':[('to',(.75,.05,-1))],'foreR':[('to',(.45,.05,-1))],'handR':[('world',[('X',-90),('Z',-30)])],'armL':[('to',(.6,.1,-1))],'foreL':[('to',(-.1,.5,-1))],'head':[('Z',-12)]}      # lies still on his back
+        if c=='shoot': return {**self.stance(14,12),'chest':[('X',-3),('Z',30)],'armR':[('to',(.10,1,.06))],'foreR':[('to',(-.02,1,.08))],'handR':[('world',[('Z',90),('X',-4)])],'armL':[('to',(1,-.3,.05))],'foreL':[('to',(-1,.40,.10))],'head':[('Z',-26),('X',-2)]}
+        return {**self.stance(12,10),'body':[('move',(0,0,.008*w))],'chest':[('X',5+1.5*w)],'armR':[('to',(.35,.45,-1))],'foreR':[('to',(.1,1,.25))],'handR':[('world',[('Z',90),('X',16+2*w)])],'armL':[('to',(.35,.6,-1))],'foreL':[('to',(-.25,1,.0))],'head':[('X',-5)]}
+class Still(Creature):      # figures and things that only stand there
+    def pose(self,c,i): return {}
+class Rama(Still):
+    file='people/rama.glb'; turn=-44; size=90.7; canvas=(620,560,310,460); ground=-.5
+    def after(self,c,i,col): return np.clip(col*1.06+.01,0,1)
+class Surya(Still): file='heaven/surya.glb'; turn=-64; size=139; canvas=(900,720,450,560); ground=-.428
+class Sage(Biped):
+    file='people/sage.glb'; turn=-54; size=79; canvas=(560,520,270,430); R=((-.115,.18),(-.165,.045),(-.243,.06)); L=((.12,.17),(.205,.0),(.256,-.11)); grip=.045; fat=.055
+    hip,knee,hem,neck,ankle=-.05,-.3,-.40,.235,-.465; feet=(.10,.10); hy=.03; skirt=.06; headx=.13
+    def after(self,c,i,col): return np.clip(col*1.06+.01,0,1)
+    def pose(self,c,i):
+        t=i/8*2*PI
+        if c=='stand': return {'armR':[('to',(.2,.75,-1))],'foreR':[('to',(-.1,1,.12))],'handR':[('to',(0,.14,1))]}
+        return {'body':[('move',(0,0,.005*C(2*t)))],'legL':[('X',-15*S(t))],'legR':[('X',15*S(t))],'chest':[('X',5),('Z',3*S(t))],'armR':[('to',(.2,.78+.10*S(t),-1))],'foreR':[('to',(-.1,1,.1))],'handR':[('to',(0,.20+.08*S(t),1))],'armL':[('to',(.45,-.22*S(t),-1))],'foreL':[('to',(.25,.3-.22*S(t),-1))],'head':[('X',2*S(2*t))]}
+CREATURE=dict(rama=Rama,surya=Surya,sage=Sage,ravana=Ravana,lanka_spirit=LankaSpirit,indrajit_chariot=IndrajitChariot,indrajit_tiger=IndrajitTiger,indrajit_tiger_far=IndrajitTigerFar,indrajit_prince=IndrajitPrince,rakshasa_archer=Archer,kinkara=Kinkara,rakshasa_guard=Guard,leopard=Leopard,cobra=Cobra,boar=Boar,vulture=Vulture,rahu=Rahu,indra=Indra,anjana=Anjana)
 K=CREATURE[WHO](); K.sole=getattr(K,'sole',None)
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=os.path.join(HERE,'..','..','ArtSource',K.file)); s=bpy.context.scene
 o=[o for o in bpy.data.objects if o.type=='MESH'][0]; w=o.matrix_world.copy(); o.parent=None; o.matrix_world=w; bpy.context.view_layer.objects.active=o; o.select_set(True); o.matrix_world=Matrix.Rotation(math.radians(K.spin),4,'Z')@o.matrix_world; bpy.ops.object.transform_apply(); me=o.data
@@ -198,9 +262,11 @@ def shape(P):
     M=matrices(P); K.M=M; K.up=0.; A=np.zeros_like(V); R=np.zeros((len(V),3,3))
     for n,m in M.items(): A+=W[n][:,None]*(V@m[:3,:3].T+m[:3,3]); R+=W[n][:,None,None]*m[:3,:3]
     if K.sole is not None and K.stands: K.up=K.ground-A[K.sole,2].min()+K.lift; A[:,2]+=K.up
+    A=A*K.scale+np.array(K.place)
     me.vertices.foreach_set('co',A.astype(np.float32).ravel()); n_=np.einsum('nij,nj->ni',R[L],N0); n_/=np.linalg.norm(n_,axis=1,keepdims=True)+1e-9; me.update(); me.normals_split_custom_set(n_.tolist()); return A
 m=me.materials[0]; nt=m.node_tree; b=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED'); ou=next(n for n in nt.nodes if n.type=='OUTPUT_MATERIAL'); src=lambda k:b.inputs[k].links[0].from_socket if b.inputs[k].links else None
 em=nt.nodes.new('ShaderNodeEmission'); nt.links.new(em.outputs[0],ou.inputs[0]); T=dict(paint=src('Base Color'),nor=src('Normal') or nt.nodes.new('ShaderNodeNewGeometry').outputs['Normal'],met=src('Metallic'))
+if K.team: DE=nt.nodes.new('ShaderNodeCameraData'); T['dep']=DE.outputs['View Z Depth']
 if K.tint:      # small repairs of the paint, by place on the model
     white=nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(T['paint'],white.inputs[0]); lo=nt.nodes.new('ShaderNodeMath'); lo.operation='MINIMUM'; nt.links.new(white.outputs[0],lo.inputs[0]); nt.links.new(white.outputs[2],lo.inputs[1]); mr=nt.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value=.32; mr.inputs[2].default_value=.5; nt.links.new(lo.outputs[0],mr.inputs[0])
     for j,(c0,r0,col,kind) in enumerate(K.tint):
@@ -208,13 +274,13 @@ if K.tint:      # small repairs of the paint, by place on the model
         f=at.outputs['Fac']
         if kind=='white': mu=nt.nodes.new('ShaderNodeMath'); mu.operation='MULTIPLY'; nt.links.new(f,mu.inputs[0]); nt.links.new(mr.outputs[0],mu.inputs[1]); f=mu.outputs[0]
         mx=nt.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MULTIPLY' if kind=='white' else 'MIX'; k_=[i for i in mx.inputs if i.enabled]; nt.links.new(f,k_[0]); nt.links.new(T['paint'],k_[1]); k_[2].default_value=(*col,1); T['paint']=[q for q in mx.outputs if q.enabled][0]
-cm=bpy.data.materials.new('cords'); cm.use_nodes=True; cn=cm.node_tree; cn.nodes.clear(); ce=cn.nodes.new('ShaderNodeEmission'); cu=cn.nodes.new('ShaderNodeOutputMaterial'); cn.links.new(ce.outputs[0],cu.inputs[0]); ca=cn.nodes.new('ShaderNodeAttribute'); ca.attribute_name='col'; cg=cn.nodes.new('ShaderNodeNewGeometry'); CO=[None]
+cm=bpy.data.materials.new('cords'); cm.use_nodes=True; cn=cm.node_tree; cn.nodes.clear(); ce=cn.nodes.new('ShaderNodeEmission'); cz=cn.nodes.new('ShaderNodeCameraData'); cu=cn.nodes.new('ShaderNodeOutputMaterial'); cn.links.new(ce.outputs[0],cu.inputs[0]); ca=cn.nodes.new('ShaderNodeAttribute'); ca.attribute_name='col'; cg=cn.nodes.new('ShaderNodeNewGeometry'); CO=[None]
 def draw_cords(segs):
     if CO[0]: bpy.data.objects.remove(CO[0]); CO[0]=None
     if not segs: return
     vs,fs,cs=[],[],[]
     for a,b_,th,col in segs:
-        a,b_=np.array(a)+[0,0,K.up],np.array(b_)+[0,0,K.up]; d=(b_-a)/np.linalg.norm(b_-a); u=np.cross(d,[.3,.2,1.]); u/=np.linalg.norm(u); v=np.cross(d,u); n_=len(vs)
+        a,b_=((np.array(q)+[0,0,K.up])*K.scale+np.array(K.place) for q in (a,b_)); d=(b_-a)/np.linalg.norm(b_-a); u=np.cross(d,[.3,.2,1.]); u/=np.linalg.norm(u); v=np.cross(d,u); n_=len(vs)
         for q in (a,b_):
             for g in range(8): vs.append(q+th*(u*C(g*PI/4)+v*S(g*PI/4))); cs.append((*col,1))
         fs+=[(n_+g,n_+(g+1)%8,n_+8+(g+1)%8,n_+8+g) for g in range(8)]+[tuple(range(n_,n_+8)),tuple(range(n_+8,n_+16))]
@@ -222,7 +288,7 @@ def draw_cords(segs):
 r=s.render; r.engine='CYCLES'; s.cycles.samples=16; s.cycles.use_denoising=False; s.cycles.max_bounces=0; r.film_transparent=True; s.view_settings.view_transform='Raw'; r.image_settings.file_format,r.image_settings.color_depth='OPEN_EXR','32'; r.use_persistent_data=True; r.threads_mode='FIXED'; r.threads=1
 cam=bpy.data.cameras.new('c'); cam.type='ORTHO'; co=bpy.data.objects.new('c',cam); s.collection.objects.link(co); s.camera=co
 t=math.radians(K.turn); d=Vector((S(t),-C(t),0)); co.rotation_euler=d.to_track_quat('Z','Y').to_euler(); R=np.array(co.rotation_euler.to_matrix()); RX=Vector(R[:,0]); w_,h_,fx,fy=K.canvas; px=K.size*SC
-r.resolution_x,r.resolution_y=w_,h_; cam.ortho_scale=max(w_,h_)/px; at=Vector((0,0,K.ground or 0)); co.location=at+RX*((w_/2-fx)/px)+Vector((0,0,1))*((fy-h_/2)/px)+d*5
+r.resolution_x,r.resolution_y=w_,h_; cam.ortho_scale=max(w_,h_)/px; at=Vector((0,0,0 if K.team else K.ground or 0)); co.location=at+RX*((w_/2-fx)/px)+Vector((0,0,1))*((fy-h_/2)/px)+d*5
 enc=lambda c: np.where(c<.0031,c*12.92,1.055*np.clip(c,1e-6,1)**(1/2.4)-.055); q8=lambda a:(np.clip(a,0,1)*255+.5).astype(np.uint8); un=lambda a:a[...,:3]/np.maximum(a[...,3:],1e-3)
 for n in FRAMES:
     c,i=(n.rsplit('_',1)+['0'])[:2] if '_' in n else (n,'0'); P_=K.pose(c,int(i)); A=shape(P_); draw_cords(K.cords((c,int(i)),K.M) if hasattr(K,'cords') else []); D={}
@@ -232,7 +298,7 @@ for n in FRAMES:
         else: em.inputs[0].default_value=(0,0,0,1)
         for l in list(ce.inputs[0].links): cn.links.remove(l)
         if k=='met': ce.inputs[0].default_value=(.05,.05,.05,1)
-        else: cn.links.new(ca.outputs['Color'] if k=='paint' else cg.outputs['Normal'],ce.inputs[0])
+        else: cn.links.new(ca.outputs['Color'] if k=='paint' else cz.outputs['View Z Depth'] if k=='dep' else cg.outputs['Normal'],ce.inputs[0])
         f=f'{OUT}/{WHO}_{n}_{k}.exr'; r.filepath=f; bpy.ops.render.render(write_still=True); im=bpy.data.images.load(f); a=np.empty(w_*h_*4,np.float32); im.pixels.foreach_get(a); D[k]=a.reshape(h_,w_,4)[::-1]; bpy.data.images.remove(im); os.remove(f)
     al=np.clip(D['paint'][...,3],0,1); al[al<.02]=0; nn=un(D['nor'])@R; nn/=np.linalg.norm(nn,axis=2,keepdims=True)+1e-6; col=K.after(c,int(i),enc(np.clip(un(D['paint']),0,1)))
-    np.savez(f'{OUT}/{WHO}_{n}.npz',c=q8(np.dstack([col,al])),s=q8(np.dstack([nn[...,0]*.494+.502,-nn[...,1]*.494+.502,(.08+.8*np.clip(un(D['met'])[...,0],0,1))*.88,(al>0)*1.])),at=(fx,fy))
+    np.savez(f'{OUT}/{WHO}_{n}.npz',c=q8(np.dstack([col,al])),s=q8(np.dstack([nn[...,0]*.494+.502,-nn[...,1]*.494+.502,(.08+.8*np.clip(un(D['met'])[...,0],0,1))*.88,(al>0)*1.])),at=(fx,fy),**({'d':un(D['dep'])[...,0]} if K.team else {}))

@@ -1,0 +1,25 @@
+{
+ "name": "lanka_spirit",
+ "lit": true,
+ "scale": 4,
+ "width": 2012,
+ "height": 1068,
+ "frames": [
+  {"name": "walk_0", "x": 0, "y": 0, "w": 172, "h": 524, "ox": 72, "oy": 520},
+  {"name": "walk_1", "x": 176, "y": 0, "w": 208, "h": 524, "ox": 104, "oy": 520},
+  {"name": "walk_2", "x": 388, "y": 0, "w": 232, "h": 528, "ox": 116, "oy": 524},
+  {"name": "walk_3", "x": 624, "y": 0, "w": 208, "h": 528, "ox": 104, "oy": 524},
+  {"name": "walk_4", "x": 836, "y": 0, "w": 172, "h": 524, "ox": 72, "oy": 520},
+  {"name": "walk_5", "x": 1012, "y": 0, "w": 204, "h": 524, "ox": 76, "oy": 520},
+  {"name": "walk_6", "x": 1220, "y": 0, "w": 228, "h": 528, "ox": 92, "oy": 524},
+  {"name": "walk_7", "x": 1452, "y": 0, "w": 204, "h": 528, "ox": 76, "oy": 524},
+  {"name": "attack_0", "x": 1660, "y": 0, "w": 352, "h": 532, "ox": 168, "oy": 528},
+  {"name": "attack_1", "x": 0, "y": 536, "w": 272, "h": 532, "ox": 112, "oy": 528},
+  {"name": "attack_2", "x": 276, "y": 536, "w": 280, "h": 524, "ox": 124, "oy": 520},
+  {"name": "attack_3", "x": 560, "y": 536, "w": 260, "h": 528, "ox": 104, "oy": 524}
+ ],
+ "clips": [
+  {"name": "walk", "fps": 8, "loop": true, "frames": ["walk_0", "walk_1", "walk_2", "walk_3", "walk_4", "walk_5", "walk_6", "walk_7"]},
+  {"name": "attack", "fps": 8, "loop": false, "frames": ["attack_0", "attack_1", "attack_2", "attack_3"]}
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "indrajit",
+ "lit": true,
+ "scale": 4,
+ "width": 1892,
+ "height": 976,
+ "frames": [
+  {"name": "ride_0", "x": 0, "y": 0, "w": 632, "h": 476, "ox": 268, "oy": 472},
+  {"name": "ride_1", "x": 636, "y": 0, "w": 628, "h": 476, "ox": 268, "oy": 472},
+  {"name": "ride_2", "x": 1268, "y": 0, "w": 624, "h": 480, "ox": 268, "oy": 472},
+  {"name": "ride_3", "x": 0, "y": 484, "w": 628, "h": 472, "ox": 268, "oy": 472},
+  {"name": "shoot", "x": 632, "y": 484, "w": 628, "h": 492, "ox": 268, "oy": 488},
+  {"name": "fallen", "x": 1264, "y": 484, "w": 580, "h": 360, "ox": 352, "oy": 308}
+ ],
+ "clips": [
+  {"name": "ride", "fps": 9, "loop": true, "frames": ["ride_0", "ride_1", "ride_2", "ride_3"]}
+ ]
+}

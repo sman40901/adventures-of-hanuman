@@ -15,3 +15,5 @@ Make the `drawings` folder first. `pack.py` needs every frame of a creature: boa
 **Figures of chapters 3 to 7** (`ArtSource/lanka`, `sea`, `people`, `heaven`): their sheets go to `Assets/Hanuman/Resources/Sheets`, because every look uses them. `make.py` made their pictures (Z-Image Turbo) and their models (TRELLIS.2) with a running ComfyUI; the words for each picture are in it.
 
 **A figure on two legs** is a `Biped`: give the joints of its arms and the heights of its hips, knees and hem, then pose it. `('to',(outwards,forwards,up))` points an arm, a forearm or a held weapon. Whatever touches the body only through a hand moves with that hand. `bow()` draws a bowstring and an arrow anew in every frame.
+
+**Indrajit's team** is four figures (`indrajit_chariot`, `indrajit_tiger`, `indrajit_tiger_far`, `indrajit_prince`), drawn alone with the same camera; `join.py` lays them over each other by their depth. `ride_0-3` uses all four, `shoot` takes `ride_1` of the chariot and the tigers, `fallen` only the chariot and the prince.

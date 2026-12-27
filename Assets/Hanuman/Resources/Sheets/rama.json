@@ -1,0 +1,13 @@
+{
+ "name": "rama",
+ "lit": true,
+ "scale": 4,
+ "width": 148,
+ "height": 368,
+ "frames": [
+  {"name": "stand", "x": 0, "y": 0, "w": 148, "h": 368, "ox": 78, "oy": 364}
+ ],
+ "clips": [
+
+ ]
+}

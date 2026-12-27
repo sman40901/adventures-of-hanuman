@@ -1,0 +1,22 @@
+{
+ "name": "ravana",
+ "lit": true,
+ "scale": 4,
+ "width": 1844,
+ "height": 1812,
+ "frames": [
+  {"name": "idle_0", "x": 0, "y": 0, "w": 384, "h": 608, "ox": 176, "oy": 604},
+  {"name": "idle_1", "x": 388, "y": 0, "w": 380, "h": 604, "ox": 172, "oy": 600},
+  {"name": "idle_2", "x": 772, "y": 0, "w": 384, "h": 608, "ox": 176, "oy": 604},
+  {"name": "idle_3", "x": 1160, "y": 0, "w": 392, "h": 612, "ox": 184, "oy": 608},
+  {"name": "attack_0", "x": 0, "y": 616, "w": 500, "h": 600, "ox": 272, "oy": 596},
+  {"name": "attack_1", "x": 504, "y": 616, "w": 412, "h": 600, "ox": 192, "oy": 596},
+  {"name": "attack_2", "x": 920, "y": 616, "w": 488, "h": 580, "ox": 184, "oy": 576},
+  {"name": "attack_3", "x": 1412, "y": 616, "w": 432, "h": 596, "ox": 172, "oy": 592},
+  {"name": "hurt", "x": 0, "y": 1220, "w": 488, "h": 592, "ox": 264, "oy": 588}
+ ],
+ "clips": [
+  {"name": "idle", "fps": 4, "loop": true, "frames": ["idle_0", "idle_1", "idle_2", "idle_3"]},
+  {"name": "attack", "fps": 8, "loop": false, "frames": ["attack_0", "attack_1", "attack_2", "attack_3"]}
+ ]
+}

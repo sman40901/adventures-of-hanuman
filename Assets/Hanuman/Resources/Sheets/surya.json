@@ -1,0 +1,13 @@
+{
+ "name": "surya",
+ "lit": true,
+ "scale": 4,
+ "width": 540,
+ "height": 480,
+ "frames": [
+  {"name": "stand", "x": 0, "y": 0, "w": 540, "h": 480, "ox": 262, "oy": 476}
+ ],
+ "clips": [
+
+ ]
+}
